@@ -15,6 +15,7 @@ La página principal lista todos los laboratorios, del más reciente al más ant
 | 3 | Pokémon Lab | Hojas de estilo y JavaScript con PokeAPI | [laboratorio3](https://prog4.juank.tech/laboratorios/laboratorio3/) |
 | 4 | Pokémon Lab con PHP | Procesar formularios con POST en PHP | [laboratorio4](https://prog4.juank.tech/laboratorios/laboratorio4/) |
 | 5 | Pokémon Lab con cookies y sesiones | Idioma (español, inglés y francés), visitas del mes y borrar cookies; inicio de sesión y colores del sitio con sesiones en PHP | [laboratorio5](https://prog4.juank.tech/laboratorios/laboratorio5/) |
+| 6 | Pokémon Lab con base de datos | Crear cuenta, iniciar sesión validando el usuario en MySQL y listar los usuarios registrados con mysqli | [laboratorio6](https://prog4.juank.tech/laboratorios/laboratorio6/) |
 
 ## Evaluaciones
 
