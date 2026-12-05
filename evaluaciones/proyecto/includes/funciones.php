@@ -328,3 +328,69 @@ function saldo_puntos(int $id_cliente): int
     $fila = consultar_uno('SELECT saldo FROM v_saldo_puntos WHERE id_cliente = ?', [$id_cliente]);
     return (int) ($fila['saldo'] ?? 0);
 }
+
+// ---------------------------------------------------------------- Usuarios
+
+// Lee y valida los datos de un usuario (registro, perfil y crear personal).
+// Devuelve [datos, errores por campo].
+function leer_datos_usuario(bool $con_username, bool $con_clave, ?int $id_actual = null): array
+{
+    $datos = [
+        'nombre' => texto_post('nombre', 50),
+        'apellido' => texto_post('apellido', 50),
+        'email' => mb_strtolower(texto_post('email', 100)),
+        'telefono' => texto_post('telefono', 15),
+    ];
+    $errores = [];
+    foreach (['nombre', 'apellido', 'email'] as $campo) {
+        if ($datos[$campo] === '') {
+            $errores[$campo] = t('usuario.error_obligatorio');
+        }
+    }
+    if (!isset($errores['email']) && !filter_var($datos['email'], FILTER_VALIDATE_EMAIL)) {
+        $errores['email'] = t('usuario.error_email');
+    }
+    if ($datos['telefono'] !== '' && !preg_match('/^[0-9+\-\s]{7,15}$/', $datos['telefono'])) {
+        $errores['telefono'] = t('usuario.error_telefono');
+    }
+    if (!isset($errores['email'])
+        && consultar_uno('SELECT 1 FROM usuario WHERE email = ? AND id_usuario <> ?', [$datos['email'], $id_actual ?? 0])) {
+        $errores['email'] = t('usuario.error_email_repetido');
+    }
+    if ($con_username) {
+        $datos['username'] = texto_post('username', 30);
+        if (!preg_match('/^[A-Za-z0-9._-]{3,30}$/', $datos['username'])) {
+            $errores['username'] = t('usuario.error_username');
+        } elseif (consultar_uno('SELECT 1 FROM usuario WHERE username = ?', [$datos['username']])) {
+            $errores['username'] = t('usuario.error_username_repetido');
+        }
+    }
+    if ($con_clave) {
+        $clave = (string) ($_POST['clave'] ?? '');
+        $confirmar = (string) ($_POST['confirmar'] ?? '');
+        if (mb_strlen($clave) < 8) {
+            $errores['clave'] = t('usuario.error_clave');
+        } elseif ($clave !== $confirmar) {
+            $errores['confirmar'] = t('usuario.error_confirmar');
+        }
+        $datos['clave'] = $clave;
+    }
+    return [$datos, $errores];
+}
+
+// Campo de formulario con su etiqueta y su error
+function campo_texto(string $nombre, string $etiqueta, string $valor, array $errores, string $tipo = 'text', array $extra = []): string
+{
+    $atributos = '';
+    foreach ($extra as $k => $v) {
+        $atributos .= $v === true ? ' ' . e($k) : ' ' . e($k) . '="' . e($v) . '"';
+    }
+    $error = $errores[$nombre] ?? '';
+    $id = 'campo-' . $nombre;
+    return '<div class="campo' . ($error ? ' campo-invalido' : '') . '">'
+        . '<label for="' . e($id) . '">' . e($etiqueta) . '</label>'
+        . '<input type="' . e($tipo) . '" id="' . e($id) . '" name="' . e($nombre) . '" value="' . e($valor) . '"' . $atributos
+        . ($error ? ' aria-invalid="true" aria-describedby="' . e($id) . '-error"' : '') . '>'
+        . ($error ? '<span class="error-campo" id="' . e($id) . '-error">' . e($error) . '</span>' : '')
+        . '</div>';
+}

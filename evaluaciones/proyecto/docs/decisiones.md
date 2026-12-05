@@ -24,3 +24,13 @@ La especificación (`docs/especificacion.md`) es la fuente de verdad. Aquí se a
    El seed se puede correr varias veces: si el usuario existe no lo repite.
 9. **Ventas de ejemplo (`php sql/seed.php --demo`).** Opcional. Genera unos 120 pedidos repartidos en los últimos 30 días (caja y app, mostrador y carro, algunos cancelados) usando las mismas funciones y procedimientos que la app, para que el Panel tenga datos. Antes registra una entrada de inventario igual al stock inicial, para que el stock alcance. Crea además la clienta `maria / mariaX1473`, dueña de los pedidos de app más viejos, para que `cliente` tenga pocos puntos. Solo corre si la base no tiene pedidos.
 10. **Protección CSRF.** Además de exigir POST, cada formulario lleva un token de sesión que se verifica en el servidor. No lo pide la guía, pero cuesta una línea por formulario.
+
+## Fase 1: requisitos de la guía
+
+11. **Cerrar sesión es un formulario POST.** El botón Salir de la barra envía un POST a `logout.php`; un GET no cierra la sesión (responde 405), igual que el resto de acciones que cambian datos.
+12. **Cambio de idioma.** Los botones ES / EN de la barra envían un POST a `lang/cambiar.php`, que guarda el idioma en la sesión y, si hay usuario, en `usuario.idioma`; luego vuelve a la misma página. En login y registro el idioma solo se guarda en la sesión, y al registrarse la cuenta nace con ese idioma. El Perfil también permite cambiarlo.
+13. **Datos del registro.** Teléfono opcional (la columna admite NULL). El usuario lleva de 3 a 30 letras, números, punto, guion o guion bajo. Se valida en el servidor que usuario y correo no existan, el formato del correo y la contraseña de 8 o más caracteres.
+14. **Cambiar contraseña pide la contraseña actual**, para que nadie la cambie con una sesión abierta ajena.
+15. **Página sin permiso.** Si un rol abre una sección que no le toca, el servidor lo devuelve a su pantalla de inicio con el mensaje "No tienes permiso…" (en `api/` responde 403 en JSON). Sin sesión, va al login.
+16. **El usuario se relee en cada página.** Si el Dueño desactiva, elimina o cambia el rol de alguien, el cambio aplica en su siguiente clic, sin esperar a que cierre sesión.
+17. **Usuarios.** El Dueño puede asignar los roles Cajero, Barista, Encargado o Cliente; el rol Dueño queda solo para `admin`. La cuenta `admin` y la propia no muestran botones de cambiar rol, desactivar ni eliminar, y el servidor también lo rechaza (eliminar lo valida `sp_eliminar_usuario`). Se agregó un buscador por usuario, nombre o correo, y la lista muestra los puntos de cada cliente.
