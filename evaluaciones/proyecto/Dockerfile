@@ -9,7 +9,7 @@ RUN apt-get update \
  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
  && printf 'date.timezone = America/Panama\nexpose_php = Off\n' > "$PHP_INI_DIR/conf.d/bajareque.ini" \
  && sed -ri 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
- && printf 'ServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-enabled/bajareque.conf
+ && printf 'ServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-enabled/zz-bajareque.conf
 
 COPY . /var/www/html/
 RUN mv /var/www/html/docker/entrypoint.sh /usr/local/bin/bajareque-entrypoint \
