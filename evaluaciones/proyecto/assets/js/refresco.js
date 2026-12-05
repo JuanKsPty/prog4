@@ -115,7 +115,10 @@
         if (datos[el.dataset.campo] !== undefined) el.textContent = datos[el.dataset.campo];
       });
       const insignia = seguimiento.querySelector('[data-insignia]');
-      if (insignia) insignia.className = 'estado estado-' + datos.estado;
+      if (insignia) {
+        const grande = insignia.classList.contains('estado-grande');
+        insignia.className = 'estado estado-' + datos.estado + (grande ? ' estado-grande' : '');
+      }
       seguimiento.querySelectorAll('[data-paso]').forEach((li) => {
         const paso = Number(li.dataset.paso);
         li.classList.toggle('hecho', paso < datos.paso);

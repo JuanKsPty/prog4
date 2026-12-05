@@ -48,8 +48,6 @@
 .linea-precio { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .linea-quitar { min-width: var(--toque); color: var(--cancelado); }
 
-.total-carrito { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; border-top: 2px solid var(--borde); padding-top: .75rem; }
-.total-carrito strong { font-size: 1.6rem; color: var(--espresso); font-variant-numeric: tabular-nums; }
 
 .numero-pedido { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: 1.05rem; }
 .numero-pedido strong { font-size: 2rem; line-height: 1; }

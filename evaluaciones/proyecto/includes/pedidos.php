@@ -334,3 +334,34 @@ function nombre_visible_pedido(array $pedido): string
 {
     return $pedido['nombre_cliente'] ?: t('pedido.sin_nombre');
 }
+
+// Paso del pedido en la línea de tiempo del cliente (0 = cancelado)
+const PASOS_PEDIDO = ['recibido' => 1, 'en_preparacion' => 2, 'listo' => 3, 'entregado' => 4, 'cancelado' => 0];
+
+// Estado de un pedido del cliente para Seguir pedido y api/estado-pedido.php
+function estado_pedido_cliente(int $id_pedido, int $id_cliente): ?array
+{
+    $p = consultar_uno(
+        'SELECT p.id_pedido, p.estado, p.tipo_entrega, p.datos_carro, t.total,
+                (SELECT MAX(h.fecha) FROM historial_estado h WHERE h.id_pedido = p.id_pedido) AS actualizado_en
+         FROM pedido p JOIN v_pedido_total t ON t.id_pedido = p.id_pedido
+         WHERE p.id_pedido = ? AND p.id_cliente = ?',
+        [$id_pedido, $id_cliente]
+    );
+    if (!$p) {
+        return null;
+    }
+    $mensaje = $p['estado'] === 'listo'
+        ? t($p['tipo_entrega'] === 'carro' ? 'seguir.mensaje_listo_carro' : 'seguir.mensaje_listo')
+        : t('seguir.mensaje_' . $p['estado']);
+    return [
+        'id' => (int) $p['id_pedido'],
+        'estado' => $p['estado'],
+        'estado_texto' => t('estado.' . $p['estado']),
+        'paso' => PASOS_PEDIDO[$p['estado']],
+        'mensaje' => $mensaje,
+        'actualizado' => fecha($p['actualizado_en']),
+        'hora' => date('H:i:s'),
+        'total' => dinero($p['total']),
+    ];
+}
