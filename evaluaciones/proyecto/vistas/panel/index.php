@@ -135,7 +135,7 @@ $grafica = [
 $titulo = t('menu.panel');
 $seccion = 'panel';
 $extra_head = '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>';
-$scripts = ['js/panel.js'];
+$scripts = ['assets/js/panel.js'];
 require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">

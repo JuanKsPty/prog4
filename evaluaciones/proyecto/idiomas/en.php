@@ -286,7 +286,7 @@ return [
     'productos.descripcion_campo' => 'Description',
     'productos.precio_base' => 'Base price (B/.)',
     'productos.imagen' => 'Photo file',
-    'productos.imagen_ayuda' => 'File name in img/productos/, e.g. latte.webp. If it does not exist, a picture with the product name is shown.',
+    'productos.imagen_ayuda' => 'File name in assets/img/productos/, e.g. latte.webp. If it does not exist, a picture with the product name is shown.',
     'productos.requiere_preparacion' => 'Needs preparation (goes to the bar)',
     'productos.activo_campo' => 'Active',
     'productos.grupos' => 'Option groups',

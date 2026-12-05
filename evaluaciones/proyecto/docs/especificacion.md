@@ -854,18 +854,19 @@ bajareque/
 ├── index.php              redirige a la pantalla de inicio según el rol
 ├── login.php
 ├── registro.php
-├── css/
-│   ├── base.css           variables de la paleta, tipografía, botones
-│   ├── layout.css         barra, menú, responsive
-│   └── tablet.css         solo Nueva venta y Cola
-├── js/
-│   ├── carrito.js         total en vivo
-│   ├── panel.js           gráfica del Panel (Chart.js)
-│   └── refresco.js        consulta vistas/api/ cada 10 s
-├── img/
-│   ├── logo/              logo.svg, logo-simbolo.svg, favicon.svg
-│   ├── productos/         <slug>.webp generadas con Higgsfield
-│   └── ui/                portada de login, estado vacío
+├── assets/
+│   ├── css/
+│   │   ├── base.css       variables de la paleta, tipografía, botones
+│   │   ├── layout.css     barra, menú, responsive
+│   │   └── tablet.css     solo Nueva venta y Cola
+│   ├── js/
+│   │   ├── carrito.js     total en vivo
+│   │   ├── panel.js       gráfica del Panel (Chart.js)
+│   │   └── refresco.js    consulta vistas/api/ cada 10 s
+│   └── img/
+│       ├── logo/          logo.svg, logo-simbolo.svg, favicon.svg
+│       ├── productos/     <slug>.webp generadas con Higgsfield
+│       └── ui/            portada de login, estado vacío
 ├── idiomas/
 │   ├── es.php
 │   └── en.php
@@ -987,7 +988,7 @@ Concepto elegido: **gota-grano**. Es una gota de llovizna cuya línea interior e
 | Versiones | Horizontal (símbolo + nombre) para la barra superior y el login; símbolo solo para ícono de app y favicon; monocromo crema sobre espresso o caramelo |
 | Colores | Sobre crema: gota espresso #3B2A20, llovizna caramelo #A0592A. Ícono de app: fondo caramelo, gota crema, sin los trazos de llovizna |
 | Tamaño mínimo | Símbolo de 24 px; por debajo de 48 px se quitan los trazos de llovizna |
-| Archivos | `img/logo.svg`, `logo-simbolo.svg`, `favicon.svg`, hechos en SVG (a mano o en Figma), no con IA |
+| Archivos | `assets/img/logo.svg`, `logo-simbolo.svg`, `favicon.svg`, hechos en SVG (a mano o en Figma), no con IA |
 | No usar | Sombras, degradados, contornos ni la gota en verde matcha |
 
 Para explorar variantes en Higgsfield, usar el prompt de abajo y tomar el resultado solo como inspiración. La versión final se redibuja en SVG, porque la imagen generada no es un vector y no escala limpio.
@@ -1011,7 +1012,7 @@ Todas las fotos se generan al inicio con el mismo estilo, para que el catálogo 
 | Props | Ninguno, o como máximo unos granos de café o una hoja; nunca personas, manos, texto ni logos |
 | Color | Grado cálido y natural; el verde del matcha y el caramelo sin saturar |
 | Formato | Productos 1:1 (generar a 1024 px, exportar a 800 × 800 WebP). Portada de login 4:5 para celular y 16:9 para escritorio |
-| Archivos | `img/productos/<slug>.webp`, el nombre se guarda en `producto.imagen` (por ejemplo `latte.webp`) |
+| Archivos | `assets/img/productos/<slug>.webp`, el nombre se guarda en `producto.imagen` (por ejemplo `latte.webp`) |
 
 Plantilla de prompt (en inglés, que suele funcionar mejor en estos modelos):
 

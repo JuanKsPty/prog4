@@ -64,7 +64,7 @@ La misma estructura de los laboratorios y el parcial, con una carpeta por secci�
 
 ```
 index.php, login.php, registro.php   páginas públicas
-css/, js/, img/     estilos, scripts e imágenes (productos, logo y portada)
+assets/             css/, js/ e img/ (fotos de productos, logo y portada)
 idiomas/            textos en español e inglés
 vistas/
   cliente/          menú, carrito, seguir pedido, mis pedidos y mis puntos
@@ -88,7 +88,7 @@ Los archivos que solo reciben un formulario terminan en `_post.php` y están en 
 
 ## Fotos y logo
 
-Las fotos de los productos están en `img/productos/` (800 × 800 WebP) y cada producto guarda el nombre de la suya, por ejemplo `latte.webp`. Si un archivo no existe, se muestra un dibujo con el nombre del producto; para cambiar una foto, reemplaza el archivo o cambia el nombre en **Productos → Editar**. La portada del login y la ilustración de estado vacío están en `img/ui/`, y el logo, en SVG, en `img/logo/`. Las fotos se generaron con IA siguiendo los lineamientos de la especificación; el logo se dibujó a mano en SVG.
+Las fotos de los productos están en `assets/img/productos/` (800 × 800 WebP) y cada producto guarda el nombre de la suya, por ejemplo `latte.webp`. Si un archivo no existe, se muestra un dibujo con el nombre del producto; para cambiar una foto, reemplaza el archivo o cambia el nombre en **Productos → Editar**. La portada del login y la ilustración de estado vacío están en `assets/img/ui/`, y el logo, en SVG, en `assets/img/logo/`. Las fotos se generaron con IA siguiendo los lineamientos de la especificación; el logo se dibujó a mano en SVG.
 
 ## Despliegue
 

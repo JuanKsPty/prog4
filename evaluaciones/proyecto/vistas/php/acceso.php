@@ -3,8 +3,8 @@
 ?>
 <div class="acceso-foto">
   <picture>
-    <source media="(min-width: 900px)" srcset="<?= e(url('img/ui/acceso.webp')) ?>" width="1600" height="900">
-    <img src="<?= e(url('img/ui/acceso-celular.webp')) ?>" alt="" width="800" height="1000" fetchpriority="high">
+    <source media="(min-width: 900px)" srcset="<?= e(url('assets/img/ui/acceso.webp')) ?>" width="1600" height="900">
+    <img src="<?= e(url('assets/img/ui/acceso-celular.webp')) ?>" alt="" width="800" height="1000" fetchpriority="high">
   </picture>
 </div>
 <div class="acceso-mensaje">

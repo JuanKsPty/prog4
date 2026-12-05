@@ -32,7 +32,7 @@ $ganara = array_sum(array_map(fn ($l) => $l['requiere_preparacion'] && !$l['es_c
 
 $titulo = t('seguir.titulo', ['numero' => $id]);
 $seccion = 'mis_pedidos';
-$scripts = ['js/refresco.js'];
+$scripts = ['assets/js/refresco.js'];
 require __DIR__ . '/../php/header.php';
 ?>
 <div class="seguimiento" data-seguimiento data-api="<?= e(url('vistas/api/estado-pedido.php?id=' . $id)) ?>" data-estado="<?= e($estado['estado']) ?>">

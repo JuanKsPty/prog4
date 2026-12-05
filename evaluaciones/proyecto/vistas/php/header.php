@@ -17,16 +17,16 @@ $consulta = $_SERVER['QUERY_STRING'] ?? '';
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($titulo !== '' ? $titulo . ' · Bajareque' : 'Bajareque') ?></title>
-  <?php if (is_file(RAIZ . '/img/logo/favicon.svg')): ?>
-    <link rel="icon" href="<?= e(url('img/logo/favicon.svg')) ?>" type="image/svg+xml">
+  <?php if (is_file(RAIZ . '/assets/img/logo/favicon.svg')): ?>
+    <link rel="icon" href="<?= e(url('assets/img/logo/favicon.svg')) ?>" type="image/svg+xml">
   <?php endif; ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('css/base.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('css/layout.css')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/base.css')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/layout.css')) ?>">
   <?php if ($tablet): ?>
-    <link rel="stylesheet" href="<?= e(url('css/tablet.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/tablet.css')) ?>">
   <?php endif; ?>
   <?= $extra_head ?? '' ?>
 </head>

@@ -166,8 +166,8 @@ function inicio_por_rol(?string $rol): string
 function imagen_producto(?string $archivo, string $nombre, string $clase = 'foto'): string
 {
     $archivo = $archivo ? basename($archivo) : '';
-    if ($archivo !== '' && is_file(RAIZ . '/img/productos/' . $archivo)) {
-        return '<img class="' . e($clase) . '" src="' . e(url('img/productos/' . $archivo))
+    if ($archivo !== '' && is_file(RAIZ . '/assets/img/productos/' . $archivo)) {
+        return '<img class="' . e($clase) . '" src="' . e(url('assets/img/productos/' . $archivo))
             . '" alt="' . e($nombre) . '" loading="lazy" width="400" height="400">';
     }
     // Reparte el nombre en líneas de unos 12 caracteres
@@ -443,5 +443,5 @@ function logo_simbolo(string $tema = 'claro', int $tam = 32): string
 // Ilustración de estado vacío: taza vacía con la misma luz que las fotos del menú
 function imagen_vacia(): string
 {
-    return '<img class="ilustracion-vacia" src="' . e(url('img/ui/vacio.webp')) . '" alt="" width="160" height="160" loading="lazy">';
+    return '<img class="ilustracion-vacia" src="' . e(url('assets/img/ui/vacio.webp')) . '" alt="" width="160" height="160" loading="lazy">';
 }

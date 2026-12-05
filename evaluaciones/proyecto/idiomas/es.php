@@ -286,7 +286,7 @@ return [
     'productos.descripcion_campo' => 'Descripción',
     'productos.precio_base' => 'Precio base (B/.)',
     'productos.imagen' => 'Archivo de la foto',
-    'productos.imagen_ayuda' => 'Nombre del archivo en img/productos/, por ejemplo latte.webp. Si no existe se muestra una imagen con el nombre del producto.',
+    'productos.imagen_ayuda' => 'Nombre del archivo en assets/img/productos/, por ejemplo latte.webp. Si no existe se muestra una imagen con el nombre del producto.',
     'productos.requiere_preparacion' => 'Requiere preparación (pasa por la barra)',
     'productos.activo_campo' => 'Activo',
     'productos.grupos' => 'Grupos de opciones',

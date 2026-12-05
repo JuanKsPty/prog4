@@ -15,7 +15,7 @@ $textos_js = [
 $titulo = t('menu.cola');
 $seccion = 'cola';
 $tablet = true;
-$scripts = ['js/refresco.js'];
+$scripts = ['assets/js/refresco.js'];
 require __DIR__ . '/../php/header.php';
 ?>
 <script type="application/json" id="textos"><?= json_encode($textos_js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>

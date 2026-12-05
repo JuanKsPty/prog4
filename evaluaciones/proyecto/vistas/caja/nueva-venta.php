@@ -69,7 +69,7 @@ $textos_js = [
 $titulo = t('menu.nueva_venta');
 $seccion = 'nueva_venta';
 $tablet = true;
-$scripts = ['js/carrito.js'];
+$scripts = ['assets/js/carrito.js'];
 require __DIR__ . '/../php/header.php';
 ?>
 <script type="application/json" id="catalogo"><?= json_encode($catalogo, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
