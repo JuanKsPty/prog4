@@ -445,6 +445,7 @@ details summary { cursor: pointer; color: var(--caramelo); font-weight: 700; min
 .tabla-reparto td:first-child { min-width: 8rem; }
 .tabla-reparto td:first-child > span:first-child { display: block; margin-bottom: .3rem; }
 .indicadores-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.indicadores-panel .indicador strong { font-size: clamp(1.15rem, 1.5vw, 1.55rem); white-space: nowrap; }
 @media (max-width: 640px) {
   .indicadores-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
   .indicadores-panel .indicador-destacado { grid-column: 1 / -1; }
