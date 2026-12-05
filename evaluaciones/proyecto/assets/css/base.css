@@ -430,3 +430,33 @@ form[hidden] { display: none; }
   .producto-cliente h2 { font-size: 1rem; }
   .pasos li { font-size: .75rem; }
 }
+
+/* ---------- Panel del Dueño ---------- */
+
+.filtros-panel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin-bottom: 1.25rem; }
+.filtros-panel .pestanas { margin: 0; border: 0; }
+.rango-fechas { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.campo-fecha { display: inline-flex; align-items: center; gap: .5rem; }
+.campo-fecha span { font-weight: 700; color: var(--texto-suave); font-size: .9rem; }
+.tabla-reparto .parte { display: block; }
+.rango-fechas input { width: auto; }
+.grafica { position: relative; height: 300px; }
+details summary { cursor: pointer; color: var(--caramelo); font-weight: 700; min-height: var(--toque); display: flex; align-items: center; }
+.tabla-reparto td:first-child { min-width: 8rem; }
+.tabla-reparto td:first-child > span:first-child { display: block; margin-bottom: .3rem; }
+.indicadores-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+@media (max-width: 640px) {
+  .indicadores-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .indicadores-panel .indicador-destacado { grid-column: 1 / -1; }
+  .indicadores-panel .indicador strong { font-size: 1.25rem; }
+}
+.barra-reparto { display: block; height: 6px; background: var(--caramelo-suave); border-radius: 3px; overflow: hidden; }
+.barra-reparto span { display: block; height: 100%; background: var(--caramelo); border-radius: 3px; }
+
+@media (max-width: 640px) {
+  .grafica { height: 240px; }
+  .rango-fechas { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .rango-fechas .boton { grid-column: 1 / -1; }
+  .campo-fecha { display: grid; gap: .25rem; }
+  .campo-fecha input { width: 100%; min-width: 0; }
+}

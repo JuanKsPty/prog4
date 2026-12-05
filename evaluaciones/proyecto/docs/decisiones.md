@@ -66,3 +66,10 @@ La especificación (`docs/especificacion.md`) es la fuente de verdad. Aquí se a
 38. **Pago simulado:** solo se elige tarjeta o Yappy; no se piden datos de tarjeta.
 39. **Seguir pedido** muestra una línea de 4 pasos y un mensaje por estado; si se abre sin número muestra el pedido activo más reciente. El botón Cancelar solo se ve en Recibido y se oculta solo cuando la barra lo empieza. La API `api/estado-pedido.php` responde 404 si el pedido no es del cliente.
 40. **Mis puntos** muestra el saldo, la tarjeta de 8 sellos (llena cuando el saldo llega a 8 o más) y los movimientos con enlace al pedido. Los clientes no ven el detalle de pedidos ajenos ni la sección Pedidos del personal.
+
+## Fase 5: Panel del Dueño
+
+41. **Periodos.** Hoy, 7 días y 30 días cuentan hacia atrás desde hoy, incluido. El rango libre acepta fechas en cualquier orden (se ordenan) y como máximo un año; una fecha inválida usa los últimos 7 días.
+42. **Indicadores** (ventas, pedidos, ticket promedio, costo y ganancia) salen de `sp_reporte_ventas`. Se agregaron el margen, la cantidad de cancelados que no cuentan y las bebidas canjeadas. Ningún indicador suma pedidos cancelados.
+43. **Gráfica.** Una sola gráfica de Chart.js (desde CDN, solo en el Panel): barras de ventas por día, o por hora de 6:00 a 21:00 si el periodo es un solo día. Lleva tooltip con ventas y pedidos, y una tabla con los mismos datos para quien no pueda ver la gráfica. Los repartos (top 5, caja vs. app, método de pago y cajero) son tablas con una barra de proporción de un solo color, en vez de gráficas de pastel.
+44. **Ventas por cajero** solo cuenta pedidos de caja; los de la app no tienen cajero.
