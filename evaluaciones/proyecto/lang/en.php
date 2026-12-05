@@ -1,0 +1,92 @@
+<?php
+// English texts. The name "Bajareque" is not translated.
+return [
+    // Common
+    'comun.volver_inicio' => 'Back to home',
+    'comun.guardar' => 'Save',
+    'comun.cancelar' => 'Cancel',
+    'comun.eliminar' => 'Delete',
+    'comun.editar' => 'Edit',
+    'comun.agregar' => 'Add',
+    'comun.cerrar' => 'Close',
+    'comun.si' => 'Yes',
+    'comun.no' => 'No',
+    'comun.acciones' => 'Actions',
+    'comun.filtrar' => 'Filter',
+    'comun.limpiar' => 'Clear',
+    'comun.todos' => 'All',
+    'comun.activo' => 'Active',
+    'comun.inactivo' => 'Inactive',
+    'comun.sin_datos' => 'Nothing to show.',
+    'comun.total' => 'Total',
+    'comun.fecha' => 'Date',
+    'comun.nota' => 'Note',
+    'comun.cantidad' => 'Quantity',
+    'comun.precio' => 'Price',
+    'comun.nombre' => 'Name',
+    'comun.ver' => 'View',
+    'comun.volver' => 'Back',
+    'comun.opcional' => 'optional',
+
+    // Menu and top bar
+    'menu.titulo' => 'Main menu',
+    'menu.abrir' => 'Open menu',
+    'menu.salir' => 'Log out',
+    'menu.menu' => 'Menu',
+    'menu.mis_pedidos' => 'My orders',
+    'menu.mis_puntos' => 'My points',
+    'menu.panel' => 'Dashboard',
+    'menu.nueva_venta' => 'New sale',
+    'menu.cola' => 'Prep queue',
+    'menu.pedidos' => 'Orders',
+    'menu.productos' => 'Products',
+    'menu.inventario' => 'Inventory',
+    'menu.recompensas' => 'Rewards',
+    'menu.usuarios' => 'Users',
+    'menu.perfil' => 'My profile',
+    'idioma.es' => 'Spanish',
+    'idioma.en' => 'English',
+    'pie.texto' => 'Highland coffee, Boquete',
+
+    // Roles
+    'rol.dueno' => 'Owner',
+    'rol.encargado' => 'Manager',
+    'rol.cajero' => 'Cashier',
+    'rol.barista' => 'Barista',
+    'rol.cliente' => 'Customer',
+    'rol.sin_rol' => 'No role',
+
+    // Order status
+    'estado.recibido' => 'Received',
+    'estado.en_preparacion' => 'In progress',
+    'estado.listo' => 'Ready',
+    'estado.entregado' => 'Delivered',
+    'estado.cancelado' => 'Cancelled',
+
+    // Errors
+    'error.general' => 'Something went wrong. Please try again.',
+    'error.solo_post' => 'This action only accepts forms sent by POST.',
+    'error.csrf' => 'The form expired. Please try again.',
+    'error.sin_permiso' => 'You do not have permission to open that section.',
+    'error.transicion' => 'That status change is not allowed; the order has already changed.',
+    'error.puntos_insuficientes' => 'You do not have enough points for this reward.',
+    'error.usuario_protegido' => 'This user cannot be deleted.',
+    'error.en_uso' => 'It cannot be deleted because other records use it.',
+    'error.duplicado' => 'A record with that name already exists.',
+
+    // Login
+    'login.requerido' => 'Log in to continue.',
+    'login.sesion_vencida' => 'Your session expired. Please log in again.',
+    'login.desactivada' => 'Account deactivated.',
+
+    // Orders (validation)
+    'pedido.error_vacio' => 'Add at least one product.',
+    'pedido.error_producto' => 'One of the products is no longer available.',
+    'pedido.error_cantidad' => 'Quantity must be between 1 and 50.',
+    'pedido.error_no_canjeable' => '{producto} cannot be redeemed with points.',
+    'pedido.error_un_canje' => 'Only one reward per order.',
+    'pedido.error_opcion' => 'One of the chosen options does not apply to {producto}.',
+    'pedido.error_obligatorio' => 'Choose {grupo} for {producto}.',
+    'pedido.error_una' => 'Choose only one {grupo} option for {producto}.',
+    'pedido.sin_nombre' => 'No name',
+];

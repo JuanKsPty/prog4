@@ -1,0 +1,92 @@
+<?php
+// Textos en español. El nombre "Bajareque" no se traduce.
+return [
+    // Comunes
+    'comun.volver_inicio' => 'Volver al inicio',
+    'comun.guardar' => 'Guardar',
+    'comun.cancelar' => 'Cancelar',
+    'comun.eliminar' => 'Eliminar',
+    'comun.editar' => 'Editar',
+    'comun.agregar' => 'Agregar',
+    'comun.cerrar' => 'Cerrar',
+    'comun.si' => 'Sí',
+    'comun.no' => 'No',
+    'comun.acciones' => 'Acciones',
+    'comun.filtrar' => 'Filtrar',
+    'comun.limpiar' => 'Limpiar',
+    'comun.todos' => 'Todos',
+    'comun.activo' => 'Activo',
+    'comun.inactivo' => 'Inactivo',
+    'comun.sin_datos' => 'No hay datos para mostrar.',
+    'comun.total' => 'Total',
+    'comun.fecha' => 'Fecha',
+    'comun.nota' => 'Nota',
+    'comun.cantidad' => 'Cantidad',
+    'comun.precio' => 'Precio',
+    'comun.nombre' => 'Nombre',
+    'comun.ver' => 'Ver',
+    'comun.volver' => 'Volver',
+    'comun.opcional' => 'opcional',
+
+    // Menú y barra superior
+    'menu.titulo' => 'Menú principal',
+    'menu.abrir' => 'Abrir menú',
+    'menu.salir' => 'Salir',
+    'menu.menu' => 'Menú',
+    'menu.mis_pedidos' => 'Mis pedidos',
+    'menu.mis_puntos' => 'Mis puntos',
+    'menu.panel' => 'Panel',
+    'menu.nueva_venta' => 'Nueva venta',
+    'menu.cola' => 'Cola de preparación',
+    'menu.pedidos' => 'Pedidos',
+    'menu.productos' => 'Productos',
+    'menu.inventario' => 'Inventario',
+    'menu.recompensas' => 'Recompensas',
+    'menu.usuarios' => 'Usuarios',
+    'menu.perfil' => 'Mi perfil',
+    'idioma.es' => 'Español',
+    'idioma.en' => 'Inglés',
+    'pie.texto' => 'Café de altura, Boquete',
+
+    // Roles
+    'rol.dueno' => 'Dueño',
+    'rol.encargado' => 'Encargado',
+    'rol.cajero' => 'Cajero',
+    'rol.barista' => 'Barista',
+    'rol.cliente' => 'Cliente',
+    'rol.sin_rol' => 'Sin rol',
+
+    // Estados del pedido
+    'estado.recibido' => 'Recibido',
+    'estado.en_preparacion' => 'En preparación',
+    'estado.listo' => 'Listo',
+    'estado.entregado' => 'Entregado',
+    'estado.cancelado' => 'Cancelado',
+
+    // Errores
+    'error.general' => 'Ocurrió un error inesperado. Intenta de nuevo.',
+    'error.solo_post' => 'Esta acción solo acepta formularios enviados por POST.',
+    'error.csrf' => 'El formulario venció. Vuelve a intentarlo.',
+    'error.sin_permiso' => 'No tienes permiso para abrir esa sección.',
+    'error.transicion' => 'Ese cambio de estado no está permitido; el pedido ya cambió.',
+    'error.puntos_insuficientes' => 'No tienes puntos suficientes para el canje.',
+    'error.usuario_protegido' => 'Este usuario no se puede eliminar.',
+    'error.en_uso' => 'No se puede borrar porque ya se usa en otros registros.',
+    'error.duplicado' => 'Ya existe un registro con ese nombre.',
+
+    // Inicio de sesión
+    'login.requerido' => 'Inicia sesión para continuar.',
+    'login.sesion_vencida' => 'Tu sesión venció. Vuelve a iniciar sesión.',
+    'login.desactivada' => 'Cuenta desactivada.',
+
+    // Pedidos (validación)
+    'pedido.error_vacio' => 'Agrega al menos un producto.',
+    'pedido.error_producto' => 'Uno de los productos ya no está disponible.',
+    'pedido.error_cantidad' => 'La cantidad debe estar entre 1 y 50.',
+    'pedido.error_no_canjeable' => '{producto} no se puede canjear con puntos.',
+    'pedido.error_un_canje' => 'Solo se permite un canje por pedido.',
+    'pedido.error_opcion' => 'Una opción elegida no aplica a {producto}.',
+    'pedido.error_obligatorio' => 'Elige {grupo} para {producto}.',
+    'pedido.error_una' => 'Elige solo una opción de {grupo} para {producto}.',
+    'pedido.sin_nombre' => 'Sin nombre',
+];
