@@ -215,7 +215,7 @@ return [
     'cola.reventa' => '+ {n} pastry item(s) (handed out at the counter)',
     'cola.canje' => 'Reward',
     'cola.error_red' => 'Offline; retrying in 10 s.',
-    'cola.listos' => '{n} ready for pickup',
+    'cola.listos' => 'Ready to hand out: {n}',
     'cola.actualizado' => 'Updated at {hora}',
 
     // Pedidos

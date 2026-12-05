@@ -390,6 +390,11 @@
         // Evaluaciones: cada una se despliega aparte en Dokploy con su propio dominio
         const evaluaciones = [
             {
+                titulo: 'Proyecto semestral: Bajareque',
+                carpeta: 'evaluaciones/proyecto',
+                url: 'https://bajareque.prog4.juank.tech/'
+            },
+            {
                 numero: 2,
                 titulo: 'Consultorio ABC',
                 carpeta: 'evaluaciones/evaluacion2',
@@ -439,7 +444,8 @@
 
         const listaEvaluaciones = document.getElementById('lista-evaluaciones')
         ;[...evaluaciones]
-            .sort((a, b) => b.numero - a.numero)
+            // El proyecto (sin número) va primero; luego las evaluaciones, la más reciente arriba
+            .sort((a, b) => (b.numero ?? Infinity) - (a.numero ?? Infinity))
             .forEach(evaluacion => listaEvaluaciones.append(crearEntrada(evaluacion, 'Abrir evaluación', 'Evaluación')))
         document.getElementById('cantidad-evaluaciones').textContent = evaluaciones.length
         document.getElementById('seccion-evaluaciones').hidden = evaluaciones.length === 0

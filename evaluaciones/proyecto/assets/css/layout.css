@@ -139,6 +139,7 @@
   display: block; position: fixed; inset: var(--barra-alto) 0 0 0; z-index: 30; background: rgba(42, 33, 28, .45);
 }
 .modo-tablet .barra-seccion { display: block; }
+@media (max-width: 640px) { .modo-tablet .barra-seccion { display: none; } }
 
 @media (max-width: 380px) {
   .barra-usuario { max-width: 76px; }

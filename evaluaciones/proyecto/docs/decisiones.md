@@ -73,3 +73,17 @@ La especificación (`docs/especificacion.md`) es la fuente de verdad. Aquí se a
 42. **Indicadores** (ventas, pedidos, ticket promedio, costo y ganancia) salen de `sp_reporte_ventas`. Se agregaron el margen, la cantidad de cancelados que no cuentan y las bebidas canjeadas. Ningún indicador suma pedidos cancelados.
 43. **Gráfica.** Una sola gráfica de Chart.js (desde CDN, solo en el Panel): barras de ventas por día, o por hora de 6:00 a 21:00 si el periodo es un solo día. Lleva tooltip con ventas y pedidos, y una tabla con los mismos datos para quien no pueda ver la gráfica. Los repartos (top 5, caja vs. app, método de pago y cajero) son tablas con una barra de proporción de un solo color, en vez de gráficas de pastel.
 44. **Ventas por cajero** solo cuenta pedidos de caja; los de la app no tienen cajero.
+
+## Fase 6: entrega y despliegue
+
+45. **Exportación final.** `sql/bajareque_completo.sql` es un `mysqldump` hecho desde MariaDB 10.4, la versión de XAMPP, con la base recién instalada: esquema, vistas, procedimientos, catálogo, usuarios de prueba y los pedidos de ejemplo. Se importa solo (crea la base `cafeteria`) y no tiene cláusulas `DEFINER` atadas a un usuario, para que importe con cualquier usuario de MySQL. `cafeteria.sql` y `catalogo.sql` se dejaron tal cual vienen en la especificación.
+46. **Pedidos de ejemplo.** `seed.php --demo` genera unos 120 pedidos repartidos en los 30 días anteriores al día en que se corre, para que el Panel y los historiales tengan datos. En la exportación, esas fechas quedan fijas en las del día en que se generó.
+47. **Despliegue en Dokploy.** Se agregaron un `Dockerfile` (PHP 8.2 con Apache, la misma versión de PHP que XAMPP) y `docker/entrypoint.sh`, que XAMPP no usa. Al arrancar, el contenedor espera a la base y, si está vacía, le pone utf8mb4, carga `cafeteria.sql` y `catalogo.sql` y corre `seed.php --demo`. La conexión se configura con las variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS`; sin ellas usa los valores de XAMPP.
+48. **Carpetas de imágenes.** `assets/img/logo`, `productos` y `ui` llevan un `.gitkeep` para que existan aunque estén vacías: el proyecto no trae fotos ni logo (no se generan imágenes), y cada producto sin foto muestra un dibujo con su nombre.
+
+## Cómo se verificó y qué no se pudo probar
+
+- Cada fase se probó con datos reales en MariaDB, con `curl` (todos los flujos y permisos) y con Playwright (pantallas en 360, 768, 1024 y 1280 px, sin desbordes horizontales).
+- La verificación mínima del enunciado pasó completa (37 comprobaciones) en un contenedor con PHP 8.2 y MariaDB 10.4, partiendo de una base vacía y también desde la exportación final. Incluye: login de cada rol, venta en caja que descuenta inventario, pedido de la app entregado que suma 1 punto por bebida y ninguno por repostería, canje rechazado con menos de 8 puntos, cancelación que devuelve inventario y puntos, y páginas internas que llevan al login sin sesión.
+- La app se probó también dentro de una subcarpeta (`/bajareque/`), como queda en `htdocs`.
+- No se probó en un XAMPP real en Windows ni la importación desde la pantalla de phpMyAdmin: se usaron las mismas versiones de PHP y MariaDB en contenedores, y la exportación se importó con el cliente de línea de comandos.

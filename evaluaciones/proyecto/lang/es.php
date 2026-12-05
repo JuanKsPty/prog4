@@ -215,7 +215,7 @@ return [
     'cola.reventa' => '+ {n} de repostería (se entrega en caja)',
     'cola.canje' => 'Canje',
     'cola.error_red' => 'Sin conexión; se reintenta en 10 s.',
-    'cola.listos' => '{n} listos para entregar',
+    'cola.listos' => 'Listos para entregar: {n}',
     'cola.actualizado' => 'Actualizado a las {hora}',
 
     // Pedidos

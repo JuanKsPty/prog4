@@ -1,0 +1,82 @@
+# Bajareque
+
+Bajareque es la app web de una cafetería. El personal registra y prepara los pedidos, y los clientes piden desde su cuenta y juntan puntos: 8 puntos dan una bebida gratis. El Dueño ve ventas, costos, ganancias e inventario.
+
+Es el proyecto semestral de Desarrollo Web. Está hecho en PHP 8 sin framework, MariaDB/MySQL, HTML5, CSS3 y JavaScript sin librerías. La única librería externa es Chart.js, desde CDN y solo en el Panel.
+
+- **En línea:** <https://bajareque.prog4.juank.tech/>
+- **Especificación (fuente de verdad):** [docs/especificacion.md](docs/especificacion.md)
+- **Decisiones tomadas durante el desarrollo:** [docs/decisiones.md](docs/decisiones.md)
+
+## Usuarios de prueba
+
+| Usuario | Contraseña | Rol | Entra a |
+| --- | --- | --- | --- |
+| `admin` | `adminX1473` | Dueño | Panel |
+| `encargado` | `encargadoX1473` | Encargado | Inventario |
+| `cajero` | `cajeroX1473` | Cajero | Nueva venta |
+| `barista` | `baristaX1473` | Barista | Cola de preparación |
+| `cliente` | `clienteX1473` | Cliente | Menú (15 puntos) |
+| `maria` | `mariaX1473` | Cliente | Menú (102 puntos, con historial) |
+
+También se puede crear una cuenta de cliente nueva desde **Crear cuenta** en la pantalla de inicio de sesión.
+
+## Instalación en XAMPP
+
+Requisitos: XAMPP con PHP 8.1 o superior y MariaDB 10.4 o superior. Se probó con PHP 8.2 y MariaDB 10.4, las versiones de XAMPP.
+
+1. Copia la carpeta del proyecto a `C:\xampp\htdocs\bajareque` en Windows o a `/Applications/XAMPP/htdocs/bajareque` en macOS.
+2. En el panel de XAMPP, inicia **Apache** y **MySQL**.
+3. Abre <http://localhost/phpmyadmin>, ve a **Importar** y elige `sql/bajareque_completo.sql`. El archivo crea la base `cafeteria` con todo listo: tablas, vistas, procedimientos almacenados, catálogo, usuarios de prueba y 120 pedidos de ejemplo.
+4. Abre <http://localhost/bajareque/> e inicia sesión con un usuario de la tabla.
+
+La conexión usa `root` sin contraseña en `localhost:3306`, como viene XAMPP. Si tu MySQL es distinto, cambia los valores por defecto en `config/db.php` o define las variables de entorno `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS`.
+
+### Instalar la base desde cero
+
+Para empezar sin pedidos de ejemplo, en lugar del paso 3:
+
+1. En phpMyAdmin, importa `sql/cafeteria.sql`: crea la base, las tablas, las vistas y los procedimientos.
+2. Importa `sql/catalogo.sql`: insumos, categorías, productos, opciones y recetas.
+3. Desde una terminal, en la carpeta del proyecto, crea los usuarios de prueba:
+
+   ```
+   C:\xampp\php\php.exe sql\seed.php
+   ```
+
+   Con `--demo` también genera un mes de pedidos de ejemplo y la clienta `maria`.
+
+## Qué hace cada rol
+
+| Rol | Secciones |
+| --- | --- |
+| Cliente | Menú con fotos y carrito, recoger en caja o al carro, pago simulado, canje de puntos, Seguir pedido (se actualiza cada 10 s), Mis pedidos, Mis puntos |
+| Cajero | Nueva venta (tablet), Cola de preparación (solo ver), Pedidos: entregar, cancelar y su historial |
+| Barista | Cola de preparación (tablet, se actualiza cada 10 s), Pedidos listos para entregar, Inventario (solo ver) |
+| Encargado | Inventario: stock, alertas, entradas, ajustes y merma; Productos, categorías, opciones y recetas |
+| Dueño | Todo lo anterior, más Panel de reportes, costos, Recompensas y Usuarios |
+
+Todos los roles tienen Mi perfil y pueden cambiar entre español e inglés.
+
+## Estructura
+
+```
+config/       conexión y constantes (PUNTOS_CANJE = 8, zona horaria)
+includes/     sesión y permisos, encabezado, menú, pie, funciones y lógica de pedidos
+lang/         textos en español e inglés
+sql/          cafeteria.sql, catalogo.sql, seed.php y la exportación completa
+api/          JSON para el refresco de la cola y del seguimiento
+caja/, barra/, pedidos/, productos/, inventario/, recompensas/, usuarios/, panel/, perfil/, cliente/
+assets/       CSS, JavaScript e imágenes de productos
+docs/         especificación y decisiones
+```
+
+`config/`, `includes/` y `sql/` tienen un `.htaccess` que bloquea el acceso desde el navegador.
+
+## Fotos de los productos
+
+Cada producto guarda el nombre de su foto, por ejemplo `latte.webp`, y la busca en `assets/img/productos/`. Si el archivo no existe, se muestra un dibujo con el nombre del producto. Para poner fotos, copia los archivos con esos nombres a esa carpeta, o cambia el nombre en **Productos → Editar**.
+
+## Despliegue
+
+El `Dockerfile` y `docker/entrypoint.sh` solo sirven para el despliegue en Dokploy; XAMPP no los usa. La imagen usa PHP 8.2 con Apache. Al arrancar, espera a la base de datos y, si está vacía, carga `cafeteria.sql` y `catalogo.sql` y corre `sql/seed.php --demo`.
