@@ -8,9 +8,6 @@ $con_sesion = isset($USUARIO);
 <?php else: ?>
 </main>
 <?php endif; ?>
-<footer class="pie">
-  <span>Bajareque · <?= e(t('pie.texto')) ?> · <?= date('Y') ?></span>
-</footer>
 <?php foreach ($scripts ?? [] as $script): ?>
   <script src="<?= e(url($script)) ?>"></script>
 <?php endforeach; ?>

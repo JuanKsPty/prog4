@@ -197,6 +197,7 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .rejilla-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 
 .vacio { text-align: center; color: var(--texto-suave); padding: 2rem 1rem; }
+.ilustracion-vacia { display: block; width: 140px; height: 140px; margin: 0 auto .75rem; border-radius: 50%; object-fit: cover; }
 .vacio svg { width: 64px; height: 64px; stroke: var(--borde); fill: none; stroke-width: 1.5; margin-bottom: .5rem; }
 
 .lista-simple { list-style: none; margin: 0; padding: 0; }

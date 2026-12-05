@@ -32,8 +32,11 @@ if (es_post()) {
 $titulo = t('registro.titulo');
 require __DIR__ . '/includes/header.php';
 ?>
+<div class="acceso">
+<?php require __DIR__ . '/includes/acceso.php'; ?>
 <section class="caja-acceso caja-acceso-ancha">
-  <div class="tarjeta">
+  <div class="tarjeta-acceso">
+    <p class="logo-acceso"><?= logo_simbolo('claro', 48) ?><span>bajareque</span></p>
     <h1><?= e(t('registro.titulo')) ?></h1>
     <p class="lema"><?= e(t('registro.lema', ['puntos' => PUNTOS_CANJE])) ?></p>
     <form method="post" class="formulario" novalidate>
@@ -53,7 +56,8 @@ require __DIR__ . '/includes/header.php';
       </div>
       <button type="submit" class="boton boton-principal boton-ancho"><?= e(t('registro.crear')) ?></button>
     </form>
-    <p class="mt-1 sin-margen"><?= e(t('registro.con_cuenta')) ?> <a href="<?= e(url('login.php')) ?>"><?= e(t('login.entrar')) ?></a></p>
+    <p class="acceso-otra"><?= e(t('registro.con_cuenta')) ?> <a href="<?= e(url('login.php')) ?>"><?= e(t('login.entrar')) ?></a></p>
   </div>
 </section>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

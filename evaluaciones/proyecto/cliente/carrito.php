@@ -145,6 +145,7 @@ require '../includes/header.php';
 
 <?php if (!$lineas): ?>
   <section class="tarjeta vacio">
+    <?= imagen_vacia() ?>
     <p><?= e(t('cliente.carrito_vacio')) ?></p>
     <a class="boton boton-principal" href="<?= e(url('cliente/menu.php')) ?>"><?= e(t('cliente.ver_menu')) ?></a>
   </section>

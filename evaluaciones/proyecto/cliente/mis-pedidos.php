@@ -55,7 +55,7 @@ require '../includes/header.php';
 <section class="tarjeta">
   <h2><?= e(t('mis_pedidos.historial')) ?></h2>
   <?php if (!$historial): ?>
-    <p class="vacio"><?= e(t('mis_pedidos.sin_historial')) ?></p>
+    <div class="vacio"><?= imagen_vacia() ?><p><?= e(t('mis_pedidos.sin_historial')) ?></p></div>
   <?php else: ?>
     <div class="tabla-envoltura">
       <table class="tabla tabla-apilada">

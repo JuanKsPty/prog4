@@ -425,3 +425,23 @@ function casilla_post(string $campo): int
 {
     return !empty($_POST[$campo]) ? 1 : 0;
 }
+
+// Símbolo del logo (gota-grano) en SVG. Tema "claro": gota espresso sobre fondo claro;
+// "oscuro": monocromo crema sobre espresso o caramelo. Bajo 48 px no lleva los trazos de llovizna.
+function logo_simbolo(string $tema = 'claro', int $tam = 32): string
+{
+    [$gota, $grieta, $llovizna] = $tema === 'oscuro' ? ['#FAF6F0', '#3B2A20', '#FAF6F0'] : ['#3B2A20', '#FAF6F0', '#A0592A'];
+    $trazos = $tam >= 48
+        ? '<path d="M46 6l-3.5 7M55 13l-3.5 7" fill="none" stroke="' . $llovizna . '" stroke-width="4" stroke-linecap="round"/>'
+        : '';
+    return '<svg class="logo-simbolo" viewBox="0 0 64 64" width="' . $tam . '" height="' . $tam . '" aria-hidden="true" focusable="false">'
+        . '<path d="M32 4C32 4 12 27 12 40a20 20 0 0 0 40 0C52 27 32 4 32 4Z" fill="' . $gota . '"/>'
+        . '<path d="M35 19c-7 8-1 15-3 22-1 5-3 8-5 10" fill="none" stroke="' . $grieta . '" stroke-width="4" stroke-linecap="round"/>'
+        . $trazos . '</svg>';
+}
+
+// Ilustración de estado vacío: taza vacía con la misma luz que las fotos del menú
+function imagen_vacia(): string
+{
+    return '<img class="ilustracion-vacia" src="' . e(url('assets/img/ui/vacio.webp')) . '" alt="" width="160" height="160" loading="lazy">';
+}

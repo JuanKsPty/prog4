@@ -12,11 +12,9 @@
   color: #fff; text-decoration: none; font-weight: 600; font-size: 1.4rem; letter-spacing: .01em;
   text-transform: lowercase; white-space: nowrap;
 }
+.marca { display: inline-flex; align-items: center; gap: .45rem; }
 .marca:hover { color: #fff; }
-.marca::after {
-  content: ""; display: inline-block; width: .35em; height: .35em; margin-left: .15em;
-  border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: var(--caramelo);
-}
+.marca .logo-simbolo { flex-shrink: 0; }
 .barra-seccion {
   color: #E8DCCD; font-weight: 600; padding-left: .75rem; margin-left: .25rem;
   border-left: 1px solid rgba(255, 255, 255, .2);
@@ -72,17 +70,64 @@
 
 /* ---------- Páginas públicas (login y registro) ---------- */
 
-.contenido-publico {
-  min-height: calc(100vh - var(--barra-alto) - 48px);
-  display: grid; place-items: center; padding: 2rem 1rem;
+.contenido-publico { min-height: calc(100vh - var(--barra-alto)); display: grid; }
+.acceso {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: center; gap: 2rem;
+  min-height: calc(100vh - var(--barra-alto)); padding: clamp(1.5rem, 4vw, 3.5rem);
 }
-.caja-acceso { width: 100%; max-width: 440px; }
-.caja-acceso-ancha { max-width: 640px; }
-.caja-acceso h1 { font-size: 1.5rem; }
-.caja-acceso .lema { color: var(--texto-suave); margin-bottom: 1.25rem; }
+.acceso:has(.caja-acceso-ancha) { grid-template-columns: minmax(0, 1fr) minmax(0, 600px); }
 
-.pie { text-align: center; font-size: .82rem; color: var(--texto-suave); padding: .9rem 1rem; }
-.con-sesion .pie { border-top: 1px solid var(--borde); }
+.acceso-foto { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--espresso); }
+.acceso-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+.acceso-foto::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(42, 30, 22, .55) 0%, rgba(42, 30, 22, 0) 55%),
+    linear-gradient(90deg, rgba(42, 30, 22, .6) 0%, rgba(42, 30, 22, .2) 50%, rgba(42, 30, 22, .3) 100%);
+}
+
+.acceso-mensaje { align-self: start; color: #fff; max-width: 30rem; padding-top: clamp(0rem, 4vh, 2.5rem); }
+.acceso-titular { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 700; line-height: 1.12; margin: 0 0 1rem; text-wrap: balance; }
+.acceso-beneficios { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .45rem; color: #F3E9DF; font-weight: 600; }
+.acceso-beneficios li { display: flex; gap: .6rem; align-items: baseline; }
+.acceso-beneficios li::before {
+  content: ""; flex-shrink: 0; width: .55em; height: .55em; transform: translateY(-.05em);
+  border-radius: 50% 0 50% 50%; rotate: -45deg; background: var(--caramelo);
+}
+.acceso-lugar { margin: 0; font-size: .85rem; color: #D9C8B8; }
+
+.caja-acceso { width: 100%; }
+.tarjeta-acceso {
+  background: var(--superficie); border-radius: var(--radio-grande);
+  box-shadow: 0 10px 40px rgba(30, 20, 14, .28); padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.logo-acceso {
+  display: flex; align-items: center; gap: .5rem; margin: 0 0 1.25rem;
+  font-size: 1.6rem; font-weight: 600; color: var(--espresso); line-height: 1;
+}
+.caja-acceso h1 { font-size: 1.6rem; margin-bottom: .35rem; }
+.caja-acceso .lema { color: var(--texto-suave); margin-bottom: 1.5rem; }
+.acceso-otra { margin: 1.25rem 0 0; }
+.acceso-personal {
+  margin: 1.25rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--borde);
+  font-size: .9rem; color: var(--texto-suave);
+}
+
+@media (max-width: 899px) {
+  .acceso, .acceso:has(.caja-acceso-ancha) {
+    grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0;
+    padding: 0; background: var(--crema);
+  }
+  .acceso-foto { position: relative; inset: auto; z-index: 0; height: clamp(220px, 38vh, 320px); grid-row: 1; grid-column: 1; }
+  .acceso-foto img { object-position: center 70%; }
+  .acceso-foto::after { background: linear-gradient(to top, rgba(42, 30, 22, .8) 0%, rgba(42, 30, 22, .2) 60%, rgba(42, 30, 22, 0) 100%); }
+  .acceso-mensaje { grid-row: 1; grid-column: 1; align-self: end; position: relative; z-index: 1; padding: 0 1.1rem 2.75rem; }
+  .acceso-titular { font-size: 1.45rem; margin: 0; }
+  .acceso-beneficios, .acceso-lugar { display: none; }
+  .caja-acceso { grid-row: 2; position: relative; z-index: 1; margin-top: -1.5rem; padding: 0 .75rem 2rem; }
+  .tarjeta-acceso { max-width: 560px; margin: 0 auto; box-shadow: var(--sombra); }
+}
 
 /* ---------- Tablet: menú de solo íconos ---------- */
 

@@ -91,6 +91,11 @@ return [
     'pedido.sin_nombre' => 'Sin nombre',
 
     // Inicio de sesión
+    'acceso.titular' => 'Café de altura de Boquete, sin hacer fila.',
+    'acceso.beneficio_pedir' => 'Pide desde tu celular y recógelo en caja o en tu carro.',
+    'acceso.beneficio_puntos' => 'Cada bebida te suma 1 punto.',
+    'acceso.beneficio_canje' => 'Con {puntos} puntos, la siguiente va por la casa.',
+    'acceso.personal' => '¿Trabajas en Bajareque? Entra con el usuario que te dio el Dueño.',
     'login.titulo' => 'Iniciar sesión',
     'login.lema' => 'Pide sin hacer fila y junta puntos: la octava bebida va por la casa.',
     'login.incorrecto' => 'Usuario o contraseña incorrectos.',

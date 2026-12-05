@@ -73,9 +73,9 @@ docs/         especificación y decisiones
 
 `config/`, `includes/` y `sql/` tienen un `.htaccess` que bloquea el acceso desde el navegador.
 
-## Fotos de los productos
+## Fotos y logo
 
-Cada producto guarda el nombre de su foto, por ejemplo `latte.webp`, y la busca en `assets/img/productos/`. Si el archivo no existe, se muestra un dibujo con el nombre del producto. Para poner fotos, copia los archivos con esos nombres a esa carpeta, o cambia el nombre en **Productos → Editar**.
+Las fotos de los productos están en `assets/img/productos/` (800 × 800 WebP) y cada producto guarda el nombre de la suya, por ejemplo `latte.webp`. Si un archivo no existe, se muestra un dibujo con el nombre del producto; para cambiar una foto, reemplaza el archivo o cambia el nombre en **Productos → Editar**. La portada del login y la ilustración de estado vacío están en `assets/img/ui/`, y el logo, en SVG, en `assets/img/logo/`. Las fotos se generaron con IA siguiendo los lineamientos de la especificación; el logo se dibujó a mano en SVG.
 
 ## Despliegue
 

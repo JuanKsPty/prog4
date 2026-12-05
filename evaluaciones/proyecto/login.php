@@ -34,8 +34,11 @@ if (es_post()) {
 $titulo = t('login.titulo');
 require __DIR__ . '/includes/header.php';
 ?>
+<div class="acceso">
+<?php require __DIR__ . '/includes/acceso.php'; ?>
 <section class="caja-acceso">
-  <div class="tarjeta">
+  <div class="tarjeta-acceso">
+    <p class="logo-acceso"><?= logo_simbolo('claro', 48) ?><span>bajareque</span></p>
     <h1><?= e(t('login.titulo')) ?></h1>
     <p class="lema"><?= e(t('login.lema')) ?></p>
     <?php if ($error): ?>
@@ -53,7 +56,9 @@ require __DIR__ . '/includes/header.php';
       </div>
       <button type="submit" class="boton boton-principal boton-ancho"><?= e(t('login.entrar')) ?></button>
     </form>
-    <p class="mt-1 sin-margen"><?= e(t('login.sin_cuenta')) ?> <a href="<?= e(url('registro.php')) ?>"><?= e(t('login.crear_cuenta')) ?></a></p>
+    <p class="acceso-otra"><?= e(t('login.sin_cuenta')) ?> <a href="<?= e(url('registro.php')) ?>"><?= e(t('login.crear_cuenta')) ?></a></p>
+    <p class="acceso-personal"><?= e(t('acceso.personal')) ?></p>
   </div>
 </section>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

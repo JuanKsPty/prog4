@@ -91,6 +91,11 @@ return [
     'pedido.sin_nombre' => 'No name',
 
     // Inicio de sesión
+    'acceso.titular' => 'Highland coffee from Boquete, no lines.',
+    'acceso.beneficio_pedir' => 'Order from your phone and pick it up at the counter or in your car.',
+    'acceso.beneficio_puntos' => 'Every drink earns you 1 point.',
+    'acceso.beneficio_canje' => 'With {puntos} points, the next one is on the house.',
+    'acceso.personal' => 'Work at Bajareque? Sign in with the username the Owner gave you.',
     'login.titulo' => 'Log in',
     'login.lema' => 'Order without the line and collect points: your eighth drink is on us.',
     'login.incorrecto' => 'Incorrect username or password.',

@@ -41,7 +41,7 @@ $consulta = $_SERVER['QUERY_STRING'] ?? '';
       <span class="solo-lector"><?= e(t('menu.abrir')) ?></span>
     </label>
   <?php endif; ?>
-  <a class="marca" href="<?= e(url()) ?>">bajareque</a>
+  <a class="marca" href="<?= e(url()) ?>"><?= logo_simbolo('oscuro', 28) ?><span>bajareque</span></a>
   <?php if ($titulo !== ''): ?>
     <span class="barra-seccion"><?= e($titulo) ?></span>
   <?php endif; ?>

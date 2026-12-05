@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bajareque">
+  <path d="M32 4C32 4 12 27 12 40a20 20 0 0 0 40 0C52 27 32 4 32 4Z" fill="#3B2A20"/>
+  <path d="M35 19c-7 8-1 15-3 22-1 5-3 8-5 10" fill="none" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M46 6l-3.5 7M55 13l-3.5 7" fill="none" stroke="#A0592A" stroke-width="4" stroke-linecap="round"/>
+</svg>
