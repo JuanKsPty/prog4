@@ -155,7 +155,7 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .tabla th, .tabla td { padding: .7rem .75rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: middle; }
 .tabla th { font-size: .85rem; color: var(--texto-suave); font-weight: 700; background: #FCFAF7; }
 .tabla tr:last-child td { border-bottom: 0; }
-.tabla .numero { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla .numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tabla .fila-alerta td { background: #FDF3F2; }
 .tabla td form { display: inline; }
 .celda-acciones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
@@ -169,9 +169,9 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
     margin-bottom: .75rem; padding: .4rem .2rem;
   }
   .tabla-apilada .fila-alerta { border-color: #F0C4BF; }
-  .tabla-apilada td { border: 0; padding: .35rem .75rem; display: flex; gap: 1rem; justify-content: space-between; text-align: right; }
-  .tabla-apilada td.numero { text-align: right; }
-  .tabla-apilada td::before { content: attr(data-label); font-weight: 700; color: var(--texto-suave); text-align: left; flex-shrink: 0; }
+  .tabla-apilada td { border: 0; padding: .35rem .75rem; text-align: right; overflow: hidden; }
+  .tabla-apilada td::before { content: attr(data-label); float: left; margin-right: 1rem; font-weight: 700; color: var(--texto-suave); text-align: left; }
+  .tabla-apilada td > form, .tabla-apilada td > .celda-acciones { display: inline-flex; }
   .tabla-apilada td[data-label=""]::before { content: none; }
   .tabla-apilada .celda-acciones { justify-content: flex-end; }
 }
@@ -300,4 +300,33 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
   .tabla-apilada tfoot td::before { content: none; }
   .datos { grid-template-columns: 1fr; gap: .1rem; }
   .datos dd { margin-bottom: .5rem; }
+}
+
+/* ---------- Indicadores (Panel, Recompensas, Mis puntos) ---------- */
+
+.indicadores { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin-bottom: 1.25rem; }
+.indicador {
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-grande);
+  padding: 1rem 1.1rem; box-shadow: var(--sombra); display: grid; gap: .2rem;
+}
+.indicador span { color: var(--texto-suave); font-weight: 600; font-size: .9rem; }
+.indicador strong { font-size: 1.55rem; color: var(--espresso); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.indicador small { color: var(--texto-suave); }
+.indicador-destacado { background: var(--espresso); border-color: var(--espresso); }
+.indicador-destacado span, .indicador-destacado small { color: #E8DCCD; }
+.indicador-destacado strong { color: #fff; }
+
+/* ---------- Productos ---------- */
+
+.producto-celda { display: flex; align-items: center; gap: .75rem; }
+.miniatura { width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; object-fit: cover; }
+.producto-formulario { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.producto-formulario > .acciones-formulario { grid-column: 1 / -1; }
+.vista-previa { max-width: 220px; }
+
+@media (max-width: 860px) {
+  .producto-formulario { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .tabla-apilada .producto-celda { justify-content: flex-end; text-align: right; }
 }

@@ -45,3 +45,14 @@ La especificación (`docs/especificacion.md`) es la fuente de verdad. Aquí se a
 23. **Pedidos.** "Listos para entregar" pone primero los de carro. El historial abre por defecto en el día de hoy, admite filtros de fecha, estado y origen, y muestra hasta 300 pedidos. El Cajero ve solo los pedidos que él cobró ("Mis ventas"); el Dueño ve todos y puede filtrar por cajero, incluido "usuario eliminado". El Barista ve solo los listos.
 24. **Datos del carro.** Se guardan en `pedido.datos_carro` como "PLACA · Color" (placa en mayúsculas), que también se lee bien en phpMyAdmin.
 25. **Unidades.** En pantalla, la unidad `unidad` se muestra como "unidades" / "units".
+
+## Fase 3: catálogo e inventario
+
+26. **"Solo cantidades vendidas" para el Encargado.** La tabla de permisos le da al Encargado reportes de cantidades, pero el mapa de navegación deja el Panel solo al Dueño. Se resolvió con una columna "Vendidas (30 días)" en Productos, visible para Encargado y Dueño, sin montos.
+27. **Costos solo para el Dueño.** El Encargado no ve costos en ninguna pantalla. El Dueño ve, además, el costo base de cada producto (suma de la receta), el costo por insumo en la receta, el valor del inventario y edita el costo unitario de cada insumo desde Inventario. Un insumo nuevo creado por el Encargado nace con costo 0 hasta que el Dueño lo fije.
+28. **Foto del producto.** El formulario guarda solo el nombre del archivo (`latte.webp`) que vive en `assets/img/productos/`; no hay subida de archivos. Si el archivo no existe se dibuja un SVG con el nombre del producto.
+29. **Borrar vs. desactivar.** Productos y opciones que ya se vendieron no se pueden borrar (la FK lo impide) y el mensaje sugiere desactivarlos. Una categoría solo se borra si no tiene productos. Borrar un grupo borra sus opciones, salvo que alguna ya se haya vendido. Los insumos no se borran (tienen historial de movimientos); no lo pide ningún RF.
+30. **Canjeable e incluida en canje** solo se editan en Recompensas (Dueño), no en Productos ni en Opciones, donde se muestran como información. La repostería nunca es canjeable: el servidor lo ignora aunque llegue marcado.
+31. **Movimientos de inventario.** Entrada y merma piden la cantidad que entra o se pierde (mayor que 0). El Ajuste pide el conteo físico y guarda como movimiento la diferencia con el stock del sistema. La merma mayor al stock se rechaza. Un insumo nuevo empieza en 0 y se carga con una Entrada. Cada movimiento y la actualización de `stock_actual` van en una transacción con bloqueo de la fila (`FOR UPDATE`). No hay procedimiento almacenado para esto en la especificación, así que se hace en PHP.
+32. **Alerta de stock bajo:** `stock_actual < stock_minimo`. El Barista ve Inventario sin formularios ni costos, y el servidor rechaza cualquier cambio que intente.
+33. **Receta.** Agregar un insumo que ya está en la receta actualiza su cantidad. La pantalla recuerda que el vaso y la leche los ponen las opciones de Tamaño y Leche.

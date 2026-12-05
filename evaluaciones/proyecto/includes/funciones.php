@@ -400,3 +400,28 @@ function unidad(string $unidad): string
 {
     return t('unidad.' . $unidad);
 }
+
+// Pestañas de navegación entre páginas de una sección: [ruta => texto]
+function pestanas(array $items, string $activa): string
+{
+    $html = '<nav class="pestanas">';
+    foreach ($items as $ruta => $texto) {
+        $html .= '<a href="' . e(url($ruta)) . '"' . ($ruta === $activa ? ' class="activo" aria-current="page"' : '') . '>' . e($texto) . '</a>';
+    }
+    return $html . '</nav>';
+}
+
+function pestanas_productos(string $activa): string
+{
+    return pestanas([
+        'productos/index.php' => t('productos.titulo'),
+        'productos/categorias.php' => t('categorias.titulo'),
+        'productos/opciones.php' => t('opciones.titulo'),
+    ], $activa);
+}
+
+// Casilla de verificación marcada en el POST
+function casilla_post(string $campo): int
+{
+    return !empty($_POST[$campo]) ? 1 : 0;
+}
