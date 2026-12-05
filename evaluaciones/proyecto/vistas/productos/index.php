@@ -1,6 +1,6 @@
 <?php
 // CU-07 Productos: lista, activar o desactivar y eliminar (solo si nunca se vendió)
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_ENCARGADO, ROL_DUENO]);
 
 $es_dueno = tiene_rol([ROL_DUENO]);
@@ -24,7 +24,7 @@ if (es_post()) {
             flash('error', $e->getCode() === 1451 ? t('productos.error_vendido', ['producto' => $producto['nombre']]) : mensaje_error_bd($e));
         }
     }
-    redirigir(ruta_volver('vistas/productos.php'));
+    redirigir(ruta_volver('vistas/productos/index.php'));
 }
 
 $categorias = consultar('SELECT id_categoria, nombre FROM categoria ORDER BY orden, nombre');
@@ -43,20 +43,20 @@ if ($filtro) {
 }
 $sql .= ' ORDER BY c.orden, p.id_producto';
 $productos = consultar($sql, $params);
-$volver = 'vistas/productos.php' . ($filtro ? '?categoria=' . $filtro : '');
+$volver = 'vistas/productos/index.php' . ($filtro ? '?categoria=' . $filtro : '');
 
 $titulo = t('productos.titulo');
 $seccion = 'productos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('productos.titulo')) ?></h1>
     <p><?= e(t('productos.descripcion')) ?></p>
   </div>
-  <a class="boton boton-principal" href="<?= e(url('vistas/editar-producto.php')) ?>">+ <?= e(t('productos.nuevo')) ?></a>
+  <a class="boton boton-principal" href="<?= e(url('vistas/productos/editar.php')) ?>">+ <?= e(t('productos.nuevo')) ?></a>
 </div>
-<?= pestanas_productos('vistas/productos.php') ?>
+<?= pestanas_productos('vistas/productos/index.php') ?>
 
 <form method="get" class="acciones-formulario" style="margin-bottom:1rem">
   <label for="categoria" class="solo-lector"><?= e(t('productos.categoria')) ?></label>
@@ -107,8 +107,8 @@ require __DIR__ . '/php/header.php';
           </td>
           <td data-label="<?= e(t('comun.acciones')) ?>">
             <div class="celda-acciones">
-              <a class="boton boton-chico" href="<?= e(url('vistas/editar-producto.php?id=' . $p['id_producto'])) ?>"><?= e(t('comun.editar')) ?></a>
-              <a class="boton boton-chico" href="<?= e(url('vistas/receta.php?id=' . $p['id_producto'])) ?>"><?= e(t('receta.titulo_corto')) ?></a>
+              <a class="boton boton-chico" href="<?= e(url('vistas/productos/editar.php?id=' . $p['id_producto'])) ?>"><?= e(t('comun.editar')) ?></a>
+              <a class="boton boton-chico" href="<?= e(url('vistas/productos/receta.php?id=' . $p['id_producto'])) ?>"><?= e(t('receta.titulo_corto')) ?></a>
               <form method="post">
                 <?= csrf_campo() ?>
                 <input type="hidden" name="accion" value="activo">
@@ -136,4 +136,4 @@ require __DIR__ . '/php/header.php';
   </table>
 </div>
 <p class="suave mt-1"><small><?= e(t('productos.nota_vendidas')) ?></small></p>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

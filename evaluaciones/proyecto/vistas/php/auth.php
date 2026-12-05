@@ -6,7 +6,7 @@ require_once __DIR__ . '/funciones.php';
 
 function es_peticion_api(): bool
 {
-    return str_starts_with(basename($_SERVER['SCRIPT_NAME'] ?? ''), 'api_');
+    return str_contains($_SERVER['SCRIPT_NAME'] ?? '', '/vistas/api/');
 }
 
 function negar_acceso(int $codigo, string $mensaje, string $destino): never

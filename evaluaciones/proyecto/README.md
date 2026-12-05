@@ -60,21 +60,31 @@ Todos los roles tienen Mi perfil y pueden cambiar entre español e inglés.
 
 ## Estructura
 
-La misma estructura de los laboratorios y el parcial:
+La misma estructura de los laboratorios y el parcial, con una carpeta por sección dentro de `vistas/`:
 
 ```
 index.php, login.php, registro.php   páginas públicas
-css/, js/, img/   estilos, scripts e imágenes (productos, logo y portada)
-idiomas/          textos en español e inglés
-vistas/           una página por pantalla: menu.php, carrito.php, nueva-venta.php, cola.php, panel.php…
-vistas/php/       conexión, constantes, sesión y permisos, encabezado, menú, funciones,
-                  lógica de pedidos, los *_post.php que reciben formularios, salir.php
-                  y las respuestas JSON (api_*.php)
-sql/              cafeteria.sql, catalogo.sql, seed.php y la exportación completa
-docs/             especificación y decisiones
+css/, js/, img/     estilos, scripts e imágenes (productos, logo y portada)
+idiomas/            textos en español e inglés
+vistas/
+  cliente/          menú, carrito, seguir pedido, mis pedidos y mis puntos
+  caja/             nueva venta (tablet)
+  barra/            cola de preparación (tablet)
+  pedidos/          listos para entregar, historial, detalle, cambiar estado y cancelar
+  productos/        productos, categorías, opciones y recetas
+  inventario/       stock, alertas, entradas, ajustes y merma
+  recompensas/      productos canjeables
+  usuarios/         personal y clientes
+  panel/            reportes del Dueño
+  perfil/           datos, contraseña e idioma
+  api/              JSON para el refresco de la cola y del seguimiento
+  php/              lógica compartida: conexión, constantes, sesión y permisos,
+                    encabezado, menú, funciones, lógica de pedidos, idioma y salir
+sql/                cafeteria.sql, catalogo.sql, seed.php y la exportación completa
+docs/               especificación y decisiones
 ```
 
-`vistas/php/` y `sql/` tienen un `.htaccess` que bloquea el acceso desde el navegador; en `vistas/php/` solo se pueden abrir los `*_post.php`, `salir.php` y los `api_*.php`.
+Los archivos que solo reciben un formulario terminan en `_post.php` y están en la carpeta de su sección. `vistas/php/` y `sql/` tienen un `.htaccess` que bloquea el acceso desde el navegador; en `vistas/php/` solo se pueden abrir `salir.php` e `idioma_post.php`.
 
 ## Fotos y logo
 

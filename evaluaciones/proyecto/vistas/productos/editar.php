@@ -1,13 +1,13 @@
 <?php
 // CU-07 Crear o editar un producto: datos, categoría y grupos de opciones que aplican
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_ENCARGADO, ROL_DUENO]);
 
 $id = (int) ($_GET['id'] ?? 0);
 $producto = $id ? consultar_uno('SELECT * FROM producto WHERE id_producto = ?', [$id]) : null;
 if ($id && !$producto) {
     flash('error', t('productos.no_existe'));
-    redirigir('vistas/productos.php');
+    redirigir('vistas/productos/index.php');
 }
 $categorias = consultar('SELECT id_categoria, nombre FROM categoria ORDER BY orden, nombre');
 $grupos = consultar('SELECT id_grupo, nombre, seleccion, obligatorio FROM grupo_opcion ORDER BY id_grupo');
@@ -80,23 +80,23 @@ if (es_post()) {
         }
         if ($producto) {
             flash('exito', t('productos.guardado', ['producto' => $datos['nombre']]));
-            redirigir('vistas/productos.php');
+            redirigir('vistas/productos/index.php');
         }
         flash('exito', t('productos.creado', ['producto' => $datos['nombre']]));
-        redirigir('vistas/receta.php?id=' . $id);
+        redirigir('vistas/productos/receta.php?id=' . $id);
     }
 }
 
 $titulo = $producto ? t('productos.editar', ['producto' => $producto['nombre']]) : t('productos.nuevo');
 $seccion = 'productos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e($titulo) ?></h1>
     <p><?= e(t('productos.editar_ayuda')) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/productos.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
+  <a class="boton boton-texto" href="<?= e(url('vistas/productos/index.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
 </div>
 
 <form method="post" class="rejilla producto-formulario" novalidate>
@@ -141,10 +141,10 @@ require __DIR__ . '/php/header.php';
 
   <div class="acciones-formulario">
     <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
-    <a class="boton boton-texto" href="<?= e(url('vistas/productos.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
+    <a class="boton boton-texto" href="<?= e(url('vistas/productos/index.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
     <?php if ($producto): ?>
-      <a class="boton boton-texto" href="<?= e(url('vistas/receta.php?id=' . $id)) ?>"><?= e(t('receta.ir')) ?> →</a>
+      <a class="boton boton-texto" href="<?= e(url('vistas/productos/receta.php?id=' . $id)) ?>"><?= e(t('receta.ir')) ?> →</a>
     <?php endif; ?>
   </div>
 </form>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

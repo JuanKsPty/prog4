@@ -1,8 +1,8 @@
 <?php
 // Detalle de un pedido: líneas, opciones, total, historial de estados y acciones
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CAJERO, ROL_BARISTA, ROL_DUENO]);
-require __DIR__ . '/php/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 $id = (int) ($_GET['id'] ?? 0);
 $pedido = consultar_uno(
@@ -17,7 +17,7 @@ $pedido = consultar_uno(
 );
 if (!$pedido) {
     flash('error', t('pedidos.no_existe'));
-    redirigir('vistas/pedidos.php');
+    redirigir('vistas/pedidos/index.php');
 }
 $lineas = lineas_de_pedidos([$id])[$id] ?? [];
 $historial = consultar(
@@ -39,14 +39,14 @@ $puede_cancelar = $pedido['estado'] === 'recibido' && tiene_rol([ROL_CAJERO, ROL
 
 $titulo = t('pedidos.detalle', ['numero' => $id]);
 $seccion = 'pedidos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('pedidos.detalle', ['numero' => $id])) ?> <?= etiqueta_estado($pedido['estado']) ?></h1>
     <p><?= e(fecha($pedido['creado_en'])) ?> · <?= e(t('origen.' . $pedido['origen'])) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/pedidos.php')) ?>">← <?= e(t('menu.pedidos')) ?></a>
+  <a class="boton boton-texto" href="<?= e(url('vistas/pedidos/index.php')) ?>">← <?= e(t('menu.pedidos')) ?></a>
 </div>
 
 <div class="rejilla rejilla-2">
@@ -67,20 +67,20 @@ require __DIR__ . '/php/header.php';
     <?php if ($siguiente || $puede_cancelar): ?>
       <div class="acciones-formulario mt-1">
         <?php if ($siguiente): ?>
-          <form method="post" action="<?= e(url('vistas/php/cambiar_estado_post.php')) ?>">
+          <form method="post" action="<?= e(url('vistas/pedidos/cambiar_estado_post.php')) ?>">
             <?= csrf_campo() ?>
             <input type="hidden" name="id_pedido" value="<?= e($id) ?>">
             <input type="hidden" name="estado" value="<?= e($siguiente[0]) ?>">
-            <input type="hidden" name="volver" value="vistas/detalle-pedido.php?id=<?= e($id) ?>">
+            <input type="hidden" name="volver" value="vistas/pedidos/detalle.php?id=<?= e($id) ?>">
             <button type="submit" class="boton boton-secundario"><?= e($siguiente[1]) ?></button>
           </form>
         <?php endif; ?>
         <?php if ($puede_cancelar): ?>
-          <form method="post" action="<?= e(url('vistas/php/cancelar_post.php')) ?>"
+          <form method="post" action="<?= e(url('vistas/pedidos/cancelar_post.php')) ?>"
                 onsubmit="return confirm(<?= e(json_encode(t('pedidos.confirmar_cancelar', ['numero' => $id]))) ?>)">
             <?= csrf_campo() ?>
             <input type="hidden" name="id_pedido" value="<?= e($id) ?>">
-            <input type="hidden" name="volver" value="vistas/detalle-pedido.php?id=<?= e($id) ?>">
+            <input type="hidden" name="volver" value="vistas/pedidos/detalle.php?id=<?= e($id) ?>">
             <button type="submit" class="boton boton-peligro"><?= e(t('pedidos.cancelar_pedido')) ?></button>
           </form>
         <?php endif; ?>
@@ -142,4 +142,4 @@ require __DIR__ . '/php/header.php';
     </table>
   </div>
 </section>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

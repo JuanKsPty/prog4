@@ -1,6 +1,6 @@
 <?php
 // CU-24 Mis puntos: saldo, tarjeta de 8 sellos y movimientos
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CLIENTE]);
 
 $id_cliente = id_usuario_actual();
@@ -20,7 +20,7 @@ $totales = consultar_uno(
 
 $titulo = t('menu.mis_puntos');
 $seccion = 'mis_puntos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -36,7 +36,7 @@ require __DIR__ . '/php/header.php';
       <strong class="saldo-grande"><?= e(numero($saldo)) ?></strong>
     </div>
     <?php if ($canjes_disponibles > 0): ?>
-      <a class="boton boton-principal" href="<?= e(url('vistas/menu.php')) ?>"><?= e(t('puntos.canjear_ahora', ['n' => $canjes_disponibles])) ?></a>
+      <a class="boton boton-principal" href="<?= e(url('vistas/cliente/menu.php')) ?>"><?= e(t('puntos.canjear_ahora', ['n' => $canjes_disponibles])) ?></a>
     <?php endif; ?>
   </div>
   <div class="sellos" role="img" aria-label="<?= e(t('puntos.sellos_aria', ['n' => $saldo >= PUNTOS_CANJE ? PUNTOS_CANJE : $sellos, 'total' => PUNTOS_CANJE])) ?>">
@@ -63,7 +63,7 @@ require __DIR__ . '/php/header.php';
         <li class="tarjeta-fila">
           <span>
             <strong><?= e(t('puntos.tipo_' . $m['tipo'])) ?></strong>
-            <?php if ($m['id_pedido']): ?> · <a href="<?= e(url('vistas/seguir.php?id=' . $m['id_pedido'])) ?>"><?= e(t('pedidos.detalle', ['numero' => $m['id_pedido']])) ?></a><?php endif; ?>
+            <?php if ($m['id_pedido']): ?> · <a href="<?= e(url('vistas/cliente/seguir.php?id=' . $m['id_pedido'])) ?>"><?= e(t('pedidos.detalle', ['numero' => $m['id_pedido']])) ?></a><?php endif; ?>
             <br><small class="suave"><?= e(fecha($m['fecha'])) ?></small>
           </span>
           <strong class="<?= (int) $m['puntos'] < 0 ? 'texto-peligro' : 'texto-exito' ?>"><?= e(((int) $m['puntos'] > 0 ? '+' : '') . $m['puntos']) ?></strong>
@@ -72,4 +72,4 @@ require __DIR__ . '/php/header.php';
     </ul>
   <?php endif; ?>
 </section>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

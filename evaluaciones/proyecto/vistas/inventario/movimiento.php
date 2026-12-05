@@ -1,6 +1,6 @@
 <?php
 // CU-09 Registrar movimiento de inventario: Entrada (compra), Ajuste (conteo físico) o Merma
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_ENCARGADO, ROL_DUENO]);
 
 const TIPOS_MANUALES = ['entrada', 'ajuste', 'merma'];
@@ -52,7 +52,7 @@ if (es_post()) {
                 'insumo' => $insumo['nombre'],
                 'stock' => cantidad($stock + $movimiento) . ' ' . unidad($insumo['unidad']),
             ]));
-            redirigir('vistas/inventario.php');
+            redirigir('vistas/inventario/index.php');
         }
         $db->rollback();
     } catch (Throwable $e) {
@@ -63,14 +63,14 @@ if (es_post()) {
 
 $titulo = t('inventario.registrar');
 $seccion = 'inventario';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('inventario.registrar')) ?></h1>
     <p><?= e(t('inventario.registrar_ayuda')) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/inventario.php')) ?>">← <?= e(t('menu.inventario')) ?></a>
+  <a class="boton boton-texto" href="<?= e(url('vistas/inventario/index.php')) ?>">← <?= e(t('menu.inventario')) ?></a>
 </div>
 
 <section class="tarjeta" style="max-width:640px">
@@ -109,8 +109,8 @@ require __DIR__ . '/php/header.php';
     </div>
     <div class="acciones-formulario">
       <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
-      <a class="boton boton-texto" href="<?= e(url('vistas/inventario.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
+      <a class="boton boton-texto" href="<?= e(url('vistas/inventario/index.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
     </div>
   </form>
 </section>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

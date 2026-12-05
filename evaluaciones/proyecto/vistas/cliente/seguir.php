@@ -1,8 +1,8 @@
 <?php
-// CU-22 Seguir estado del pedido: se actualiza cada 10 s con vistas/php/api_estado_pedido.php
-require __DIR__ . '/php/auth.php';
+// CU-22 Seguir estado del pedido: se actualiza cada 10 s con vistas/api/estado-pedido.php
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CLIENTE]);
-require __DIR__ . '/php/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 $id_cliente = id_usuario_actual();
 $id = (int) ($_GET['id'] ?? 0);
@@ -15,7 +15,7 @@ if ($id === 0) {
     );
     if (!$activo) {
         flash('info', t('seguir.sin_activo'));
-        redirigir('vistas/mis-pedidos.php');
+        redirigir('vistas/cliente/mis-pedidos.php');
     }
     $id = (int) $activo['id_pedido'];
 }
@@ -23,7 +23,7 @@ if ($id === 0) {
 $estado = estado_pedido_cliente($id, $id_cliente);
 if (!$estado) {
     flash('error', t('pedidos.no_existe'));
-    redirigir('vistas/mis-pedidos.php');
+    redirigir('vistas/cliente/mis-pedidos.php');
 }
 $pedido = consultar_uno('SELECT * FROM pedido WHERE id_pedido = ?', [$id]);
 $lineas = lineas_de_pedidos([$id])[$id] ?? [];
@@ -33,15 +33,15 @@ $ganara = array_sum(array_map(fn ($l) => $l['requiere_preparacion'] && !$l['es_c
 $titulo = t('seguir.titulo', ['numero' => $id]);
 $seccion = 'mis_pedidos';
 $scripts = ['js/refresco.js'];
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
-<div class="seguimiento" data-seguimiento data-api="<?= e(url('vistas/php/api_estado_pedido.php?id=' . $id)) ?>" data-estado="<?= e($estado['estado']) ?>">
+<div class="seguimiento" data-seguimiento data-api="<?= e(url('vistas/api/estado-pedido.php?id=' . $id)) ?>" data-estado="<?= e($estado['estado']) ?>">
   <div class="encabezado-pagina">
     <div>
       <h1><?= e(t('seguir.titulo', ['numero' => $id])) ?></h1>
       <p><?= e(fecha($pedido['creado_en'])) ?> · <?= e(t('entrega.' . $pedido['tipo_entrega'])) ?><?php if ($pedido['datos_carro']): ?> · <?= e($pedido['datos_carro']) ?><?php endif; ?></p>
     </div>
-    <a class="boton boton-texto" href="<?= e(url('vistas/mis-pedidos.php')) ?>">← <?= e(t('menu.mis_pedidos')) ?></a>
+    <a class="boton boton-texto" href="<?= e(url('vistas/cliente/mis-pedidos.php')) ?>">← <?= e(t('menu.mis_pedidos')) ?></a>
   </div>
 
   <section class="tarjeta tarjeta-estado">
@@ -58,11 +58,11 @@ require __DIR__ . '/php/header.php';
     </ol>
     <p class="suave sin-margen"><small><?= e(t('seguir.actualizado')) ?> <span data-campo="hora"><?= e($estado['hora']) ?></span></small></p>
 
-    <form method="post" action="<?= e(url('vistas/php/cancelar_post.php')) ?>" class="mt-1" data-si-estado="recibido" <?= $estado['estado'] === 'recibido' ? '' : 'hidden' ?>
+    <form method="post" action="<?= e(url('vistas/pedidos/cancelar_post.php')) ?>" class="mt-1" data-si-estado="recibido" <?= $estado['estado'] === 'recibido' ? '' : 'hidden' ?>
           onsubmit="return confirm(<?= e(json_encode(t('seguir.confirmar_cancelar'), JSON_UNESCAPED_UNICODE)) ?>)">
       <?= csrf_campo() ?>
       <input type="hidden" name="id_pedido" value="<?= e($id) ?>">
-      <input type="hidden" name="volver" value="vistas/seguir.php?id=<?= e($id) ?>">
+      <input type="hidden" name="volver" value="vistas/cliente/seguir.php?id=<?= e($id) ?>">
       <button type="submit" class="boton boton-peligro"><?= e(t('seguir.cancelar')) ?></button>
       <small class="suave"><?= e($canje ? t('seguir.cancelar_ayuda_canje', ['puntos' => PUNTOS_CANJE]) : t('seguir.cancelar_ayuda')) ?></small>
     </form>
@@ -92,4 +92,4 @@ require __DIR__ . '/php/header.php';
     <?php endif; ?>
   </section>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

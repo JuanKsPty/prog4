@@ -1,6 +1,6 @@
-# Lógica compartida: no se abre desde el navegador, salvo los archivos que
-# reciben formularios (*_post.php), salir.php y las respuestas JSON (api_*.php)
+# Lógica compartida: no se abre desde el navegador, salvo salir.php y el
+# cambio de idioma, que reciben el formulario de la barra superior
 Require all denied
-<FilesMatch "^([a-z_]+_post|salir|api_[a-z_]+)\.php$">
+<FilesMatch "^(salir|idioma_post)\.php$">
   Require all granted
 </FilesMatch>

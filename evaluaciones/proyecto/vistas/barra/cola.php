@@ -1,6 +1,6 @@
 <?php
-// CU-14 y CU-15 Cola de preparación (tablet): se refresca sola cada 10 s desde vistas/php/api_cola.php
-require __DIR__ . '/php/auth.php';
+// CU-14 y CU-15 Cola de preparación (tablet): se refresca sola cada 10 s desde vistas/api/cola.php
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CAJERO, ROL_BARISTA, ROL_DUENO]);
 
 // El Cajero solo mira la cola; Barista y Dueño cambian el estado
@@ -16,23 +16,23 @@ $titulo = t('menu.cola');
 $seccion = 'cola';
 $tablet = true;
 $scripts = ['js/refresco.js'];
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <script type="application/json" id="textos"><?= json_encode($textos_js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 
 <div class="cola-encabezado">
   <h1><?= e(t('menu.cola')) ?></h1>
   <div class="cola-resumen">
-    <a class="boton boton-chico" href="<?= e(url('vistas/pedidos.php')) ?>" id="cola-listos"><?= e(t('cola.listos', ['n' => '…'])) ?></a>
+    <a class="boton boton-chico" href="<?= e(url('vistas/pedidos/index.php')) ?>" id="cola-listos"><?= e(t('cola.listos', ['n' => '…'])) ?></a>
     <span class="cola-actualizado" id="cola-hora" aria-live="polite"></span>
   </div>
 </div>
 
 <div class="cola" id="cola"
-     data-api="<?= e(url('vistas/php/api_cola.php')) ?>"
-     data-accion="<?= e(url('vistas/php/cambiar_estado_post.php')) ?>"
+     data-api="<?= e(url('vistas/api/cola.php')) ?>"
+     data-accion="<?= e(url('vistas/pedidos/cambiar_estado_post.php')) ?>"
      data-csrf="<?= e(csrf_token()) ?>"
      data-puede-cambiar="<?= $puede_cambiar ? '1' : '0' ?>">
   <p class="vacio cola-vacia"><?= e(t('cola.cargando')) ?></p>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

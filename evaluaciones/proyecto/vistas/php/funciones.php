@@ -153,12 +153,12 @@ function nombre_rol(?string $rol): string
 function inicio_por_rol(?string $rol): string
 {
     return match ($rol) {
-        ROL_CLIENTE => 'vistas/menu.php',
-        ROL_CAJERO => 'vistas/nueva-venta.php',
-        ROL_BARISTA => 'vistas/cola.php',
-        ROL_ENCARGADO => 'vistas/inventario.php',
-        ROL_DUENO => 'vistas/panel.php',
-        default => 'vistas/perfil.php',
+        ROL_CLIENTE => 'vistas/cliente/menu.php',
+        ROL_CAJERO => 'vistas/caja/nueva-venta.php',
+        ROL_BARISTA => 'vistas/barra/cola.php',
+        ROL_ENCARGADO => 'vistas/inventario/index.php',
+        ROL_DUENO => 'vistas/panel/index.php',
+        default => 'vistas/perfil/index.php',
     };
 }
 
@@ -414,9 +414,9 @@ function pestanas(array $items, string $activa): string
 function pestanas_productos(string $activa): string
 {
     return pestanas([
-        'vistas/productos.php' => t('productos.titulo'),
-        'vistas/categorias.php' => t('categorias.titulo'),
-        'vistas/opciones.php' => t('opciones.titulo'),
+        'vistas/productos/index.php' => t('productos.titulo'),
+        'vistas/productos/categorias.php' => t('categorias.titulo'),
+        'vistas/productos/opciones.php' => t('opciones.titulo'),
     ], $activa);
 }
 

@@ -1,6 +1,6 @@
 <?php
 // CU-08 Grupos de opciones (Tamaño, Leche, Extras) y sus opciones con precio extra e insumo
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_ENCARGADO, ROL_DUENO]);
 
 if (es_post()) {
@@ -8,7 +8,7 @@ if (es_post()) {
     $accion = $_POST['accion'] ?? '';
     $id_grupo = (int) ($_POST['id_grupo'] ?? 0);
     $id_opcion = (int) ($_POST['id_opcion'] ?? 0);
-    $volver = 'vistas/opciones.php';
+    $volver = 'vistas/productos/opciones.php';
     try {
         if ($accion === 'grupo_guardar') {
             $nombre = texto_post('nombre', 40);
@@ -89,7 +89,7 @@ $grupo_nueva_opcion = (int) ($_GET['nueva_opcion'] ?? ($opcion_editar['id_grupo'
 
 $titulo = t('opciones.titulo');
 $seccion = 'productos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -97,7 +97,7 @@ require __DIR__ . '/php/header.php';
     <p><?= e(t('opciones.descripcion')) ?></p>
   </div>
 </div>
-<?= pestanas_productos('vistas/opciones.php') ?>
+<?= pestanas_productos('vistas/productos/opciones.php') ?>
 
 <div class="rejilla rejilla-2">
   <section class="tarjeta" id="form-grupo">
@@ -121,7 +121,7 @@ require __DIR__ . '/php/header.php';
       <label class="casilla"><input type="checkbox" name="obligatorio" value="1" <?= !empty($grupo_editar['obligatorio']) ? 'checked' : '' ?>> <?= e(t('opciones.obligatorio_campo')) ?></label>
       <div class="acciones-formulario">
         <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
-        <?php if ($grupo_editar): ?><a class="boton boton-texto" href="<?= e(url('vistas/opciones.php')) ?>"><?= e(t('comun.cancelar')) ?></a><?php endif; ?>
+        <?php if ($grupo_editar): ?><a class="boton boton-texto" href="<?= e(url('vistas/productos/opciones.php')) ?>"><?= e(t('comun.cancelar')) ?></a><?php endif; ?>
       </div>
     </form>
   </section>
@@ -170,7 +170,7 @@ require __DIR__ . '/php/header.php';
       <?php endif; ?>
       <div class="acciones-formulario">
         <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
-        <?php if ($opcion_editar): ?><a class="boton boton-texto" href="<?= e(url('vistas/opciones.php')) ?>"><?= e(t('comun.cancelar')) ?></a><?php endif; ?>
+        <?php if ($opcion_editar): ?><a class="boton boton-texto" href="<?= e(url('vistas/productos/opciones.php')) ?>"><?= e(t('comun.cancelar')) ?></a><?php endif; ?>
       </div>
     </form>
   </section>
@@ -184,8 +184,8 @@ require __DIR__ . '/php/header.php';
         <p><?= e(t('opciones.seleccion_' . $g['seleccion'])) ?><?= $g['obligatorio'] ? ' · ' . e(t('opciones.obligatorio')) : '' ?> · <?= e(t('opciones.usado_en', ['n' => $g['productos']])) ?></p>
       </div>
       <div class="celda-acciones">
-        <a class="boton boton-chico" href="<?= e(url('vistas/opciones.php?grupo=' . $g['id_grupo'] . '#form-grupo')) ?>"><?= e(t('comun.editar')) ?></a>
-        <a class="boton boton-chico" href="<?= e(url('vistas/opciones.php?nueva_opcion=' . $g['id_grupo'] . '#form-opcion')) ?>">+ <?= e(t('opciones.opcion')) ?></a>
+        <a class="boton boton-chico" href="<?= e(url('vistas/productos/opciones.php?grupo=' . $g['id_grupo'] . '#form-grupo')) ?>"><?= e(t('comun.editar')) ?></a>
+        <a class="boton boton-chico" href="<?= e(url('vistas/productos/opciones.php?nueva_opcion=' . $g['id_grupo'] . '#form-opcion')) ?>">+ <?= e(t('opciones.opcion')) ?></a>
         <form method="post" onsubmit="return confirm(<?= e(json_encode(t('opciones.confirmar_eliminar_grupo', ['grupo' => $g['nombre']]))) ?>)">
           <?= csrf_campo() ?>
           <input type="hidden" name="accion" value="grupo_eliminar">
@@ -216,7 +216,7 @@ require __DIR__ . '/php/header.php';
               <td data-label="<?= e(t('usuarios.estado')) ?>"><span class="etiqueta <?= $o['activo'] ? 'etiqueta-matcha' : 'etiqueta-gris' ?>"><?= e(t($o['activo'] ? 'comun.activo' : 'comun.inactivo')) ?></span></td>
               <td data-label="<?= e(t('comun.acciones')) ?>">
                 <div class="celda-acciones">
-                  <a class="boton boton-chico" href="<?= e(url('vistas/opciones.php?opcion=' . $o['id_opcion'] . '#form-opcion')) ?>"><?= e(t('comun.editar')) ?></a>
+                  <a class="boton boton-chico" href="<?= e(url('vistas/productos/opciones.php?opcion=' . $o['id_opcion'] . '#form-opcion')) ?>"><?= e(t('comun.editar')) ?></a>
                   <form method="post">
                     <?= csrf_campo() ?>
                     <input type="hidden" name="accion" value="opcion_activo">
@@ -242,4 +242,4 @@ require __DIR__ . '/php/header.php';
   </section>
 <?php endforeach; ?>
 <p class="suave mt-1"><small><?= e(t('opciones.nota_canje')) ?></small></p>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

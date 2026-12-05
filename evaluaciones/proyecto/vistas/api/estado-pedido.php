@@ -1,8 +1,8 @@
 <?php
 // RF-24: estado en vivo de un pedido propio del cliente (JSON para el refresco cada 10 s)
-require __DIR__ . '/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CLIENTE]);
-require __DIR__ . '/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

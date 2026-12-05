@@ -1,8 +1,8 @@
 <?php
 // CU-11 Registrar pedido en caja (tablet): productos, opciones, nombre del cliente y pago
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CAJERO, ROL_DUENO]);
-require __DIR__ . '/php/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 $lineas_json = '[]';
 $nombre_cliente = '';
@@ -37,7 +37,7 @@ if (es_post()) {
                 'metodo_pago' => $metodo_pago,
                 'id_usuario' => id_usuario_actual(),
             ], $lineas);
-            redirigir('vistas/nueva-venta.php?ok=' . $id);
+            redirigir('vistas/caja/nueva-venta.php?ok=' . $id);
         }
     } catch (PedidoInvalido $e) {
         $error = $e->getMessage();
@@ -70,7 +70,7 @@ $titulo = t('menu.nueva_venta');
 $seccion = 'nueva_venta';
 $tablet = true;
 $scripts = ['js/carrito.js'];
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <script type="application/json" id="catalogo"><?= json_encode($catalogo, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script type="application/json" id="textos"><?= json_encode($textos_js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
@@ -170,4 +170,4 @@ require __DIR__ . '/php/header.php';
     </div>
   </form>
 </dialog>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

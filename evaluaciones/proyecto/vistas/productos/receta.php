@@ -1,6 +1,6 @@
 <?php
 // CU-08 Receta de un producto: insumo y cantidad por unidad vendida
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_ENCARGADO, ROL_DUENO]);
 
 $es_dueno = tiene_rol([ROL_DUENO]);
@@ -11,7 +11,7 @@ $producto = consultar_uno(
 );
 if (!$producto) {
     flash('error', t('productos.no_existe'));
-    redirigir('vistas/productos.php');
+    redirigir('vistas/productos/index.php');
 }
 
 if (es_post()) {
@@ -35,7 +35,7 @@ if (es_post()) {
         );
         flash('exito', t('receta.guardado'));
     }
-    redirigir('vistas/receta.php?id=' . $id);
+    redirigir('vistas/productos/receta.php?id=' . $id);
 }
 
 $receta = consultar(
@@ -51,7 +51,7 @@ $grupos = consultar(
 
 $titulo = t('receta.titulo', ['producto' => $producto['nombre']]);
 $seccion = 'productos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -59,8 +59,8 @@ require __DIR__ . '/php/header.php';
     <p><?= e($producto['categoria']) ?> · <?= e(dinero($producto['precio'])) ?></p>
   </div>
   <div class="acciones-formulario">
-    <a class="boton boton-texto" href="<?= e(url('vistas/editar-producto.php?id=' . $id)) ?>"><?= e(t('comun.editar')) ?></a>
-    <a class="boton boton-texto" href="<?= e(url('vistas/productos.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
+    <a class="boton boton-texto" href="<?= e(url('vistas/productos/editar.php?id=' . $id)) ?>"><?= e(t('comun.editar')) ?></a>
+    <a class="boton boton-texto" href="<?= e(url('vistas/productos/index.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
   </div>
 </div>
 
@@ -142,4 +142,4 @@ require __DIR__ . '/php/header.php';
     </form>
   </section>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

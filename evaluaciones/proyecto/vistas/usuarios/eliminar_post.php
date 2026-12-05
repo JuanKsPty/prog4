@@ -1,7 +1,7 @@
 <?php
 // Elimina un usuario (solo POST) con sp_eliminar_usuario, que protege a admin
 // y a quien hace la solicitud. Sus ventas se conservan con el usuario en NULL.
-require __DIR__ . '/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_DUENO]);
 solo_post();
 
@@ -17,4 +17,4 @@ if (!$objetivo) {
         flash('error', mensaje_error_bd($e));
     }
 }
-redirigir(ruta_volver('vistas/usuarios.php'));
+redirigir(ruta_volver('vistas/usuarios/index.php'));

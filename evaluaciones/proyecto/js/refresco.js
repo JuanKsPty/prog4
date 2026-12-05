@@ -1,5 +1,5 @@
-// Consulta api/ cada 10 s: la Cola de preparación (vistas/php/api_cola.php) y Seguir pedido
-// (vistas/php/api_estado_pedido.php). Todo el texto llega del servidor ya traducido.
+// Consulta api/ cada 10 s: la Cola de preparación (vistas/api/cola.php) y Seguir pedido
+// (vistas/api/estado-pedido.php). Todo el texto llega del servidor ya traducido.
 (function () {
   'use strict';
 
@@ -35,7 +35,7 @@
       const form = crear('form');
       form.method = 'post';
       form.action = cola.dataset.accion;
-      for (const [nombre, valor] of [['csrf', cola.dataset.csrf], ['id_pedido', pedido.id], ['estado', nuevo], ['volver', 'vistas/cola.php']]) {
+      for (const [nombre, valor] of [['csrf', cola.dataset.csrf], ['id_pedido', pedido.id], ['estado', nuevo], ['volver', 'vistas/barra/cola.php']]) {
         const input = document.createElement('input');
         input.type = 'hidden';
         input.name = nombre;

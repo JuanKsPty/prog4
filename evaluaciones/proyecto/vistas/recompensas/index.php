@@ -1,6 +1,6 @@
 <?php
 // CU-25 Configurar recompensas: productos canjeables y opciones incluidas en un canje
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_DUENO]);
 
 if (es_post()) {
@@ -25,7 +25,7 @@ if (es_post()) {
         throw $e;
     }
     flash('exito', t('recompensas.guardado'));
-    redirigir('vistas/recompensas.php');
+    redirigir('vistas/recompensas/index.php');
 }
 
 $productos = consultar(
@@ -47,7 +47,7 @@ $clientes_con_canje = (int) consultar_uno('SELECT COUNT(*) AS n FROM v_saldo_pun
 
 $titulo = t('menu.recompensas');
 $seccion = 'recompensas';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -105,4 +105,4 @@ require __DIR__ . '/php/header.php';
     <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
   </div>
 </form>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

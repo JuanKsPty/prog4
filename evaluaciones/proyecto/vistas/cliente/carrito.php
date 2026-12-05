@@ -1,8 +1,8 @@
 <?php
 // CU-20 Pedir desde la app: carrito, entrega, pago simulado y canje (CU-21)
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CLIENTE]);
-require __DIR__ . '/php/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 // El carrito vive en la sesión: [{id_producto, cantidad, opciones[], nota, canje}]
 $carrito = $_SESSION['carrito'] ?? [];
@@ -39,19 +39,19 @@ if (es_post()) {
         } catch (PedidoInvalido $e) {
             flash('error', $e->getMessage());
         }
-        redirigir('vistas/menu.php');
+        redirigir('vistas/cliente/menu.php');
     }
 
     if ($accion === 'quitar' && isset($carrito[$indice])) {
         unset($carrito[$indice]);
         guardar_carrito($carrito);
-        redirigir('vistas/carrito.php');
+        redirigir('vistas/cliente/carrito.php');
     }
 
     if ($accion === 'cantidad' && isset($carrito[$indice]) && empty($carrito[$indice]['canje'])) {
         $carrito[$indice]['cantidad'] = max(1, min(50, (int) $carrito[$indice]['cantidad'] + ((int) ($_POST['cambio'] ?? 0) < 0 ? -1 : 1)));
         guardar_carrito($carrito);
-        redirigir('vistas/carrito.php');
+        redirigir('vistas/cliente/carrito.php');
     }
 
     if ($accion === 'confirmar') {
@@ -93,7 +93,7 @@ if (es_post()) {
                 ], $lineas);
                 unset($_SESSION['carrito']);
                 flash('exito', t('cliente.pedido_creado', ['numero' => $id_pedido]));
-                redirigir('vistas/seguir.php?id=' . $id_pedido);
+                redirigir('vistas/cliente/seguir.php?id=' . $id_pedido);
             }
         } catch (PedidoInvalido $e) {
             $errores['general'] = $e->getMessage();
@@ -130,14 +130,14 @@ $saldo = saldo_puntos($id_cliente);
 
 $titulo = t('cliente.carrito');
 $seccion = 'menu';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('cliente.carrito')) ?></h1>
     <p><?= e(t('cliente.carrito_ayuda')) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/menu.php')) ?>">← <?= e(t('cliente.seguir_comprando')) ?></a>
+  <a class="boton boton-texto" href="<?= e(url('vistas/cliente/menu.php')) ?>">← <?= e(t('cliente.seguir_comprando')) ?></a>
 </div>
 
 <?php if ($aviso_carrito): ?><div class="aviso aviso-alerta" role="alert"><?= e($aviso_carrito) ?></div><?php endif; ?>
@@ -147,7 +147,7 @@ require __DIR__ . '/php/header.php';
   <section class="tarjeta vacio">
     <?= imagen_vacia() ?>
     <p><?= e(t('cliente.carrito_vacio')) ?></p>
-    <a class="boton boton-principal" href="<?= e(url('vistas/menu.php')) ?>"><?= e(t('cliente.ver_menu')) ?></a>
+    <a class="boton boton-principal" href="<?= e(url('vistas/cliente/menu.php')) ?>"><?= e(t('cliente.ver_menu')) ?></a>
   </section>
 <?php else: ?>
 <div class="carrito-cliente">
@@ -248,4 +248,4 @@ $extra_pie = <<<'HTML'
 })();
 </script>
 HTML;
-require __DIR__ . '/php/footer.php';
+require __DIR__ . '/../php/footer.php';

@@ -338,7 +338,7 @@ function nombre_visible_pedido(array $pedido): string
 // Paso del pedido en la línea de tiempo del cliente (0 = cancelado)
 const PASOS_PEDIDO = ['recibido' => 1, 'en_preparacion' => 2, 'listo' => 3, 'entregado' => 4, 'cancelado' => 0];
 
-// Estado de un pedido del cliente para Seguir pedido y vistas/php/api_estado_pedido.php
+// Estado de un pedido del cliente para Seguir pedido y vistas/api/estado-pedido.php
 function estado_pedido_cliente(int $id_pedido, int $id_cliente): ?array
 {
     $p = consultar_uno(

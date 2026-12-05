@@ -25,7 +25,7 @@ if (es_post()) {
         $_SESSION['id_usuario'] = (int) db()->insert_id;
         $_SESSION['inicio'] = time();
         flash('exito', t('registro.bienvenida', ['nombre' => $datos['nombre']]));
-        redirigir('vistas/menu.php');
+        redirigir('vistas/cliente/menu.php');
     }
 }
 

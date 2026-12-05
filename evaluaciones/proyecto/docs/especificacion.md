@@ -847,7 +847,7 @@ Barra superior fija en todas las páginas: logo, nombre de la sección, selector
 
 ## Estructura de carpetas
 
-PHP sin framework, con la misma estructura que se usó en los laboratorios y en el parcial: las páginas públicas en la raíz, todas las pantallas en `vistas/` (un archivo por pantalla) y toda la lógica compartida en `vistas/php/`. Los archivos que solo reciben un formulario terminan en `_post.php`.
+PHP sin framework, con la estructura de los laboratorios y el parcial: las páginas públicas en la raíz, las pantallas en `vistas/` y la lógica compartida en `vistas/php/`. Dentro de `vistas/` hay una carpeta por sección del menú, con sus pantallas y los archivos que reciben sus formularios (`*_post.php`), así la estructura coincide con el Mapa de navegación y cada integrante trabaja en su carpeta sin pisar a los demás.
 
 ```text
 bajareque/
@@ -861,7 +861,7 @@ bajareque/
 ├── js/
 │   ├── carrito.js         total en vivo
 │   ├── panel.js           gráfica del Panel (Chart.js)
-│   └── refresco.js        consulta las respuestas JSON cada 10 s
+│   └── refresco.js        consulta vistas/api/ cada 10 s
 ├── img/
 │   ├── logo/              logo.svg, logo-simbolo.svg, favicon.svg
 │   ├── productos/         <slug>.webp generadas con Higgsfield
@@ -870,44 +870,55 @@ bajareque/
 │   ├── es.php
 │   └── en.php
 ├── vistas/
-│   ├── menu.php           Cliente: catálogo, opciones y canje
-│   ├── carrito.php        Cliente: entrega, pago simulado y canje
-│   ├── seguir.php
-│   ├── mis-pedidos.php
-│   ├── mis-puntos.php
-│   ├── nueva-venta.php    Cajero (tablet)
-│   ├── cola.php           Barista (tablet)
-│   ├── pedidos.php        listos para entregar e historial
-│   ├── detalle-pedido.php
-│   ├── productos.php
-│   ├── editar-producto.php
-│   ├── categorias.php
-│   ├── opciones.php
-│   ├── receta.php
-│   ├── inventario.php     stock y alertas
-│   ├── movimiento.php     entrada, ajuste, merma
-│   ├── recompensas.php    productos canjeables y opciones incluidas
-│   ├── usuarios.php
-│   ├── crear-usuario.php
-│   ├── panel.php          reportes del Dueño (sp_reporte_ventas)
-│   ├── perfil.php
-│   └── php/
-│       ├── config.php     constantes: PUNTOS_CANJE = 8, idioma por defecto, zona horaria
-│       ├── db.php         conexión mysqli (único lugar con usuario y clave de la BD)
-│       ├── auth.php       exige sesión; requiere_rol(['Cajero','Dueño'])
-│       ├── funciones.php  e() para escapar, dinero(), t() para traducir
-│       ├── pedidos.php    crear pedido, cambiar estado, catálogo
-│       ├── header.php     barra superior: logo, ES/EN, usuario y rol, Salir
-│       ├── menu.php       menú según el rol
+│   ├── cliente/           Cliente
+│   │   ├── menu.php
+│   │   ├── carrito.php    entrega, pago simulado y canje
+│   │   ├── seguir.php
+│   │   ├── mis-pedidos.php
+│   │   └── mis-puntos.php
+│   ├── caja/
+│   │   └── nueva-venta.php    Cajero (tablet)
+│   ├── barra/
+│   │   └── cola.php           Barista (tablet)
+│   ├── pedidos/
+│   │   ├── index.php          listos para entregar e historial
+│   │   ├── detalle.php
+│   │   ├── cambiar_estado_post.php  solo POST; llama a sp_cambiar_estado_pedido
+│   │   └── cancelar_post.php        solo POST
+│   ├── productos/
+│   │   ├── index.php
+│   │   ├── editar.php
+│   │   ├── categorias.php
+│   │   ├── opciones.php
+│   │   └── receta.php
+│   ├── inventario/
+│   │   ├── index.php          stock y alertas
+│   │   └── movimiento.php     entrada, ajuste, merma
+│   ├── recompensas/
+│   │   └── index.php          productos canjeables y opciones incluidas
+│   ├── usuarios/
+│   │   ├── index.php
+│   │   ├── crear.php
+│   │   └── eliminar_post.php  solo POST; llama a sp_eliminar_usuario
+│   ├── panel/
+│   │   └── index.php          reportes del Dueño (sp_reporte_ventas)
+│   ├── perfil/
+│   │   └── index.php
+│   ├── api/                   respuestas JSON para el refresco cada 10 s
+│   │   ├── cola.php
+│   │   └── estado-pedido.php
+│   └── php/                   lógica compartida por todas las pantallas
+│       ├── config.php         constantes: PUNTOS_CANJE = 8, idioma por defecto, zona horaria
+│       ├── db.php             conexión mysqli (único lugar con usuario y clave de la BD)
+│       ├── auth.php           exige sesión; requiere_rol(['Cajero','Dueño'])
+│       ├── funciones.php      e() para escapar, dinero(), t() para traducir
+│       ├── pedidos.php        crear pedido, cambiar estado, catálogo
+│       ├── header.php         barra superior: logo, ES/EN, usuario y rol, Salir
+│       ├── menu.php           menú según el rol
 │       ├── footer.php
-│       ├── acceso.php     portada de login y registro
-│       ├── cambiar_estado_post.php   solo POST; llama a sp_cambiar_estado_pedido
-│       ├── cancelar_post.php         solo POST
-│       ├── eliminar_usuario_post.php solo POST; llama a sp_eliminar_usuario
-│       ├── idioma_post.php           guarda el idioma en sesión y en usuario.idioma
-│       ├── salir.php                 cierra la sesión (solo POST)
-│       ├── api_cola.php              JSON para el refresco de la cola
-│       └── api_estado_pedido.php     JSON para Seguir pedido
+│       ├── acceso.php         portada de login y registro
+│       ├── idioma_post.php    guarda el idioma en sesión y en usuario.idioma
+│       └── salir.php          cierra la sesión (solo POST)
 ├── sql/
 │   ├── cafeteria.sql      export de phpMyAdmin para la entrega
 │   ├── catalogo.sql       catálogo inicial (productos, opciones, insumos)
@@ -920,7 +931,7 @@ bajareque/
 - Toda página interna empieza con `require '../vistas/php/auth.php';` y, si aplica, `requiere_rol([...])`. Así se cumple que nada se navega sin sesión.
 - Las acciones que cambian datos (cambiar estado, cancelar, eliminar) son archivos que solo aceptan POST y redirigen de vuelta; nunca se borra ni se cambia algo con un enlace GET.
 - Los textos de pantalla salen de `t('clave')` y los archivos de `idiomas/`; nada de texto fijo en las páginas.
-- `vistas/php/` y `sql/` llevan un `.htaccess` con `Require all denied` para que Apache no los sirva directo desde el navegador; en `vistas/php/` solo quedan abiertos los `*_post.php`, `salir.php` y los `api_*.php`.
+- `vistas/php/` y `sql/` llevan un `.htaccess` con `Require all denied` para que Apache no los sirva directo desde el navegador; en `vistas/php/` solo quedan abiertos `salir.php` e `idioma_post.php`, que reciben el formulario de la barra superior.
 - La carpeta del proyecto completa, con `sql/cafeteria.sql`, es el zip de entrega que pide la guía.
 
 ## Paleta de colores

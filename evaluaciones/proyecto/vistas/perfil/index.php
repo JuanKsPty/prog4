@@ -1,6 +1,6 @@
 <?php
 // CU-04 Actualizar perfil: todo menos id_usuario y username, y cambiar contraseña
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 
 $yo = usuario_actual();
 $datos = $yo;
@@ -20,7 +20,7 @@ if (es_post()) {
             );
             $_SESSION['idioma'] = $idioma;
             flash('exito', t('perfil.guardado'));
-            redirigir('vistas/perfil.php');
+            redirigir('vistas/perfil/index.php');
         }
     } elseif (($_POST['accion'] ?? '') === 'clave') {
         $actual = (string) ($_POST['actual'] ?? '');
@@ -36,14 +36,14 @@ if (es_post()) {
         if (!$errores_clave) {
             ejecutar('UPDATE usuario SET password_hash = ? WHERE id_usuario = ?', [password_hash($clave, PASSWORD_DEFAULT), id_usuario_actual()]);
             flash('exito', t('perfil.clave_cambiada'));
-            redirigir('vistas/perfil.php');
+            redirigir('vistas/perfil/index.php');
         }
     }
 }
 
 $titulo = t('menu.perfil');
 $seccion = 'perfil';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -105,4 +105,4 @@ require __DIR__ . '/php/header.php';
     </form>
   </section>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

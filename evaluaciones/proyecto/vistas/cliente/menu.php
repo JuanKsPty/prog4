@@ -1,8 +1,8 @@
 <?php
 // CU-20 Menú del cliente: catálogo con fotos, opciones, canje con puntos y carrito
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CLIENTE]);
-require __DIR__ . '/php/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 $catalogo = catalogo();
 $saldo = saldo_puntos(id_usuario_actual());
@@ -27,7 +27,7 @@ $textos_js = [
 $titulo = t('menu.menu');
 $seccion = 'menu';
 $scripts = ['js/carrito.js'];
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <script type="application/json" id="catalogo"><?= json_encode($catalogo, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script type="application/json" id="textos"><?= json_encode($textos_js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
@@ -38,18 +38,18 @@ require __DIR__ . '/php/header.php';
       <h1><?= e(t('cliente.hola', ['nombre' => usuario_actual()['nombre']])) ?></h1>
       <p><?= e(t('cliente.menu_ayuda')) ?></p>
     </div>
-    <a class="boton boton-principal boton-carrito" href="<?= e(url('vistas/carrito.php')) ?>">
+    <a class="boton boton-principal boton-carrito" href="<?= e(url('vistas/cliente/carrito.php')) ?>">
       <?= e(t('cliente.ver_carrito')) ?> <span class="contador"><?= e($unidades) ?></span>
     </a>
   </div>
 
   <?php if ($activo): ?>
-    <a class="aviso aviso-info enlace-aviso" href="<?= e(url('vistas/seguir.php?id=' . $activo['id_pedido'])) ?>">
+    <a class="aviso aviso-info enlace-aviso" href="<?= e(url('vistas/cliente/seguir.php?id=' . $activo['id_pedido'])) ?>">
       <?= e(t('cliente.pedido_activo', ['numero' => $activo['id_pedido']])) ?> <?= etiqueta_estado($activo['estado']) ?> →
     </a>
   <?php endif; ?>
 
-  <a class="tarjeta-puntos" href="<?= e(url('vistas/mis-puntos.php')) ?>">
+  <a class="tarjeta-puntos" href="<?= e(url('vistas/cliente/mis-puntos.php')) ?>">
     <span class="tarjeta-puntos-texto">
       <strong><?= e(t('cliente.tus_puntos', ['puntos' => $saldo])) ?></strong>
       <span><?= e($saldo >= PUNTOS_CANJE ? t('cliente.puedes_canjear') : t('cliente.faltan', ['n' => PUNTOS_CANJE - $saldo])) ?></span>
@@ -93,7 +93,7 @@ require __DIR__ . '/php/header.php';
 </div>
 
 <dialog class="modal" id="modal-opciones" aria-labelledby="modal-titulo">
-  <form method="post" action="<?= e(url('vistas/carrito.php')) ?>" class="modal-cuerpo" id="form-opciones">
+  <form method="post" action="<?= e(url('vistas/cliente/carrito.php')) ?>" class="modal-cuerpo" id="form-opciones">
     <?= csrf_campo() ?>
     <input type="hidden" name="accion" value="agregar">
     <input type="hidden" name="id_producto" value="">
@@ -114,4 +114,4 @@ require __DIR__ . '/php/header.php';
     </div>
   </form>
 </dialog>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

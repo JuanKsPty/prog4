@@ -1,8 +1,8 @@
 <?php
 // CU-23 Mis pedidos: pedidos activos con su estado e historial propio
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CLIENTE]);
-require __DIR__ . '/php/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 $pedidos = consultar(
     'SELECT p.id_pedido, p.creado_en, p.estado, p.tipo_entrega, p.datos_carro, p.metodo_pago, t.total
@@ -22,21 +22,21 @@ function resumen_lineas(array $lineas): string
 
 $titulo = t('menu.mis_pedidos');
 $seccion = 'mis_pedidos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('menu.mis_pedidos')) ?></h1>
     <p><?= e(t('mis_pedidos.descripcion')) ?></p>
   </div>
-  <a class="boton boton-principal" href="<?= e(url('vistas/menu.php')) ?>"><?= e(t('mis_pedidos.nuevo')) ?></a>
+  <a class="boton boton-principal" href="<?= e(url('vistas/cliente/menu.php')) ?>"><?= e(t('mis_pedidos.nuevo')) ?></a>
 </div>
 
 <?php if ($activos): ?>
   <h2><?= e(t('mis_pedidos.activos')) ?></h2>
   <div class="rejilla rejilla-2 mb-1">
     <?php foreach ($activos as $p): ?>
-      <a class="tarjeta tarjeta-enlace" href="<?= e(url('vistas/seguir.php?id=' . $p['id_pedido'])) ?>">
+      <a class="tarjeta tarjeta-enlace" href="<?= e(url('vistas/cliente/seguir.php?id=' . $p['id_pedido'])) ?>">
         <div class="tarjeta-fila">
           <strong><?= e(t('pedidos.detalle', ['numero' => $p['id_pedido']])) ?></strong>
           <?= etiqueta_estado($p['estado']) ?>
@@ -77,7 +77,7 @@ require __DIR__ . '/php/header.php';
               <td data-label="<?= e(t('mis_pedidos.productos')) ?>"><?= e(resumen_lineas($lineas[(int) $p['id_pedido']] ?? [])) ?></td>
               <td data-label="<?= e(t('pedidos.estado')) ?>"><?= etiqueta_estado($p['estado']) ?></td>
               <td data-label="<?= e(t('comun.total')) ?>" class="numero"><?= e(dinero($p['total'])) ?></td>
-              <td data-label="<?= e(t('comun.acciones')) ?>"><a class="boton boton-chico" href="<?= e(url('vistas/seguir.php?id=' . $p['id_pedido'])) ?>"><?= e(t('comun.ver')) ?></a></td>
+              <td data-label="<?= e(t('comun.acciones')) ?>"><a class="boton boton-chico" href="<?= e(url('vistas/cliente/seguir.php?id=' . $p['id_pedido'])) ?>"><?= e(t('comun.ver')) ?></a></td>
             </tr>
           <?php endforeach; ?>
         </tbody>
@@ -85,4 +85,4 @@ require __DIR__ . '/php/header.php';
     </div>
   <?php endif; ?>
 </section>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

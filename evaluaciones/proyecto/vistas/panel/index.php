@@ -1,6 +1,6 @@
 <?php
 // CU-18 Consultar reportes (RF-19, RF-20). Los pedidos cancelados no suman en nada.
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_DUENO]);
 
 const PERIODOS = ['hoy', '7', '30', 'rango'];
@@ -136,7 +136,7 @@ $titulo = t('menu.panel');
 $seccion = 'panel';
 $extra_head = '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>';
 $scripts = ['js/panel.js'];
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -151,7 +151,7 @@ require __DIR__ . '/php/header.php';
 <form method="get" class="filtros-panel" aria-label="<?= e(t('panel.periodo')) ?>">
   <div class="pestanas" role="group">
     <?php foreach (['hoy', '7', '30'] as $p): ?>
-      <a href="<?= e(url('vistas/panel.php?periodo=' . $p)) ?>" class="<?= $periodo === $p ? 'activo' : '' ?>" <?= $periodo === $p ? 'aria-current="page"' : '' ?>><?= e(t('panel.periodo_' . $p)) ?></a>
+      <a href="<?= e(url('vistas/panel/index.php?periodo=' . $p)) ?>" class="<?= $periodo === $p ? 'activo' : '' ?>" <?= $periodo === $p ? 'aria-current="page"' : '' ?>><?= e(t('panel.periodo_' . $p)) ?></a>
     <?php endforeach; ?>
   </div>
   <input type="hidden" name="periodo" value="rango">
@@ -229,4 +229,4 @@ require __DIR__ . '/php/header.php';
     <?= tabla_reparto($por_cajero, t('panel.cajero'), fn ($k) => $k ?? t('usuarios.usuario_eliminado')) ?>
   </section>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

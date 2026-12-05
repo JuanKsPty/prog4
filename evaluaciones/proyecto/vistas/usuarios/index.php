@@ -1,6 +1,6 @@
 <?php
 // CU-06 Administrar usuarios: listar, cambiar rol y activar o desactivar
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_DUENO]);
 
 // Roles que el Dueño puede asignar (la cuenta Dueño es solo admin)
@@ -28,7 +28,7 @@ if (es_post()) {
         ejecutar('UPDATE usuario SET estado = ? WHERE id_usuario = ?', [$nuevo, $id]);
         flash('exito', t($nuevo === 'activo' ? 'usuarios.activado' : 'usuarios.desactivado', ['usuario' => $objetivo['username']]));
     }
-    redirigir(ruta_volver('vistas/usuarios.php'));
+    redirigir(ruta_volver('vistas/usuarios/index.php'));
 }
 
 $tipo = in_array($_GET['tipo'] ?? '', ['personal', 'clientes'], true) ? $_GET['tipo'] : 'todos';
@@ -55,18 +55,18 @@ if ($buscar !== '') {
 $sql .= ' ORDER BY FIELD(r.nombre, ?, ?, ?, ?, ?), u.username';
 array_push($params, ROL_DUENO, ROL_ENCARGADO, ROL_CAJERO, ROL_BARISTA, ROL_CLIENTE);
 $usuarios = consultar($sql, $params);
-$volver = 'vistas/usuarios.php' . ($_SERVER['QUERY_STRING'] ?? '' ? '?' . $_SERVER['QUERY_STRING'] : '');
+$volver = 'vistas/usuarios/index.php' . ($_SERVER['QUERY_STRING'] ?? '' ? '?' . $_SERVER['QUERY_STRING'] : '');
 
 $titulo = t('menu.usuarios');
 $seccion = 'usuarios';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('menu.usuarios')) ?></h1>
     <p><?= e(t('usuarios.descripcion')) ?></p>
   </div>
-  <a class="boton boton-principal" href="<?= e(url('vistas/crear-usuario.php')) ?>">+ <?= e(t('usuarios.nuevo')) ?></a>
+  <a class="boton boton-principal" href="<?= e(url('vistas/usuarios/crear.php')) ?>">+ <?= e(t('usuarios.nuevo')) ?></a>
 </div>
 
 <nav class="pestanas" aria-label="<?= e(t('usuarios.filtro')) ?>">
@@ -140,7 +140,7 @@ require __DIR__ . '/php/header.php';
                   <input type="hidden" name="volver" value="<?= e($volver) ?>">
                   <button type="submit" class="boton boton-chico"><?= e(t($u['estado'] === 'activo' ? 'usuarios.desactivar' : 'usuarios.activar')) ?></button>
                 </form>
-                <form method="post" action="<?= e(url('vistas/php/eliminar_usuario_post.php')) ?>"
+                <form method="post" action="<?= e(url('vistas/usuarios/eliminar_post.php')) ?>"
                       onsubmit="return confirm(<?= e(json_encode(t('usuarios.confirmar_eliminar', ['usuario' => $u['username']]))) ?>)">
                   <?= csrf_campo() ?>
                   <input type="hidden" name="id_usuario" value="<?= e($u['id_usuario']) ?>">
@@ -158,4 +158,4 @@ require __DIR__ . '/php/header.php';
     </tbody>
   </table>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

@@ -186,6 +186,11 @@
 .modo-tablet .barra-seccion { display: block; }
 @media (max-width: 640px) { .modo-tablet .barra-seccion { display: none; } }
 
+@media (max-width: 400px) {
+  /* Con sesión, en celulares chicos la marca queda solo con el símbolo */
+  .con-sesion .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
 @media (max-width: 380px) {
   .barra-usuario { max-width: 76px; }
 }

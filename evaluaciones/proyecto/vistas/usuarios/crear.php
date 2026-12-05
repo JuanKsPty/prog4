@@ -1,6 +1,6 @@
 <?php
 // CU-06 Crear cuenta del personal (Cajero, Barista, Encargado) con contraseña temporal
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_DUENO]);
 
 const ROLES_PERSONAL = [ROL_CAJERO, ROL_BARISTA, ROL_ENCARGADO];
@@ -26,20 +26,20 @@ if (es_post()) {
             ]
         );
         flash('exito', t('usuarios.creado', ['usuario' => $datos['username'], 'rol' => nombre_rol($rol)]));
-        redirigir('vistas/usuarios.php?tipo=personal');
+        redirigir('vistas/usuarios/index.php?tipo=personal');
     }
 }
 
 $titulo = t('usuarios.nuevo');
 $seccion = 'usuarios';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('usuarios.nuevo')) ?></h1>
     <p><?= e(t('usuarios.nuevo_ayuda')) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/usuarios.php')) ?>">← <?= e(t('comun.volver')) ?></a>
+  <a class="boton boton-texto" href="<?= e(url('vistas/usuarios/index.php')) ?>">← <?= e(t('comun.volver')) ?></a>
 </div>
 
 <section class="tarjeta" style="max-width:720px">
@@ -71,8 +71,8 @@ require __DIR__ . '/php/header.php';
     </div>
     <div class="acciones-formulario">
       <button type="submit" class="boton boton-principal"><?= e(t('usuarios.crear')) ?></button>
-      <a class="boton boton-texto" href="<?= e(url('vistas/usuarios.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
+      <a class="boton boton-texto" href="<?= e(url('vistas/usuarios/index.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
     </div>
   </form>
 </section>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

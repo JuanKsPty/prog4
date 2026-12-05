@@ -1,8 +1,8 @@
 <?php
 // CU-16 Pedidos listos para entregar (mostrador y carro) y CU-19 historial con filtros
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CAJERO, ROL_BARISTA, ROL_DUENO]);
-require __DIR__ . '/php/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 $es_dueno = tiene_rol([ROL_DUENO]);
 $ve_historial = tiene_rol([ROL_CAJERO, ROL_DUENO]);
@@ -69,7 +69,7 @@ if ($ve_historial) {
 
 $titulo = t('menu.pedidos');
 $seccion = 'pedidos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -77,7 +77,7 @@ require __DIR__ . '/php/header.php';
     <p><?= e(t('pedidos.descripcion')) ?></p>
   </div>
   <?php if (tiene_rol([ROL_CAJERO, ROL_DUENO])): ?>
-    <a class="boton boton-principal" href="<?= e(url('vistas/nueva-venta.php')) ?>">+ <?= e(t('menu.nueva_venta')) ?></a>
+    <a class="boton boton-principal" href="<?= e(url('vistas/caja/nueva-venta.php')) ?>">+ <?= e(t('menu.nueva_venta')) ?></a>
   <?php endif; ?>
 </div>
 
@@ -117,11 +117,11 @@ require __DIR__ . '/php/header.php';
           </ul>
           <div class="tarjeta-pedido-acciones">
             <p class="sin-margen suave"><?= e(t('comun.total')) ?>: <strong><?= e(dinero($p['total'])) ?></strong> · <?= e(t('pago.' . $p['metodo_pago'])) ?></p>
-            <form method="post" action="<?= e(url('vistas/php/cambiar_estado_post.php')) ?>" class="mt-1">
+            <form method="post" action="<?= e(url('vistas/pedidos/cambiar_estado_post.php')) ?>" class="mt-1">
               <?= csrf_campo() ?>
               <input type="hidden" name="id_pedido" value="<?= e($p['id_pedido']) ?>">
               <input type="hidden" name="estado" value="entregado">
-              <input type="hidden" name="volver" value="vistas/pedidos.php">
+              <input type="hidden" name="volver" value="vistas/pedidos/index.php">
               <button type="submit" class="boton boton-secundario boton-grande"><?= e(t('pedidos.entregar')) ?></button>
             </form>
           </div>
@@ -177,7 +177,7 @@ require __DIR__ . '/php/header.php';
       </div>
       <div class="acciones-formulario">
         <button type="submit" class="boton boton-principal"><?= e(t('comun.filtrar')) ?></button>
-        <a class="boton boton-texto" href="<?= e(url('vistas/pedidos.php')) ?>"><?= e(t('comun.limpiar')) ?></a>
+        <a class="boton boton-texto" href="<?= e(url('vistas/pedidos/index.php')) ?>"><?= e(t('comun.limpiar')) ?></a>
         <span class="suave"><?= e(t('pedidos.resultados', ['n' => count($historial), 'total' => dinero(array_sum(array_map(fn ($h) => $h['estado'] === 'cancelado' ? 0 : $h['total'], $historial)))])) ?></span>
       </div>
     </form>
@@ -214,13 +214,13 @@ require __DIR__ . '/php/header.php';
               <td data-label="<?= e(t('comun.total')) ?>" class="numero"><?= e(dinero($h['total'])) ?></td>
               <td data-label="<?= e(t('comun.acciones')) ?>">
                 <div class="celda-acciones">
-                  <a class="boton boton-chico" href="<?= e(url('vistas/detalle-pedido.php?id=' . $h['id_pedido'])) ?>"><?= e(t('comun.ver')) ?></a>
+                  <a class="boton boton-chico" href="<?= e(url('vistas/pedidos/detalle.php?id=' . $h['id_pedido'])) ?>"><?= e(t('comun.ver')) ?></a>
                   <?php if ($puede_cancelar && $h['estado'] === 'recibido'): ?>
-                    <form method="post" action="<?= e(url('vistas/php/cancelar_post.php')) ?>"
+                    <form method="post" action="<?= e(url('vistas/pedidos/cancelar_post.php')) ?>"
                           onsubmit="return confirm(<?= e(json_encode(t('pedidos.confirmar_cancelar', ['numero' => $h['id_pedido']]))) ?>)">
                       <?= csrf_campo() ?>
                       <input type="hidden" name="id_pedido" value="<?= e($h['id_pedido']) ?>">
-                      <input type="hidden" name="volver" value="<?= e('vistas/pedidos.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '')) ?>">
+                      <input type="hidden" name="volver" value="<?= e('vistas/pedidos/index.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '')) ?>">
                       <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.cancelar')) ?></button>
                     </form>
                   <?php endif; ?>
@@ -236,4 +236,4 @@ require __DIR__ . '/php/header.php';
     </div>
   </section>
 <?php endif; ?>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

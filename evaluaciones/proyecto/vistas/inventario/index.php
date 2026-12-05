@@ -1,6 +1,6 @@
 <?php
 // CU-10 Stock y alertas de insumos bajo el mínimo; costos solo para el Dueño (CU-17)
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_BARISTA, ROL_ENCARGADO, ROL_DUENO]);
 
 $es_dueno = tiene_rol([ROL_DUENO]);
@@ -12,7 +12,7 @@ if (es_post()) {
     $id = (int) ($_POST['id_insumo'] ?? 0);
     if (!$puede_editar || ($accion === 'costo' && !$es_dueno)) {
         flash('error', t('error.sin_permiso'));
-        redirigir('vistas/inventario.php');
+        redirigir('vistas/inventario/index.php');
     }
     try {
         if ($accion === 'nuevo') {
@@ -47,7 +47,7 @@ if (es_post()) {
     } catch (mysqli_sql_exception $e) {
         flash('error', mensaje_error_bd($e));
     }
-    redirigir('vistas/inventario.php');
+    redirigir('vistas/inventario/index.php');
 }
 
 $insumos = consultar('SELECT * FROM insumo ORDER BY nombre');
@@ -63,7 +63,7 @@ $valor_total = array_sum(array_map(fn ($i) => max(0, (float) $i['stock_actual'])
 
 $titulo = t('menu.inventario');
 $seccion = 'inventario';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -71,7 +71,7 @@ require __DIR__ . '/php/header.php';
     <p><?= e($puede_editar ? t('inventario.descripcion') : t('inventario.descripcion_lectura')) ?></p>
   </div>
   <?php if ($puede_editar): ?>
-    <a class="boton boton-principal" href="<?= e(url('vistas/movimiento.php')) ?>">+ <?= e(t('inventario.registrar')) ?></a>
+    <a class="boton boton-principal" href="<?= e(url('vistas/inventario/movimiento.php')) ?>">+ <?= e(t('inventario.registrar')) ?></a>
   <?php endif; ?>
 </div>
 
@@ -146,7 +146,7 @@ require __DIR__ . '/php/header.php';
             <?php endif; ?>
             <?php if ($puede_editar): ?>
               <td data-label="<?= e(t('comun.acciones')) ?>">
-                <a class="boton boton-chico" href="<?= e(url('vistas/movimiento.php?id=' . $i['id_insumo'])) ?>"><?= e(t('inventario.movimiento')) ?></a>
+                <a class="boton boton-chico" href="<?= e(url('vistas/inventario/movimiento.php?id=' . $i['id_insumo'])) ?>"><?= e(t('inventario.movimiento')) ?></a>
               </td>
             <?php endif; ?>
           </tr>
@@ -214,4 +214,4 @@ require __DIR__ . '/php/header.php';
     </section>
   <?php endif; ?>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>

@@ -1,8 +1,8 @@
 <?php
 // RF-13: pedidos Recibido y En preparación, del más antiguo al más nuevo (JSON para el refresco cada 10 s)
-require __DIR__ . '/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CAJERO, ROL_BARISTA, ROL_DUENO]);
-require __DIR__ . '/pedidos.php';
+require __DIR__ . '/../php/pedidos.php';
 
 function datos_cola(): array
 {

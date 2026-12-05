@@ -1,6 +1,6 @@
 <?php
 // CU-07 Categorías: crear, renombrar, ordenar y eliminar (solo si no tienen productos)
-require __DIR__ . '/php/auth.php';
+require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_ENCARGADO, ROL_DUENO]);
 
 if (es_post()) {
@@ -25,7 +25,7 @@ if (es_post()) {
     } catch (mysqli_sql_exception $e) {
         flash('error', $e->getCode() === 1451 ? t('categorias.error_en_uso') : mensaje_error_bd($e));
     }
-    redirigir('vistas/categorias.php');
+    redirigir('vistas/productos/categorias.php');
 }
 
 $categorias = consultar(
@@ -37,7 +37,7 @@ $siguiente = $categorias ? max(array_column($categorias, 'orden')) + 1 : 1;
 
 $titulo = t('categorias.titulo');
 $seccion = 'productos';
-require __DIR__ . '/php/header.php';
+require __DIR__ . '/../php/header.php';
 ?>
 <div class="encabezado-pagina">
   <div>
@@ -45,7 +45,7 @@ require __DIR__ . '/php/header.php';
     <p><?= e(t('categorias.descripcion')) ?></p>
   </div>
 </div>
-<?= pestanas_productos('vistas/categorias.php') ?>
+<?= pestanas_productos('vistas/productos/categorias.php') ?>
 
 <div class="rejilla rejilla-2">
   <section class="tarjeta">
@@ -114,4 +114,4 @@ require __DIR__ . '/php/header.php';
     </form>
   </section>
 </div>
-<?php require __DIR__ . '/php/footer.php'; ?>
+<?php require __DIR__ . '/../php/footer.php'; ?>
