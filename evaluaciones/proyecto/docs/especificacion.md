@@ -30,7 +30,7 @@ Bajareque es una app web (PHP + MySQL) para una sola cafetería con dos frentes:
 | Registro de nuevos usuarios | Registro público para clientes: la cuenta queda activa con rol **Cliente**. Las cuentas del personal las crea el Dueño. |
 | Perfil editable excepto la PK | Perfil permite cambiar nombre, apellido, correo, teléfono, contraseña e idioma. `id_usuario` (PK) y `username` se muestran de solo lectura. |
 | Al menos 5 secciones en el menú | 12 secciones de menú (ver Mapa de navegación); cada rol ve las suyas. |
-| Cambio de idioma (español + otro) | Español e inglés; archivos `lang/es.php` y `lang/en.php`; la preferencia se guarda en `usuario.idioma`. |
+| Cambio de idioma (español + otro) | Español e inglés; archivos `idiomas/es.php` y `idiomas/en.php`; la preferencia se guarda en `usuario.idioma`. |
 | Mostrar siempre el usuario logueado | Barra superior con nombre, rol y botón de salir en todas las páginas. |
 | Usuario `admin` con contraseña `adminX1473` y menú Administrar usuarios | La cuenta `admin` tiene rol **Dueño**; su menú incluye Usuarios: lista, crear personal, cambiar rol y eliminar. |
 | 2 a 3 tablas mínimo | 15 tablas (ver modelo). |
@@ -79,7 +79,7 @@ El registro público crea **Clientes**, no personal. Así el requisito de regist
 - **Canje:** con 8 puntos, una bebida gratis dentro de un pedido de la app. El Dueño marca qué productos son canjeables y qué opciones van incluidas; el resto de opciones se cobra. Si el pedido se cancela, los puntos se devuelven.
 - **Fuera:** usuarios invitados y QR. Solo suman las compras hechas desde la cuenta del cliente.
 
-La meta de 8 puntos es una constante en `config/app.php` (`PUNTOS_CANJE = 8`); no hace falta una tabla para un solo valor.
+La meta de 8 puntos es una constante en `vistas/php/config.php` (`PUNTOS_CANJE = 8`); no hace falta una tabla para un solo valor.
 
 ## Actores y permisos
 
@@ -157,7 +157,7 @@ Cinco roles. Los del personal son acumulativos hacia arriba: el Dueño puede hac
 | RNF-08 | Rendimiento | Cola del barista refrescada cada 10 s; cada página responde en menos de 2 s en red local. |
 | RNF-09 | Integridad | Registrar pedido + detalle + descuento de inventario + canje de puntos en una sola transacción (todo o nada). |
 | RNF-10 | Internacionalización | Todos los textos de interfaz salen de archivos de idioma; montos en dólares (B/. = USD) con 2 decimales; fechas en hora de Panamá (UTC−5). |
-| RNF-11 | Mantenibilidad | Estructura de carpetas por módulo (`/pedidos`, `/inventario`, `/usuarios`…) y un único archivo de conexión `config/db.php`. |
+| RNF-11 | Mantenibilidad | Estructura de carpetas por módulo (`/pedidos`, `/inventario`, `/usuarios`…) y un único archivo de conexión `vistas/php/db.php`. |
 
 ## Casos de uso
 
@@ -847,76 +847,67 @@ Barra superior fija en todas las páginas: logo, nombre de la sección, selector
 
 ## Estructura de carpetas
 
-PHP sin framework: una carpeta por sección del menú, un archivo por pantalla, y todo lo compartido en `includes/`. Así cada integrante del equipo trabaja en su carpeta sin pisar a los demás, y la estructura coincide con el Mapa de navegación.
+PHP sin framework, con la misma estructura que se usó en los laboratorios y en el parcial: las páginas públicas en la raíz, todas las pantallas en `vistas/` (un archivo por pantalla) y toda la lógica compartida en `vistas/php/`. Los archivos que solo reciben un formulario terminan en `_post.php`.
 
 ```text
 bajareque/
 ├── index.php              redirige a la pantalla de inicio según el rol
 ├── login.php
 ├── registro.php
-├── logout.php
-├── config/
-│   ├── db.php             conexión mysqli (único lugar con usuario y clave de la BD)
-│   └── app.php            constantes: PUNTOS_CANJE = 8, idioma por defecto, zona horaria
-├── includes/
-│   ├── auth.php           exige sesión; requiere_rol(['Cajero','Dueño'])
-│   ├── header.php         barra superior: logo, ES/EN, usuario y rol, Salir
-│   ├── menu.php           menú según el rol
-│   ├── footer.php
-│   └── funciones.php      e() para escapar, dinero(), t() para traducir
-├── lang/
+├── css/
+│   ├── base.css           variables de la paleta, tipografía, botones
+│   ├── layout.css         barra, menú, responsive
+│   └── tablet.css         solo Nueva venta y Cola
+├── js/
+│   ├── carrito.js         total en vivo
+│   ├── panel.js           gráfica del Panel (Chart.js)
+│   └── refresco.js        consulta las respuestas JSON cada 10 s
+├── img/
+│   ├── logo/              logo.svg, logo-simbolo.svg, favicon.svg
+│   ├── productos/         <slug>.webp generadas con Higgsfield
+│   └── ui/                portada de login, estado vacío
+├── idiomas/
 │   ├── es.php
-│   ├── en.php
-│   └── cambiar.php        guarda el idioma en sesión y en usuario.idioma
-├── cliente/               Cliente
-│   ├── menu.php
-│   ├── carrito.php        entrega, pago simulado y canje
+│   └── en.php
+├── vistas/
+│   ├── menu.php           Cliente: catálogo, opciones y canje
+│   ├── carrito.php        Cliente: entrega, pago simulado y canje
 │   ├── seguir.php
 │   ├── mis-pedidos.php
-│   └── mis-puntos.php
-├── caja/
-│   └── nueva-venta.php    Cajero (tablet)
-├── barra/
-│   └── cola.php           Barista (tablet)
-├── pedidos/
-│   ├── index.php          listos para entregar e historial
-│   ├── detalle.php
-│   ├── cambiar-estado.php solo POST; llama a sp_cambiar_estado_pedido
-│   └── cancelar.php       solo POST
-├── productos/
-│   ├── index.php
-│   ├── editar.php
+│   ├── mis-puntos.php
+│   ├── nueva-venta.php    Cajero (tablet)
+│   ├── cola.php           Barista (tablet)
+│   ├── pedidos.php        listos para entregar e historial
+│   ├── detalle-pedido.php
+│   ├── productos.php
+│   ├── editar-producto.php
 │   ├── categorias.php
 │   ├── opciones.php
-│   └── receta.php
-├── inventario/
-│   ├── index.php          stock y alertas
-│   └── movimiento.php     entrada, ajuste, merma
-├── recompensas/
-│   └── index.php          productos canjeables y opciones incluidas
-├── usuarios/
-│   ├── index.php
-│   ├── crear.php
-│   └── eliminar.php       solo POST; llama a sp_eliminar_usuario
-├── panel/
-│   └── index.php          reportes del Dueño (sp_reporte_ventas)
-├── perfil/
-│   └── index.php
-├── api/                   respuestas JSON para el refresco cada 10 s
-│   ├── cola.php
-│   └── estado-pedido.php
-├── assets/
-│   ├── css/
-│   │   ├── base.css       variables de la paleta, tipografía, botones
-│   │   ├── layout.css     barra, menú, responsive
-│   │   └── tablet.css     solo Nueva venta y Cola
-│   ├── js/
-│   │   ├── carrito.js     total en vivo
-│   │   └── refresco.js    consulta api/ cada 10 s
-│   └── img/
-│       ├── logo/          logo.svg, logo-simbolo.svg, favicon.svg
-│       ├── productos/     <slug>.webp generadas con Higgsfield
-│       └── ui/            portada de login, estado vacío
+│   ├── receta.php
+│   ├── inventario.php     stock y alertas
+│   ├── movimiento.php     entrada, ajuste, merma
+│   ├── recompensas.php    productos canjeables y opciones incluidas
+│   ├── usuarios.php
+│   ├── crear-usuario.php
+│   ├── panel.php          reportes del Dueño (sp_reporte_ventas)
+│   ├── perfil.php
+│   └── php/
+│       ├── config.php     constantes: PUNTOS_CANJE = 8, idioma por defecto, zona horaria
+│       ├── db.php         conexión mysqli (único lugar con usuario y clave de la BD)
+│       ├── auth.php       exige sesión; requiere_rol(['Cajero','Dueño'])
+│       ├── funciones.php  e() para escapar, dinero(), t() para traducir
+│       ├── pedidos.php    crear pedido, cambiar estado, catálogo
+│       ├── header.php     barra superior: logo, ES/EN, usuario y rol, Salir
+│       ├── menu.php       menú según el rol
+│       ├── footer.php
+│       ├── acceso.php     portada de login y registro
+│       ├── cambiar_estado_post.php   solo POST; llama a sp_cambiar_estado_pedido
+│       ├── cancelar_post.php         solo POST
+│       ├── eliminar_usuario_post.php solo POST; llama a sp_eliminar_usuario
+│       ├── idioma_post.php           guarda el idioma en sesión y en usuario.idioma
+│       ├── salir.php                 cierra la sesión (solo POST)
+│       ├── api_cola.php              JSON para el refresco de la cola
+│       └── api_estado_pedido.php     JSON para Seguir pedido
 ├── sql/
 │   ├── cafeteria.sql      export de phpMyAdmin para la entrega
 │   ├── catalogo.sql       catálogo inicial (productos, opciones, insumos)
@@ -926,10 +917,10 @@ bajareque/
 
 **Reglas**
 
-- Toda página interna empieza con `require '../includes/auth.php';` y, si aplica, `requiere_rol([...])`. Así se cumple que nada se navega sin sesión.
+- Toda página interna empieza con `require '../vistas/php/auth.php';` y, si aplica, `requiere_rol([...])`. Así se cumple que nada se navega sin sesión.
 - Las acciones que cambian datos (cambiar estado, cancelar, eliminar) son archivos que solo aceptan POST y redirigen de vuelta; nunca se borra ni se cambia algo con un enlace GET.
-- Los textos de pantalla salen de `t('clave')` y los archivos de `lang/`; nada de texto fijo en las páginas.
-- `config/`, `includes/` y `sql/` llevan un `.htaccess` con `Require all denied` para que Apache no los sirva directo desde el navegador.
+- Los textos de pantalla salen de `t('clave')` y los archivos de `idiomas/`; nada de texto fijo en las páginas.
+- `vistas/php/` y `sql/` llevan un `.htaccess` con `Require all denied` para que Apache no los sirva directo desde el navegador; en `vistas/php/` solo quedan abiertos los `*_post.php`, `salir.php` y los `api_*.php`.
 - La carpeta del proyecto completa, con `sql/cafeteria.sql`, es el zip de entrega que pide la guía.
 
 ## Paleta de colores
@@ -985,7 +976,7 @@ Concepto elegido: **gota-grano**. Es una gota de llovizna cuya línea interior e
 | Versiones | Horizontal (símbolo + nombre) para la barra superior y el login; símbolo solo para ícono de app y favicon; monocromo crema sobre espresso o caramelo |
 | Colores | Sobre crema: gota espresso #3B2A20, llovizna caramelo #A0592A. Ícono de app: fondo caramelo, gota crema, sin los trazos de llovizna |
 | Tamaño mínimo | Símbolo de 24 px; por debajo de 48 px se quitan los trazos de llovizna |
-| Archivos | `assets/img/logo.svg`, `logo-simbolo.svg`, `favicon.svg`, hechos en SVG (a mano o en Figma), no con IA |
+| Archivos | `img/logo.svg`, `logo-simbolo.svg`, `favicon.svg`, hechos en SVG (a mano o en Figma), no con IA |
 | No usar | Sombras, degradados, contornos ni la gota en verde matcha |
 
 Para explorar variantes en Higgsfield, usar el prompt de abajo y tomar el resultado solo como inspiración. La versión final se redibuja en SVG, porque la imagen generada no es un vector y no escala limpio.
@@ -1009,7 +1000,7 @@ Todas las fotos se generan al inicio con el mismo estilo, para que el catálogo 
 | Props | Ninguno, o como máximo unos granos de café o una hoja; nunca personas, manos, texto ni logos |
 | Color | Grado cálido y natural; el verde del matcha y el caramelo sin saturar |
 | Formato | Productos 1:1 (generar a 1024 px, exportar a 800 × 800 WebP). Portada de login 4:5 para celular y 16:9 para escritorio |
-| Archivos | `assets/img/productos/<slug>.webp`, el nombre se guarda en `producto.imagen` (por ejemplo `latte.webp`) |
+| Archivos | `img/productos/<slug>.webp`, el nombre se guarda en `producto.imagen` (por ejemplo `latte.webp`) |
 
 Plantilla de prompt (en inglés, que suele funcionar mejor en estos modelos):
 

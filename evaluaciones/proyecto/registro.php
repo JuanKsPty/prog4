@@ -1,6 +1,6 @@
 <?php
 // CU-03 Registrarse como cliente: la cuenta queda activa con rol Cliente
-require_once __DIR__ . '/includes/funciones.php';
+require_once __DIR__ . '/vistas/php/funciones.php';
 
 if (!empty($_SESSION['id_usuario'])) {
     redirigir('index.php');
@@ -25,15 +25,15 @@ if (es_post()) {
         $_SESSION['id_usuario'] = (int) db()->insert_id;
         $_SESSION['inicio'] = time();
         flash('exito', t('registro.bienvenida', ['nombre' => $datos['nombre']]));
-        redirigir('cliente/menu.php');
+        redirigir('vistas/menu.php');
     }
 }
 
 $titulo = t('registro.titulo');
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/vistas/php/header.php';
 ?>
 <div class="acceso">
-<?php require __DIR__ . '/includes/acceso.php'; ?>
+<?php require __DIR__ . '/vistas/php/acceso.php'; ?>
 <section class="caja-acceso caja-acceso-ancha">
   <div class="tarjeta-acceso">
     <p class="logo-acceso"><?= logo_simbolo('claro', 48) ?><span>bajareque</span></p>
@@ -60,4 +60,4 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 </div>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/vistas/php/footer.php'; ?>

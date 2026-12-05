@@ -1,6 +1,6 @@
 <?php
 // CU-01 Iniciar sesión
-require_once __DIR__ . '/includes/funciones.php';
+require_once __DIR__ . '/vistas/php/funciones.php';
 
 if (!empty($_SESSION['id_usuario'])) {
     redirigir('index.php');
@@ -32,10 +32,10 @@ if (es_post()) {
 }
 
 $titulo = t('login.titulo');
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/vistas/php/header.php';
 ?>
 <div class="acceso">
-<?php require __DIR__ . '/includes/acceso.php'; ?>
+<?php require __DIR__ . '/vistas/php/acceso.php'; ?>
 <section class="caja-acceso">
   <div class="tarjeta-acceso">
     <p class="logo-acceso"><?= logo_simbolo('claro', 48) ?><span>bajareque</span></p>
@@ -61,4 +61,4 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 </div>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/vistas/php/footer.php'; ?>

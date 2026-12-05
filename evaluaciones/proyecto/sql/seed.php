@@ -10,7 +10,7 @@ if (PHP_SAPI !== 'cli') {
     exit('Solo desde la línea de comandos.');
 }
 
-require __DIR__ . '/../includes/pedidos.php';
+require __DIR__ . '/../vistas/php/pedidos.php';
 
 $usuarios = [
     ['admin', 'adminX1473', ROL_DUENO, 'Admin', 'Bajareque', 'admin@bajareque.test', '6000-0000'],

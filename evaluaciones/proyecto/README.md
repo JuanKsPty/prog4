@@ -30,7 +30,7 @@ Requisitos: XAMPP con PHP 8.1 o superior y MariaDB 10.4 o superior. Se probó co
 3. Abre <http://localhost/phpmyadmin>, ve a **Importar** y elige `sql/bajareque_completo.sql`. El archivo crea la base `cafeteria` con todo listo: tablas, vistas, procedimientos almacenados, catálogo, usuarios de prueba y 120 pedidos de ejemplo.
 4. Abre <http://localhost/bajareque/> e inicia sesión con un usuario de la tabla.
 
-La conexión usa `root` sin contraseña en `localhost:3306`, como viene XAMPP. Si tu MySQL es distinto, cambia los valores por defecto en `config/db.php` o define las variables de entorno `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS`.
+La conexión usa `root` sin contraseña en `localhost:3306`, como viene XAMPP. Si tu MySQL es distinto, cambia los valores por defecto en `vistas/php/db.php` o define las variables de entorno `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS`.
 
 ### Instalar la base desde cero
 
@@ -60,22 +60,25 @@ Todos los roles tienen Mi perfil y pueden cambiar entre español e inglés.
 
 ## Estructura
 
+La misma estructura de los laboratorios y el parcial:
+
 ```
-config/       conexión y constantes (PUNTOS_CANJE = 8, zona horaria)
-includes/     sesión y permisos, encabezado, menú, pie, funciones y lógica de pedidos
-lang/         textos en español e inglés
-sql/          cafeteria.sql, catalogo.sql, seed.php y la exportación completa
-api/          JSON para el refresco de la cola y del seguimiento
-caja/, barra/, pedidos/, productos/, inventario/, recompensas/, usuarios/, panel/, perfil/, cliente/
-assets/       CSS, JavaScript e imágenes de productos
-docs/         especificación y decisiones
+index.php, login.php, registro.php   páginas públicas
+css/, js/, img/   estilos, scripts e imágenes (productos, logo y portada)
+idiomas/          textos en español e inglés
+vistas/           una página por pantalla: menu.php, carrito.php, nueva-venta.php, cola.php, panel.php…
+vistas/php/       conexión, constantes, sesión y permisos, encabezado, menú, funciones,
+                  lógica de pedidos, los *_post.php que reciben formularios, salir.php
+                  y las respuestas JSON (api_*.php)
+sql/              cafeteria.sql, catalogo.sql, seed.php y la exportación completa
+docs/             especificación y decisiones
 ```
 
-`config/`, `includes/` y `sql/` tienen un `.htaccess` que bloquea el acceso desde el navegador.
+`vistas/php/` y `sql/` tienen un `.htaccess` que bloquea el acceso desde el navegador; en `vistas/php/` solo se pueden abrir los `*_post.php`, `salir.php` y los `api_*.php`.
 
 ## Fotos y logo
 
-Las fotos de los productos están en `assets/img/productos/` (800 × 800 WebP) y cada producto guarda el nombre de la suya, por ejemplo `latte.webp`. Si un archivo no existe, se muestra un dibujo con el nombre del producto; para cambiar una foto, reemplaza el archivo o cambia el nombre en **Productos → Editar**. La portada del login y la ilustración de estado vacío están en `assets/img/ui/`, y el logo, en SVG, en `assets/img/logo/`. Las fotos se generaron con IA siguiendo los lineamientos de la especificación; el logo se dibujó a mano en SVG.
+Las fotos de los productos están en `img/productos/` (800 × 800 WebP) y cada producto guarda el nombre de la suya, por ejemplo `latte.webp`. Si un archivo no existe, se muestra un dibujo con el nombre del producto; para cambiar una foto, reemplaza el archivo o cambia el nombre en **Productos → Editar**. La portada del login y la ilustración de estado vacío están en `img/ui/`, y el logo, en SVG, en `img/logo/`. Las fotos se generaron con IA siguiendo los lineamientos de la especificación; el logo se dibujó a mano en SVG.
 
 ## Despliegue
 

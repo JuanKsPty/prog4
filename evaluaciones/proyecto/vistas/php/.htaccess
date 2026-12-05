@@ -1,0 +1,6 @@
+# Lógica compartida: no se abre desde el navegador, salvo los archivos que
+# reciben formularios (*_post.php), salir.php y las respuestas JSON (api_*.php)
+Require all denied
+<FilesMatch "^([a-z_]+_post|salir|api_[a-z_]+)\.php$">
+  Require all granted
+</FilesMatch>

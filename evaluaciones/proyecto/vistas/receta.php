@@ -1,0 +1,145 @@
+<?php
+// CU-08 Receta de un producto: insumo y cantidad por unidad vendida
+require __DIR__ . '/php/auth.php';
+requiere_rol([ROL_ENCARGADO, ROL_DUENO]);
+
+$es_dueno = tiene_rol([ROL_DUENO]);
+$id = (int) ($_GET['id'] ?? 0);
+$producto = consultar_uno(
+    'SELECT p.id_producto, p.nombre, p.precio, c.nombre AS categoria FROM producto p JOIN categoria c ON c.id_categoria = p.id_categoria WHERE p.id_producto = ?',
+    [$id]
+);
+if (!$producto) {
+    flash('error', t('productos.no_existe'));
+    redirigir('vistas/productos.php');
+}
+
+if (es_post()) {
+    verificar_csrf();
+    $id_insumo = (int) ($_POST['id_insumo'] ?? 0);
+    $cantidad = decimal_post('cantidad');
+    $accion = $_POST['accion'] ?? '';
+    if ($accion === 'quitar') {
+        ejecutar('DELETE FROM receta WHERE id_producto = ? AND id_insumo = ?', [$id, $id_insumo]);
+        flash('exito', t('receta.quitado'));
+    } elseif (!consultar_uno('SELECT 1 FROM insumo WHERE id_insumo = ?', [$id_insumo])) {
+        flash('error', t('receta.error_insumo'));
+    } elseif ($cantidad === null || $cantidad <= 0 || $cantidad > 99999) {
+        flash('error', t('receta.error_cantidad'));
+    } else {
+        // Agregar un insumo que ya está en la receta actualiza su cantidad
+        ejecutar(
+            'INSERT INTO receta (id_producto, id_insumo, cantidad) VALUES (?, ?, ?)
+             ON DUPLICATE KEY UPDATE cantidad = VALUES(cantidad)',
+            [$id, $id_insumo, $cantidad]
+        );
+        flash('exito', t('receta.guardado'));
+    }
+    redirigir('vistas/receta.php?id=' . $id);
+}
+
+$receta = consultar(
+    'SELECT r.id_insumo, r.cantidad, i.nombre, i.unidad, i.costo_unitario, r.cantidad * i.costo_unitario AS costo
+     FROM receta r JOIN insumo i ON i.id_insumo = r.id_insumo WHERE r.id_producto = ? ORDER BY i.nombre',
+    [$id]
+);
+$insumos = consultar('SELECT id_insumo, nombre, unidad FROM insumo ORDER BY nombre');
+$grupos = consultar(
+    'SELECT g.nombre FROM producto_grupo pg JOIN grupo_opcion g ON g.id_grupo = pg.id_grupo WHERE pg.id_producto = ? ORDER BY g.id_grupo',
+    [$id]
+);
+
+$titulo = t('receta.titulo', ['producto' => $producto['nombre']]);
+$seccion = 'productos';
+require __DIR__ . '/php/header.php';
+?>
+<div class="encabezado-pagina">
+  <div>
+    <h1><?= e($titulo) ?></h1>
+    <p><?= e($producto['categoria']) ?> · <?= e(dinero($producto['precio'])) ?></p>
+  </div>
+  <div class="acciones-formulario">
+    <a class="boton boton-texto" href="<?= e(url('vistas/editar-producto.php?id=' . $id)) ?>"><?= e(t('comun.editar')) ?></a>
+    <a class="boton boton-texto" href="<?= e(url('vistas/productos.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
+  </div>
+</div>
+
+<div class="rejilla rejilla-2">
+  <section class="tarjeta">
+    <h2><?= e(t('receta.insumos')) ?></h2>
+    <p class="suave"><?= e(t('receta.ayuda')) ?><?= $grupos ? ' ' . e(t('receta.ayuda_opciones', ['grupos' => implode(', ', array_column($grupos, 'nombre'))])) : '' ?></p>
+    <div class="tabla-envoltura">
+      <table class="tabla tabla-apilada">
+        <thead>
+          <tr>
+            <th><?= e(t('inventario.insumo')) ?></th>
+            <th><?= e(t('comun.cantidad')) ?></th>
+            <?php if ($es_dueno): ?><th class="numero"><?= e(t('panel.costo')) ?></th><?php endif; ?>
+            <th><?= e(t('comun.acciones')) ?></th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($receta as $r): ?>
+            <tr>
+              <td data-label="<?= e(t('inventario.insumo')) ?>"><strong><?= e($r['nombre']) ?></strong></td>
+              <td data-label="<?= e(t('comun.cantidad')) ?>">
+                <form method="post" class="celda-acciones">
+                  <?= csrf_campo() ?>
+                  <input type="hidden" name="id_insumo" value="<?= e($r['id_insumo']) ?>">
+                  <label class="solo-lector" for="cant-<?= e($r['id_insumo']) ?>"><?= e(t('comun.cantidad')) ?></label>
+                  <input type="number" id="cant-<?= e($r['id_insumo']) ?>" name="cantidad" value="<?= e(cantidad($r['cantidad'])) ?>" min="0.01" step="0.01" style="width:7rem">
+                  <span class="suave"><?= e(unidad($r['unidad'])) ?></span>
+                  <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
+                </form>
+              </td>
+              <?php if ($es_dueno): ?><td data-label="<?= e(t('panel.costo')) ?>" class="numero"><?= e(dinero($r['costo'])) ?></td><?php endif; ?>
+              <td data-label="<?= e(t('comun.acciones')) ?>">
+                <form method="post">
+                  <?= csrf_campo() ?>
+                  <input type="hidden" name="accion" value="quitar">
+                  <input type="hidden" name="id_insumo" value="<?= e($r['id_insumo']) ?>">
+                  <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('venta.quitar')) ?></button>
+                </form>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+          <?php if (!$receta): ?>
+            <tr><td colspan="4" class="vacio" data-label=""><?= e(t('receta.vacia')) ?></td></tr>
+          <?php endif; ?>
+        </tbody>
+        <?php if ($es_dueno && $receta): ?>
+          <tfoot>
+            <tr>
+              <th colspan="2" class="numero"><?= e(t('productos.costo_base')) ?></th>
+              <th class="numero"><?= e(dinero(array_sum(array_column($receta, 'costo')))) ?></th>
+              <td></td>
+            </tr>
+          </tfoot>
+        <?php endif; ?>
+      </table>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2><?= e(t('receta.agregar')) ?></h2>
+    <form method="post" class="formulario">
+      <?= csrf_campo() ?>
+      <div class="campo">
+        <label for="id_insumo"><?= e(t('inventario.insumo')) ?></label>
+        <select id="id_insumo" name="id_insumo" required>
+          <?php foreach ($insumos as $i): ?>
+            <option value="<?= e($i['id_insumo']) ?>"><?= e($i['nombre'] . ' (' . unidad($i['unidad']) . ')') ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="cantidad"><?= e(t('receta.cantidad_por_unidad')) ?></label>
+        <input type="number" id="cantidad" name="cantidad" min="0.01" step="0.01" required inputmode="decimal">
+      </div>
+      <div class="acciones-formulario">
+        <button type="submit" class="boton boton-principal"><?= e(t('comun.agregar')) ?></button>
+      </div>
+    </form>
+  </section>
+</div>
+<?php require __DIR__ . '/php/footer.php'; ?>
