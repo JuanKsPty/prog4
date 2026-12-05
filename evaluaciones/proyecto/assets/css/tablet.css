@@ -1,0 +1,73 @@
+/* Bajareque: Nueva venta y Cola de preparación (tablet-first, 768–1280 px, toques de 44 px o más) */
+
+.modo-tablet .contenido { padding: 1rem; }
+
+/* ---------- Nueva venta ---------- */
+
+.venta {
+  display: grid; gap: 1rem; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+}
+.venta-productos { min-width: 0; }
+.botones-productos {
+  display: grid; gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.boton-producto {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: .5rem;
+  min-height: 112px; padding: .9rem 1rem; text-align: left;
+  font: inherit; color: var(--texto); cursor: pointer;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-grande);
+  box-shadow: var(--sombra); transition: transform .08s, border-color .15s;
+}
+.boton-producto:hover { border-color: var(--caramelo); }
+.boton-producto:active { transform: scale(.97); background: var(--caramelo-suave); }
+.boton-producto[hidden] { display: none; }
+.boton-producto-nombre { font-weight: 700; font-size: 1.08rem; line-height: 1.2; }
+.boton-producto-precio { color: var(--caramelo); font-weight: 700; }
+
+.venta-carrito {
+  position: sticky; top: calc(var(--barra-alto) + 1rem);
+  display: grid; gap: .9rem; max-height: calc(100vh - var(--barra-alto) - 2rem); overflow-y: auto;
+}
+.venta-carrito h2 { margin: 0; }
+.lineas-carrito { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.carrito-vacio { color: var(--texto-suave); padding: .75rem; text-align: center; border: 1px dashed var(--borde); border-radius: var(--radio); }
+.carrito-vacio.resaltar { border-color: var(--cancelado); color: var(--cancelado); }
+.linea-carrito {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .25rem;
+  border: 1px solid var(--borde); border-radius: var(--radio); padding: .25rem .25rem .25rem .5rem;
+}
+.linea-info {
+  display: grid; gap: .1rem; text-align: left; min-height: var(--toque); padding: .35rem;
+  background: none; border: 0; font: inherit; color: inherit; cursor: pointer; border-radius: 8px;
+}
+.linea-info:hover { background: var(--crema); }
+.linea-opciones { font-size: .88rem; color: var(--texto-suave); }
+.linea-nota { font-size: .88rem; color: var(--caramelo-oscuro); font-style: italic; }
+.linea-precio { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.linea-quitar { min-width: var(--toque); color: var(--cancelado); }
+
+.total-carrito { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; border-top: 2px solid var(--borde); padding-top: .75rem; }
+.total-carrito strong { font-size: 1.6rem; color: var(--espresso); font-variant-numeric: tabular-nums; }
+
+.numero-pedido { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: 1.05rem; }
+.numero-pedido strong { font-size: 2rem; line-height: 1; }
+
+/* ---------- Cola de preparación ---------- */
+
+.cola-encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
+.cola-encabezado h1 { margin: 0; }
+.cola-resumen { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--texto-suave); font-weight: 600; }
+.cola-actualizado { font-size: .85rem; }
+
+/* ---------- Pantallas angostas (celular): todo en una columna ---------- */
+
+@media (max-width: 720px) {
+  .venta { grid-template-columns: minmax(0, 1fr); }
+  .venta-carrito { position: static; max-height: none; }
+  .botones-productos { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
+@media (max-width: 480px) {
+  .metodos { grid-template-columns: 1fr; }
+}

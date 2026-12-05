@@ -99,7 +99,7 @@ function preparar_lineas(array $lineas, bool $permitir_canje): array
 
         // Opciones: cada una debe pertenecer a un grupo del producto
         $por_grupo = [];
-        foreach (array_unique(array_map('intval', (array) ($linea['opciones'] ?? []))) as $id_opcion) {
+        foreach (array_filter(array_unique(array_map('intval', array_values((array) ($linea['opciones'] ?? []))))) as $id_opcion) {
             $opcion = $opciones[$id_opcion] ?? null;
             if (!$opcion || !in_array((int) $opcion['id_grupo'], $producto['grupos'], true)) {
                 throw new PedidoInvalido(t('pedido.error_opcion', ['producto' => $producto['nombre']]));

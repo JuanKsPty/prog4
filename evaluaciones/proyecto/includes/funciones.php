@@ -394,3 +394,9 @@ function campo_texto(string $nombre, string $etiqueta, string $valor, array $err
         . ($error ? '<span class="error-campo" id="' . e($id) . '-error">' . e($error) . '</span>' : '')
         . '</div>';
 }
+
+// Unidad de un insumo para mostrar: g, ml o unidades
+function unidad(string $unidad): string
+{
+    return t('unidad.' . $unidad);
+}
