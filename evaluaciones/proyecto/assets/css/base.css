@@ -453,22 +453,24 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
     display: grid; align-items: stretch;
     grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr) minmax(180px, 1fr);
     grid-template-areas: "cabeza lineas acciones" "carro lineas acciones";
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 1fr auto;
     border-top-width: 1px; border-left: 8px solid var(--listo);
     min-height: 10rem;
   }
-  .pedido-listo-fila .tarjeta-pedido-cabeza { padding: 1.1rem 1.25rem .75rem; }
+  .pedido-listo-fila .tarjeta-pedido-cabeza { padding: 1.1rem 1.25rem .35rem; } /* abajo = separación entre filas, así el cliente queda centrado */
   .pedido-listo-fila .carro { padding: .6rem 1.25rem; }
   /* Arriba: número a la izquierda; App y Listo a la derecha.
-     Abajo: cliente a la izquierda; minutos a la derecha */
+     Debajo, centrados en el alto que queda hasta "Recoger en caja":
+     cliente a la izquierda; minutos a la derecha */
   .pedido-listo-fila .tarjeta-pedido-cabeza {
     grid-area: cabeza; display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto 1fr;
     grid-template-areas: "numero app estado" "cliente cliente espera"; align-items: center; gap: .35rem .4rem;
   }
   .pedido-listo-fila .tarjeta-pedido-cabeza > div:first-child,
   .pedido-listo-fila .tarjeta-pedido-meta { display: contents; }
   .pedido-listo-fila .tarjeta-pedido-numero { grid-area: numero; }
-  .pedido-listo-fila .tarjeta-pedido-cliente { grid-area: cliente; margin-top: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pedido-listo-fila .tarjeta-pedido-cliente { grid-area: cliente; margin-top: 0; min-width: 0; font-size: 1.25rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pedido-listo-fila .tarjeta-pedido-meta .estado { grid-area: estado; }
   .pedido-listo-fila .tarjeta-pedido-meta .etiqueta-app { grid-area: app; }
   .pedido-listo-fila .tarjeta-pedido-meta .espera { grid-area: espera; justify-self: end; }
