@@ -208,3 +208,14 @@
 @media (prefers-reduced-motion: reduce) {
   .menu { transition: none; }
 }
+
+/* Acciones a la derecha de las pestañas (filtro + "Nuevo producto"): juntas a la
+   derecha; si bajan de línea ocupan todo el ancho, sin dejar hueco */
+.pestanas-barra-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-left: auto; }
+.pestanas-barra-acciones select { width: auto; }
+@media (max-width: 640px) {
+  .pestanas-barra-acciones { flex: 1 1 100%; }
+  .pestanas-barra-acciones > * { flex: 1 1 100%; }
+  .pestanas-barra-acciones select { width: 100%; }
+  .pestanas-barra-acciones .boton { justify-content: center; }
+}

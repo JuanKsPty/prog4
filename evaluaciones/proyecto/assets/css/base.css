@@ -318,6 +318,10 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
 }
 .pestanas a:hover, .pestanas button:hover { color: var(--caramelo); }
 .pestanas .activo { color: var(--caramelo); border-bottom-color: var(--caramelo); }
+/* Pestañas con un botón a la derecha (Productos: "+ Nuevo producto") */
+/* La línea queda solo bajo las pestañas y el botón se apoya abajo, a la altura de la línea */
+.pestanas-barra { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+.pestanas-barra .pestanas { margin-bottom: 0; }
 
 .encabezado-pagina { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-bottom: 1.25rem; }
 .encabezado-pagina h1 { margin: 0; }
@@ -683,14 +687,39 @@ form[hidden] { display: none; }
 details summary { cursor: pointer; color: var(--caramelo); font-weight: 700; min-height: var(--toque); display: flex; align-items: center; }
 .tabla-reparto td:first-child { min-width: 8rem; }
 .tabla-reparto td:first-child > span:first-child { display: block; margin-bottom: .3rem; }
-.indicadores-panel > * { flex-basis: 150px; }
-.indicadores-panel .indicador strong { font-size: clamp(1.15rem, 1.5vw, 1.55rem); white-space: nowrap; }
+.titulo-resumen { margin: 0 0 1rem; }
+/* Panel: los 6 indicadores en una sola fila desde 1000px; en tablet 3 x 2 */
+.indicadores-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1000px) { .indicadores-panel { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; } }
+/* Panel: ícono + nombre, cifra y una fila de nota que siempre ocupa su lugar */
+/* Todas iguales: nombre y cifra; la nota (pedidos cancelados) solo aparece si hay algo que decir */
+.indicadores-panel .indicador { grid-template-rows: auto auto; gap: .5rem; padding: .9rem .95rem; align-content: start; min-width: 0; }
+.indicadores-panel .indicador strong { font-size: clamp(1.1rem, 1.55vw, 1.75rem); font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+/* Nombre en hasta dos líneas; la cabeza mide igual en todas para que las cifras queden parejas */
+.indicador-cabeza { display: flex; align-items: center; gap: .5rem; min-width: 0; min-height: 2.3rem; }
+.indicador-cabeza > span:last-child { font-size: .85rem; line-height: 1.2; }
+.indicador .indicador-icono {
+  display: inline-grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--caramelo-suave); color: var(--caramelo);
+}
+.indicador-icono svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.indicador-nota { display: flex; align-items: center; }
+.indicador-nota:empty { display: none; }
+.indicador-nota small { font-size: .82rem; }
+.indicador-nota .etiqueta { font-size: .8rem; }
+.indicador-destacado .indicador-icono { background: rgba(255, 255, 255, .14); color: #fff; }
+.indicador-positivo strong { color: var(--matcha); }
+.indicador-positivo .indicador-icono { background: var(--matcha-suave); color: var(--matcha); }
+.indicador-negativo strong { color: var(--cancelado); }
+.indicador-negativo .indicador-icono { background: #FBEAE8; color: var(--cancelado); }
 @media (max-width: 640px) {
   .indicadores-panel { gap: .65rem; }
   /* Dos por fila; el destacado y el último si queda solo ocupan toda la fila */
-  .indicadores-panel > * { flex-basis: calc(50% - .65rem); }
-  .indicadores-panel .indicador-destacado { flex-basis: 100%; }
-  .indicadores-panel .indicador strong { font-size: 1.25rem; }
+  .indicadores-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .indicadores-panel .indicador-destacado { grid-column: 1 / -1; }
+  /* Si el último queda solo en su fila, la ocupa entera */
+  .indicadores-panel > :last-child:nth-child(even) { grid-column: 1 / -1; }
+  .indicadores-panel .indicador strong { font-size: 1.3rem; }
 }
 .barra-reparto { display: block; height: 6px; background: var(--caramelo-suave); border-radius: 3px; overflow: hidden; }
 .barra-reparto span { display: block; height: 100%; background: var(--caramelo); border-radius: 3px; }

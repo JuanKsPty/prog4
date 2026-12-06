@@ -91,12 +91,7 @@ $titulo = t('opciones.titulo');
 $seccion = 'productos';
 require __DIR__ . '/../php/header.php';
 ?>
-<div class="encabezado-pagina">
-  <div>
-    <h1><?= e(t('productos.titulo')) ?></h1>
-    <p><?= e(t('opciones.descripcion')) ?></p>
-  </div>
-</div>
+<h1 class="solo-lector"><?= e(t('productos.titulo')) ?></h1>
 <?= pestanas_productos('vistas/productos/opciones.php') ?>
 
 <div class="rejilla rejilla-2">

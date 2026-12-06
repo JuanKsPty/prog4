@@ -138,15 +138,7 @@ $extra_head = '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/cha
 $scripts = ['assets/js/panel.js'];
 require __DIR__ . '/../php/header.php';
 ?>
-<div class="encabezado-pagina">
-  <div>
-    <h1><?= e(t('menu.panel')) ?></h1>
-    <p><?= e(t('panel.descripcion', [
-        'desde' => fecha($p_desde, false),
-        'hasta' => fecha($p_hasta, false),
-    ])) ?></p>
-  </div>
-</div>
+<h1 class="titulo-resumen"><?= e(t('panel.resumen')) ?></h1>
 
 <form method="get" class="filtros-panel" aria-label="<?= e(t('panel.periodo')) ?>">
   <div class="pestanas" role="group">
@@ -166,14 +158,33 @@ require __DIR__ . '/../php/header.php';
 
 <?php if ($aviso): ?><div class="aviso aviso-alerta"><?= e($aviso) ?></div><?php endif; ?>
 
+<?php
+// Cada indicador: ícono + nombre arriba, la cifra al medio y una nota abajo.
+// La fila de la nota siempre ocupa su lugar, así todas las cifras quedan a la misma altura.
+$iconos_kpi = [
+    'ventas' => '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/>',
+    'pedidos' => '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+    'ticket' => '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="M14 8v1.5M14 11.25v1.5M14 14.5V16"/>',
+    'costo' => '<path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/>',
+    'ganancia' => '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    'canjeadas' => '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+];
+$kpi_tarjeta = function (string $clave, string $nombre, string $cifra, string $nota = '', string $clase = '') use ($iconos_kpi): string {
+    return '<div class="indicador' . ($clase !== '' ? ' ' . $clase : '') . '">'
+        . '<div class="indicador-cabeza"><span class="indicador-icono" aria-hidden="true"><svg viewBox="0 0 24 24">' . $iconos_kpi[$clave] . '</svg></span>'
+        . '<span>' . e($nombre) . '</span></div>'
+        . '<strong>' . e($cifra) . '</strong>'
+        . '<div class="indicador-nota">' . $nota . '</div></div>';
+};
+$ganancia = (float) $kpi['ganancia'];
+?>
 <div class="indicadores indicadores-panel">
-  <div class="indicador indicador-destacado"><span><?= e(t('panel.ventas')) ?></span><strong><?= e(dinero($kpi['ventas'])) ?></strong></div>
-  <div class="indicador"><span><?= e(t('panel.pedidos')) ?></span><strong><?= e(numero($kpi['pedidos'])) ?></strong><?php if ($cancelados): ?><small><?= e(t('panel.cancelados', ['n' => $cancelados])) ?></small><?php endif; ?></div>
-  <div class="indicador"><span><?= e(t('panel.ticket')) ?></span><strong><?= e(dinero($kpi['ticket_promedio'])) ?></strong></div>
-  <div class="indicador"><span><?= e(t('panel.costo')) ?></span><strong><?= e(dinero($kpi['costo'])) ?></strong></div>
-  <div class="indicador"><span><?= e(t('panel.ganancia')) ?></span><strong><?= e(dinero($kpi['ganancia'])) ?></strong>
-    <?php if ((float) $kpi['ventas'] > 0): ?><small><?= e(t('panel.margen', ['n' => round((float) $kpi['ganancia'] / (float) $kpi['ventas'] * 100)])) ?></small><?php endif; ?></div>
-  <div class="indicador"><span><?= e(t('panel.canjeadas')) ?></span><strong><?= e(numero($canjeadas)) ?></strong></div>
+  <?= $kpi_tarjeta('ventas', t('panel.ventas'), dinero($kpi['ventas']), '', 'indicador-destacado') ?>
+  <?= $kpi_tarjeta('pedidos', t('panel.pedidos'), numero($kpi['pedidos'])) ?>
+  <?= $kpi_tarjeta('ticket', t('panel.ticket'), dinero($kpi['ticket_promedio'])) ?>
+  <?= $kpi_tarjeta('costo', t('panel.costo'), dinero($kpi['costo'])) ?>
+  <?= $kpi_tarjeta('ganancia', t('panel.ganancia'), dinero($kpi['ganancia']), '', $ganancia < 0 ? 'indicador-negativo' : 'indicador-positivo') ?>
+  <?= $kpi_tarjeta('canjeadas', t('panel.canjeadas'), numero($canjeadas)) ?>
 </div>
 
 <section class="tarjeta">

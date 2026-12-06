@@ -502,6 +502,7 @@ return [
     'panel.periodo_30' => '30 días',
     'panel.ver_rango' => 'Ver rango',
     'panel.rango_maximo' => 'El rango máximo es de un año; se ajustó la fecha de inicio.',
+    'panel.resumen' => 'Resumen general',
     'panel.ventas' => 'Ventas',
     'panel.pedidos' => 'Pedidos',
     'panel.cancelados' => '{n} cancelados no cuentan',

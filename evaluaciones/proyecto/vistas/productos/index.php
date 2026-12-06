@@ -49,25 +49,23 @@ $titulo = t('productos.titulo');
 $seccion = 'productos';
 require __DIR__ . '/../php/header.php';
 ?>
-<div class="encabezado-pagina">
-  <div>
-    <h1><?= e(t('productos.titulo')) ?></h1>
-    <p><?= e(t('productos.descripcion')) ?></p>
-  </div>
+<h1 class="solo-lector"><?= e(t('productos.titulo')) ?></h1>
+<?php ob_start(); ?>
+<div class="pestanas-barra-acciones">
+  <form method="get">
+    <label for="categoria" class="solo-lector"><?= e(t('productos.categoria')) ?></label>
+    <select id="categoria" name="categoria" onchange="this.form.submit()">
+      <option value="0"><?= e(t('productos.todas_categorias')) ?></option>
+      <?php foreach ($categorias as $c): ?>
+        <option value="<?= e($c['id_categoria']) ?>" <?= $filtro === (int) $c['id_categoria'] ? 'selected' : '' ?>><?= e($c['nombre']) ?></option>
+      <?php endforeach; ?>
+    </select>
+    <noscript><button type="submit" class="boton"><?= e(t('comun.filtrar')) ?></button></noscript>
+  </form>
   <a class="boton boton-principal" href="<?= e(url('vistas/productos/editar.php')) ?>">+ <?= e(t('productos.nuevo')) ?></a>
 </div>
-<?= pestanas_productos('vistas/productos/index.php') ?>
-
-<form method="get" class="acciones-formulario" style="margin-bottom:1rem">
-  <label for="categoria" class="solo-lector"><?= e(t('productos.categoria')) ?></label>
-  <select id="categoria" name="categoria" style="max-width:260px" onchange="this.form.submit()">
-    <option value="0"><?= e(t('productos.todas_categorias')) ?></option>
-    <?php foreach ($categorias as $c): ?>
-      <option value="<?= e($c['id_categoria']) ?>" <?= $filtro === (int) $c['id_categoria'] ? 'selected' : '' ?>><?= e($c['nombre']) ?></option>
-    <?php endforeach; ?>
-  </select>
-  <noscript><button type="submit" class="boton"><?= e(t('comun.filtrar')) ?></button></noscript>
-</form>
+<?php /* Filtro de categoría y "Nuevo producto" a la derecha de las pestañas */ ?>
+<?= pestanas_productos('vistas/productos/index.php', ob_get_clean()) ?>
 
 <div class="tabla-envoltura">
   <table class="tabla tabla-apilada tabla-ancha">

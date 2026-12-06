@@ -502,6 +502,7 @@ return [
     'panel.periodo_30' => '30 days',
     'panel.ver_rango' => 'Show range',
     'panel.rango_maximo' => 'The longest range is one year; the start date was adjusted.',
+    'panel.resumen' => 'Overview',
     'panel.ventas' => 'Sales',
     'panel.pedidos' => 'Orders',
     'panel.cancelados' => '{n} cancelled not counted',

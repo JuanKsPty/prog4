@@ -62,7 +62,6 @@ require __DIR__ . '/../php/header.php';
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('menu.usuarios')) ?></h1>
-    <p><?= e(t('usuarios.descripcion')) ?></p>
   </div>
   <a class="boton boton-principal" href="<?= e(url('vistas/usuarios/crear.php')) ?>">+ <?= e(t('usuarios.nuevo')) ?></a>
 </div>

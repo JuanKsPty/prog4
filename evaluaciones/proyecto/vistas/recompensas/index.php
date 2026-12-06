@@ -52,7 +52,6 @@ require __DIR__ . '/../php/header.php';
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('menu.recompensas')) ?></h1>
-    <p><?= e(t('recompensas.descripcion', ['puntos' => PUNTOS_CANJE])) ?></p>
   </div>
 </div>
 

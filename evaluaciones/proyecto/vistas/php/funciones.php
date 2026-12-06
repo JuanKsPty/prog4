@@ -455,13 +455,15 @@ function pestanas(array $items, string $activa): string
     return $html . '</nav>';
 }
 
-function pestanas_productos(string $activa): string
+// $accion: HTML opcional (un botón) que va a la derecha de las pestañas
+function pestanas_productos(string $activa, string $accion = ''): string
 {
-    return pestanas([
+    $html = pestanas([
         'vistas/productos/index.php' => t('productos.titulo'),
         'vistas/productos/categorias.php' => t('categorias.titulo'),
         'vistas/productos/opciones.php' => t('opciones.titulo'),
     ], $activa);
+    return $accion === '' ? $html : '<div class="pestanas-barra">' . $html . $accion . '</div>';
 }
 
 // Atributos para pedir confirmación antes de enviar un formulario peligroso.
