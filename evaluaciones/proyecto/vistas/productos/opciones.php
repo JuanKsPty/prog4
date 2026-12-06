@@ -162,7 +162,7 @@ require __DIR__ . '/../php/header.php';
         </div>
         <div class="campo">
           <label for="opcion-cantidad"><?= e(t('comun.cantidad')) ?></label>
-          <input type="number" id="opcion-cantidad" name="cantidad_insumo" min="0.01" step="0.01" inputmode="decimal" value="<?= e(isset($opcion_editar['cantidad_insumo']) ? cantidad($opcion_editar['cantidad_insumo']) : '') ?>">
+          <input type="number" id="opcion-cantidad" name="cantidad_insumo" min="0.01" step="0.01" inputmode="decimal" value="<?= e(isset($opcion_editar['cantidad_insumo']) ? cantidad_campo($opcion_editar['cantidad_insumo']) : '') ?>">
         </div>
       </div>
       <?php if ($opcion_editar): ?>

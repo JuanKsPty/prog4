@@ -97,6 +97,14 @@ function cantidad(mixed $valor): string
     return rtrim(rtrim($texto, '0'), '.');
 }
 
+// La misma cantidad para el value de un <input type="number">: sin separador
+// de miles, porque el campo no acepta "1,000" y se mostraría vacío
+function cantidad_campo(mixed $valor): string
+{
+    $texto = number_format((float) $valor, 2, '.', '');
+    return rtrim(rtrim($texto, '0'), '.');
+}
+
 function fecha(?string $valor, bool $con_hora = true): string
 {
     if (!$valor) {

@@ -123,7 +123,7 @@ require __DIR__ . '/../php/header.php';
                   <input type="hidden" name="accion" value="minimo">
                   <input type="hidden" name="id_insumo" value="<?= e($i['id_insumo']) ?>">
                   <label class="solo-lector" for="min-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.minimo')) ?></label>
-                  <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:6.5rem">
+                  <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad_campo($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:6.5rem">
                   <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
                 </form>
               <?php else: ?>
