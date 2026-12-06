@@ -110,7 +110,7 @@ require __DIR__ . '/../php/header.php';
               <li>
                 <strong><?= e($l['cantidad'] . ' × ' . $l['nombre']) ?></strong>
                 <?php if ($l['es_canje']): ?><span class="etiqueta"><?= e(t('cola.canje')) ?></span><?php endif; ?>
-                <?php if ($l['opciones']): ?><span class="linea-opciones"><?= e(texto_opciones($l)) ?></span><?php endif; ?>
+                <?php if ($l['opciones']): ?><span class="linea-opciones" title="<?= e(texto_opciones($l)) ?>"><?= e(texto_opciones($l)) ?></span><?php endif; ?>
                 <?php if ($l['nota']): ?><span class="linea-nota">“<?= e($l['nota']) ?>”</span><?php endif; ?>
               </li>
             <?php endforeach; ?>

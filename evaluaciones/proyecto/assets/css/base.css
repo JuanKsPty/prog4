@@ -470,7 +470,9 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
     .pedido-listo-fila .tarjeta-pedido-lineas li > * { grid-row: 1; }
     .pedido-listo-fila .tarjeta-pedido-lineas li > strong { grid-column: 1; white-space: nowrap; }
     .pedido-listo-fila .tarjeta-pedido-lineas li > .etiqueta { grid-column: 1; grid-row: 2; justify-self: start; }
-    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-opciones { grid-column: 2; text-align: right; }
+    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-opciones {
+      grid-column: 2; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-nota { grid-column: 3; text-align: right; max-width: 12rem; }
   }
   /* Lo pedido ocupa poco alto y se desplaza si son muchos productos */
