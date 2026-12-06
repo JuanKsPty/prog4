@@ -457,16 +457,17 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
   .pedido-listo-fila .tarjeta-pedido-meta .etiqueta-app { grid-area: app; }
   .pedido-listo-fila .tarjeta-pedido-meta .espera { grid-area: espera; justify-self: end; }
   .pedido-listo-fila .carro { grid-area: carro; align-self: end; }
-  /* Cada producto con su comentario a la derecha, si la columna tiene espacio */
+  /* Cada producto a la izquierda; sus opciones y su comentario a la derecha,
+     si la columna tiene espacio */
   .pedido-listo-fila .tarjeta-pedido-lineas { container-type: inline-size; overflow-x: hidden; }
   @container (min-width: 300px) {
     .pedido-listo-fila .tarjeta-pedido-lineas li {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); column-gap: 1rem; align-items: center;
+      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; row-gap: .1rem; align-items: center;
     }
     .pedido-listo-fila .tarjeta-pedido-lineas li > * { grid-column: 1; }
-    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-nota {
-      grid-column: 2; grid-row: 1 / span 3; max-width: 14rem; text-align: right;
-    }
+    .pedido-listo-fila .tarjeta-pedido-lineas li > strong { grid-row: 1 / span 2; white-space: nowrap; }
+    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-opciones { grid-column: 2; grid-row: 1; text-align: right; }
+    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-nota { grid-column: 2; grid-row: 2; text-align: right; }
   }
   /* Lo pedido ocupa poco alto y se desplaza si son muchos productos */
   .pedido-listo-fila .tarjeta-pedido-lineas {
