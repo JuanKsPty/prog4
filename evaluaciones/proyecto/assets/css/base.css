@@ -115,6 +115,14 @@ input[type="number"], input[type="date"], input[type="search"], select, textarea
   border: 1px solid var(--borde); border-radius: var(--radio);
 }
 textarea { min-height: 80px; resize: vertical; }
+/* Listas desplegables: flecha propia con aire a la derecha, en lugar de la del
+   navegador pegada al borde */
+select:not([multiple]) {
+  -webkit-appearance: none; appearance: none; padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B5E55' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .85rem center; background-size: 14px;
+}
+select:disabled { opacity: .6; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--caramelo); outline-offset: 0; border-color: var(--caramelo); }
 input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .campo-invalido input, .campo-invalido select { border-color: var(--cancelado); }
@@ -219,6 +227,7 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .editar-campo input[type="number"]::-webkit-inner-spin-button, .editar-campo input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .editar-campo select { width: auto; }
 .editar-campo :is(input, select) { min-height: 40px; padding-top: .3rem; padding-bottom: .3rem; }
+.editar-campo select { padding-left: .6rem; padding-right: 2rem; background-position: right .6rem center; }
 .editar-texto, .js .editar-en-linea.editando .editar-texto { display: none; }
 .js .editar-en-linea:not(.editando) .editar-texto { display: inline; white-space: nowrap; }
 .js .editar-en-linea:not(.editando) .editar-campo { display: none; }
