@@ -97,13 +97,13 @@ require __DIR__ . '/../php/header.php';
     <?php if ($es_dueno): ?><span class="suave"><?= e(t('inventario.valor_total', ['valor' => dinero($valor_total)])) ?></span><?php endif; ?>
   </div>
   <div class="tabla-envoltura">
-    <table class="tabla tabla-apilada tabla-ancha">
+    <table class="tabla tabla-apilada tabla-ancha tabla-inventario">
       <thead>
         <tr>
           <th><?= e(t('inventario.insumo')) ?></th>
           <th class="numero" style="width:8rem"><?= e(t('inventario.stock_actual')) ?></th>
-          <th style="width:13rem"><?= e(t('inventario.minimo')) ?></th>
-          <?php if ($es_dueno): ?><th style="width:18rem"><?= e(t('inventario.costo_unitario')) ?></th><?php endif; ?>
+          <th style="width:10.5rem"><?= e(t('inventario.minimo')) ?></th>
+          <?php if ($es_dueno): ?><th style="width:13rem"><?= e(t('inventario.costo_unitario')) ?></th><?php endif; ?>
           <?php if ($puede_editar): ?><th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th><?php endif; ?>
         </tr>
       </thead>

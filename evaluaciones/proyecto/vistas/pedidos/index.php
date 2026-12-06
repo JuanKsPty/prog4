@@ -178,13 +178,13 @@ require __DIR__ . '/../php/header.php';
       <table class="tabla tabla-apilada tabla-ancha">
         <thead>
           <tr>
-            <th style="width:4.5rem">#</th>
-            <th style="width:9.5rem"><?= e(t('comun.fecha')) ?></th>
+            <th style="width:4rem">#</th>
+            <th style="width:8rem"><?= e(t('comun.fecha')) ?></th>
             <th><?= e(t('pedidos.cliente')) ?></th>
-            <th style="width:7.5rem"><?= e(t('pedidos.origen')) ?></th>
-            <?php if ($es_dueno): ?><th style="width:9.5rem"><?= e(t('pedidos.cajero')) ?></th><?php endif; ?>
-            <th style="width:9rem"><?= e(t('pedidos.estado')) ?></th>
-            <th class="numero" style="width:6.5rem"><?= e(t('comun.total')) ?></th>
+            <th style="width:5.5rem"><?= e(t('pedidos.origen')) ?></th>
+            <?php if ($es_dueno): ?><th style="width:7rem"><?= e(t('pedidos.cajero')) ?></th><?php endif; ?>
+            <th style="width:8rem"><?= e(t('pedidos.estado')) ?></th>
+            <th class="numero" style="width:5.5rem"><?= e(t('comun.total')) ?></th>
             <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
           </tr>
         </thead>

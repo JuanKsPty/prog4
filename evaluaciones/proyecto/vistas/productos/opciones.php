@@ -202,10 +202,10 @@ require __DIR__ . '/../php/header.php';
         <thead>
           <tr>
             <th><?= e(t('opciones.opcion')) ?></th>
-            <th class="numero" style="width:7rem"><?= e(t('opciones.precio_extra')) ?></th>
+            <th class="numero" style="width:8.5rem"><?= e(t('opciones.precio_extra')) ?></th>
             <th><?= e(t('opciones.consume')) ?></th>
-            <th style="width:7rem"><?= e(t('opciones.en_canje')) ?></th>
-            <th style="width:6.5rem"><?= e(t('usuarios.estado')) ?></th>
+            <th style="width:8.5rem"><?= e(t('opciones.en_canje')) ?></th>
+            <th style="width:5rem"><?= e(t('usuarios.estado')) ?></th>
             <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
           </tr>
         </thead>

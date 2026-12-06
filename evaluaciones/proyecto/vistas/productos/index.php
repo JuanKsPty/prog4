@@ -75,11 +75,11 @@ require __DIR__ . '/../php/header.php';
       <tr>
         <th><?= e(t('productos.producto')) ?></th>
         <th style="width:8rem"><?= e(t('productos.categoria')) ?></th>
-        <th class="numero" style="width:6rem"><?= e(t('comun.precio')) ?></th>
-        <?php if ($es_dueno): ?><th class="numero" style="width:6.5rem"><?= e(t('productos.costo_base')) ?></th><?php endif; ?>
+        <th class="numero" style="width:5rem"><?= e(t('comun.precio')) ?></th>
+        <?php if ($es_dueno): ?><th class="numero" style="width:6rem"><?= e(t('productos.costo_base')) ?></th><?php endif; ?>
         <th><?= e(t('productos.opciones')) ?></th>
-        <th class="numero" style="width:6.5rem"><?= e(t('productos.vendidas')) ?></th>
-        <th style="width:6.5rem"><?= e(t('usuarios.estado')) ?></th>
+        <th class="numero" style="width:9rem"><?= e(t('productos.vendidas')) ?></th>
+        <th style="width:5rem"><?= e(t('usuarios.estado')) ?></th>
         <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
       </tr>
     </thead>

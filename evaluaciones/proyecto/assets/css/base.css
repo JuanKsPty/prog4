@@ -178,13 +178,15 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 @media (min-width: 641px) {
   /* 52rem = 832px: cabe en los 844px útiles de una pantalla de 1024 con el menú lateral */
   .tabla-ancha { min-width: 52rem; }
+  /* Inventario va dentro de una tarjeta: tiene ~40px menos de ancho útil */
+  .tabla-ancha.tabla-inventario { min-width: 49.5rem; }
 }
 .tabla th, .tabla td { padding: .7rem .75rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: middle; }
 .tabla th { font-size: .85rem; color: var(--texto-suave); font-weight: 700; background: #FCFAF7; }
 .tabla tr:last-child td { border-bottom: 0; }
 .tabla .numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* Con columnas fijas, un encabezado largo baja de línea en vez de encimarse con el vecino */
-.tabla th.numero { white-space: normal; }
+/* Encabezados siempre en una línea: cada columna fija mide al menos lo que su título */
+.tabla thead th { white-space: nowrap; }
 .tabla thead th { vertical-align: bottom; }
 .tabla .fila-alerta td { background: #FDF3F2; }
 .tabla td form { display: inline; }
@@ -227,6 +229,10 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .boton-icono:hover, .boton-icono:focus-visible { background: var(--caramelo-suave); color: var(--caramelo-oscuro); }
 html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-icono { background: var(--caramelo); color: #fff; }
 .editar-en-linea.editando .boton-icono:hover { background: var(--caramelo-oscuro); }
+.boton-icono-peligro:hover, .boton-icono-peligro:focus-visible { background: #FBEAE8; color: var(--cancelado); }
+/* Categorías: nombre editable y, si está vacía, el botón de borrar en la misma línea */
+.celda-categoria { display: inline-flex; align-items: center; gap: .25rem; }
+.celda-categoria > form { display: inline-flex; }
 
 @media (max-width: 640px) {
   .tabla-apilada thead { display: none; }
