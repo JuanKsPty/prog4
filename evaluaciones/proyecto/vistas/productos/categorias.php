@@ -39,12 +39,7 @@ $titulo = t('categorias.titulo');
 $seccion = 'productos';
 require __DIR__ . '/../php/header.php';
 ?>
-<div class="encabezado-pagina">
-  <div>
-    <h1><?= e(t('productos.titulo')) ?></h1>
-    <p><?= e(t('categorias.descripcion')) ?></p>
-  </div>
-</div>
+<h1 class="solo-lector"><?= e(t('productos.titulo')) ?></h1>
 <?= pestanas_productos('vistas/productos/categorias.php') ?>
 
 <div class="rejilla rejilla-2">
@@ -55,38 +50,46 @@ require __DIR__ . '/../php/header.php';
         <thead>
           <tr>
             <th><?= e(t('comun.nombre')) ?> · <?= e(t('categorias.orden')) ?></th>
-            <th class="numero"><?= e(t('productos.titulo')) ?></th>
-            <th><?= e(t('comun.acciones')) ?></th>
+            <th class="numero" style="width:6.5rem"><?= e(t('productos.titulo')) ?></th>
           </tr>
         </thead>
         <tbody>
           <?php foreach ($categorias as $c): ?>
             <tr>
               <td data-label="<?= e(t('comun.nombre')) ?>">
-                <form method="post" class="celda-acciones" id="cat-<?= e($c['id_categoria']) ?>">
-                  <?= csrf_campo() ?>
-                  <input type="hidden" name="accion" value="editar">
-                  <input type="hidden" name="id_categoria" value="<?= e($c['id_categoria']) ?>">
-                  <label class="solo-lector" for="nombre-<?= e($c['id_categoria']) ?>"><?= e(t('comun.nombre')) ?></label>
-                  <input type="text" id="nombre-<?= e($c['id_categoria']) ?>" name="nombre" value="<?= e($c['nombre']) ?>" maxlength="40" required style="max-width:200px">
-                  <label class="solo-lector" for="orden-<?= e($c['id_categoria']) ?>"><?= e(t('categorias.orden')) ?></label>
-                  <input type="number" id="orden-<?= e($c['id_categoria']) ?>" name="orden" value="<?= e($c['orden']) ?>" min="0" max="255" style="width:5rem">
-                  <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
-                </form>
+                <div class="celda-categoria">
+                  <form method="post" class="editar-en-linea">
+                    <?= csrf_campo() ?>
+                    <input type="hidden" name="accion" value="editar">
+                    <input type="hidden" name="id_categoria" value="<?= e($c['id_categoria']) ?>">
+                    <span class="editar-texto"><?= e($c['nombre']) ?> <span class="suave">· <?= e($c['orden']) ?></span></span>
+                    <span class="editar-campo">
+                      <label class="solo-lector" for="nombre-<?= e($c['id_categoria']) ?>"><?= e(t('comun.nombre')) ?></label>
+                      <input type="text" id="nombre-<?= e($c['id_categoria']) ?>" name="nombre" value="<?= e($c['nombre']) ?>" maxlength="40" required style="width:12rem">
+                      <label class="solo-lector" for="orden-<?= e($c['id_categoria']) ?>"><?= e(t('categorias.orden')) ?></label>
+                      <input type="number" id="orden-<?= e($c['id_categoria']) ?>" name="orden" value="<?= e($c['orden']) ?>" min="0" max="255" style="width:4.5rem">
+                    </span>
+                    <button type="submit" class="boton-icono editar-boton"
+                            aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('categorias.categoria')), 'nombre' => $c['nombre']])) ?>"
+                            data-etiqueta-guardar="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('categorias.categoria')), 'nombre' => $c['nombre']])) ?>">
+                      <span class="icono-lapiz"><?= icono_accion('editar') ?></span>
+                      <span class="icono-gancho"><?= icono_accion('confirmar') ?></span>
+                    </button>
+                  </form>
+                  <?php if (!$c['productos']): ?>
+                    <?php /* Solo se puede borrar una categoría vacía */ ?>
+                    <form method="post"<?= confirmacion(t('categorias.confirmar_eliminar', ['categoria' => $c['nombre']]), t('confirmar.si_eliminar_categoria'), t('confirmar.no_eliminar')) ?>>
+                      <?= csrf_campo() ?>
+                      <input type="hidden" name="accion" value="eliminar">
+                      <input type="hidden" name="id_categoria" value="<?= e($c['id_categoria']) ?>">
+                      <button type="submit" class="boton-icono boton-icono-peligro"
+                              aria-label="<?= e(t('categorias.eliminar_de', ['categoria' => $c['nombre']])) ?>"
+                              title="<?= e(t('categorias.eliminar_de', ['categoria' => $c['nombre']])) ?>"><?= icono_accion('eliminar') ?></button>
+                    </form>
+                  <?php endif; ?>
+                </div>
               </td>
               <td data-label="<?= e(t('productos.titulo')) ?>" class="numero"><?= e($c['productos']) ?></td>
-              <td data-label="<?= e(t('comun.acciones')) ?>">
-                <?php if (!$c['productos']): ?>
-                  <form method="post" onsubmit="return confirm(<?= e(json_encode(t('categorias.confirmar_eliminar', ['categoria' => $c['nombre']]))) ?>)">
-                    <?= csrf_campo() ?>
-                    <input type="hidden" name="accion" value="eliminar">
-                    <input type="hidden" name="id_categoria" value="<?= e($c['id_categoria']) ?>">
-                    <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.eliminar')) ?></button>
-                  </form>
-                <?php else: ?>
-                  <small class="suave"><?= e(t('categorias.con_productos')) ?></small>
-                <?php endif; ?>
-              </td>
             </tr>
           <?php endforeach; ?>
         </tbody>
@@ -114,4 +117,5 @@ require __DIR__ . '/../php/header.php';
     </form>
   </section>
 </div>
+<?php $scripts = ['assets/js/editar-en-linea.js']; ?>
 <?php require __DIR__ . '/../php/footer.php'; ?>

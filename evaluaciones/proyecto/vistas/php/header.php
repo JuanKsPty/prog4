@@ -1,5 +1,5 @@
 <?php
-// Barra superior: logo, sección, selector ES/EN, usuario y rol, Salir.
+// Barra superior: logo, sección, selector ES/EN y Salir (el usuario va al pie del menú).
 // Variables que puede fijar la página: $titulo, $seccion, $tablet (Nueva venta y Cola), $extra_head
 $con_sesion = isset($USUARIO);
 $tablet = $tablet ?? false;
@@ -57,10 +57,6 @@ $consulta = $_SERVER['QUERY_STRING'] ?? '';
       <?php endforeach; ?>
     </form>
     <?php if ($con_sesion): ?>
-      <div class="barra-usuario">
-        <span class="barra-nombre"><?= e($USUARIO['nombre'] . ' ' . $USUARIO['apellido']) ?></span>
-        <span class="barra-rol"><?= e(nombre_rol($USUARIO['rol'])) ?></span>
-      </div>
       <form method="post" action="<?= e(url('vistas/php/salir.php')) ?>">
         <?= csrf_campo() ?>
         <button type="submit" class="barra-boton boton-salir" title="<?= e(t('menu.salir')) ?>">

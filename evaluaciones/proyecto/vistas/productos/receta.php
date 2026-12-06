@@ -53,6 +53,7 @@ $titulo = t('receta.titulo', ['producto' => $producto['nombre']]);
 $seccion = 'productos';
 require __DIR__ . '/../php/header.php';
 ?>
+<?= migas([[t('productos.titulo'), 'vistas/productos/index.php'], [$producto['nombre'], 'vistas/productos/editar.php?id=' . $id], [t('receta.titulo_corto'), null]]) ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e($titulo) ?></h1>
@@ -60,7 +61,6 @@ require __DIR__ . '/../php/header.php';
   </div>
   <div class="acciones-formulario">
     <a class="boton boton-texto" href="<?= e(url('vistas/productos/editar.php?id=' . $id)) ?>"><?= e(t('comun.editar')) ?></a>
-    <a class="boton boton-texto" href="<?= e(url('vistas/productos/index.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
   </div>
 </div>
 
@@ -73,9 +73,9 @@ require __DIR__ . '/../php/header.php';
         <thead>
           <tr>
             <th><?= e(t('inventario.insumo')) ?></th>
-            <th><?= e(t('comun.cantidad')) ?></th>
-            <?php if ($es_dueno): ?><th class="numero"><?= e(t('panel.costo')) ?></th><?php endif; ?>
-            <th><?= e(t('comun.acciones')) ?></th>
+            <th style="width:9.5rem"><?= e(t('comun.cantidad')) ?></th>
+            <?php if ($es_dueno): ?><th class="numero" style="width:5rem"><?= e(t('panel.costo')) ?></th><?php endif; ?>
+            <th style="width:3.5rem"><span class="solo-lector"><?= e(t('venta.quitar')) ?></span></th>
           </tr>
         </thead>
         <tbody>
@@ -83,22 +83,31 @@ require __DIR__ . '/../php/header.php';
             <tr>
               <td data-label="<?= e(t('inventario.insumo')) ?>"><strong><?= e($r['nombre']) ?></strong></td>
               <td data-label="<?= e(t('comun.cantidad')) ?>">
-                <form method="post" class="celda-acciones">
+                <form method="post" class="editar-en-linea">
                   <?= csrf_campo() ?>
                   <input type="hidden" name="id_insumo" value="<?= e($r['id_insumo']) ?>">
-                  <label class="solo-lector" for="cant-<?= e($r['id_insumo']) ?>"><?= e(t('comun.cantidad')) ?></label>
-                  <input type="number" id="cant-<?= e($r['id_insumo']) ?>" name="cantidad" value="<?= e(cantidad($r['cantidad'])) ?>" min="0.01" step="0.01" style="width:7rem">
-                  <span class="suave"><?= e(unidad($r['unidad'])) ?></span>
-                  <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
+                  <span class="editar-texto"><?= e(cantidad($r['cantidad'])) ?> <span class="suave"><?= e(unidad($r['unidad'])) ?></span></span>
+                  <span class="editar-campo">
+                    <label class="solo-lector" for="cant-<?= e($r['id_insumo']) ?>"><?= e(t('comun.cantidad')) ?></label>
+                    <input type="number" id="cant-<?= e($r['id_insumo']) ?>" name="cantidad" value="<?= e(cantidad_campo($r['cantidad'])) ?>" min="0.01" step="0.01" required style="width:4.5rem">
+                  </span>
+                  <button type="submit" class="boton-icono editar-boton"
+                          aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('comun.cantidad')), 'nombre' => $r['nombre']])) ?>"
+                          data-etiqueta-guardar="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('comun.cantidad')), 'nombre' => $r['nombre']])) ?>">
+                    <span class="icono-lapiz"><?= icono_accion('editar') ?></span>
+                    <span class="icono-gancho"><?= icono_accion('confirmar') ?></span>
+                  </button>
                 </form>
               </td>
               <?php if ($es_dueno): ?><td data-label="<?= e(t('panel.costo')) ?>" class="numero"><?= e(dinero($r['costo'])) ?></td><?php endif; ?>
-              <td data-label="<?= e(t('comun.acciones')) ?>">
+              <td data-label="">
                 <form method="post">
                   <?= csrf_campo() ?>
                   <input type="hidden" name="accion" value="quitar">
                   <input type="hidden" name="id_insumo" value="<?= e($r['id_insumo']) ?>">
-                  <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('venta.quitar')) ?></button>
+                  <button type="submit" class="boton-icono boton-icono-peligro"
+                          aria-label="<?= e(t('receta.quitar_de', ['insumo' => $r['nombre']])) ?>"
+                          title="<?= e(t('receta.quitar_de', ['insumo' => $r['nombre']])) ?>"><?= icono_accion('eliminar') ?></button>
                 </form>
               </td>
             </tr>
@@ -142,4 +151,5 @@ require __DIR__ . '/../php/header.php';
     </form>
   </section>
 </div>
+<?php $scripts = ['assets/js/editar-en-linea.js']; ?>
 <?php require __DIR__ . '/../php/footer.php'; ?>

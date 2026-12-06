@@ -91,12 +91,7 @@ $titulo = t('opciones.titulo');
 $seccion = 'productos';
 require __DIR__ . '/../php/header.php';
 ?>
-<div class="encabezado-pagina">
-  <div>
-    <h1><?= e(t('productos.titulo')) ?></h1>
-    <p><?= e(t('opciones.descripcion')) ?></p>
-  </div>
-</div>
+<h1 class="solo-lector"><?= e(t('productos.titulo')) ?></h1>
 <?= pestanas_productos('vistas/productos/opciones.php') ?>
 
 <div class="rejilla rejilla-2">
@@ -110,17 +105,10 @@ require __DIR__ . '/../php/header.php';
         <label for="grupo-nombre"><?= e(t('comun.nombre')) ?></label>
         <input type="text" id="grupo-nombre" name="nombre" maxlength="40" required value="<?= e($grupo_editar['nombre'] ?? '') ?>">
       </div>
-      <div class="campo">
-        <label for="grupo-seleccion"><?= e(t('opciones.seleccion')) ?></label>
-        <select id="grupo-seleccion" name="seleccion">
-          <?php foreach (['una', 'varias'] as $s): ?>
-            <option value="<?= e($s) ?>" <?= ($grupo_editar['seleccion'] ?? 'una') === $s ? 'selected' : '' ?>><?= e(t('opciones.seleccion_' . $s)) ?></option>
-          <?php endforeach; ?>
-        </select>
-      </div>
+      <?= selector_toque('seleccion', t('opciones.seleccion'), ['una' => t('opciones.seleccion_una'), 'varias' => t('opciones.seleccion_varias')], (string) ($grupo_editar['seleccion'] ?? 'una')) ?>
       <label class="casilla"><input type="checkbox" name="obligatorio" value="1" <?= !empty($grupo_editar['obligatorio']) ? 'checked' : '' ?>> <?= e(t('opciones.obligatorio_campo')) ?></label>
       <div class="acciones-formulario">
-        <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
+        <button type="submit" class="boton boton-principal"><?= e(t('opciones.guardar_grupo')) ?></button>
         <?php if ($grupo_editar): ?><a class="boton boton-texto" href="<?= e(url('vistas/productos/opciones.php')) ?>"><?= e(t('comun.cancelar')) ?></a><?php endif; ?>
       </div>
     </form>
@@ -162,14 +150,14 @@ require __DIR__ . '/../php/header.php';
         </div>
         <div class="campo">
           <label for="opcion-cantidad"><?= e(t('comun.cantidad')) ?></label>
-          <input type="number" id="opcion-cantidad" name="cantidad_insumo" min="0.01" step="0.01" inputmode="decimal" value="<?= e(isset($opcion_editar['cantidad_insumo']) ? cantidad($opcion_editar['cantidad_insumo']) : '') ?>">
+          <input type="number" id="opcion-cantidad" name="cantidad_insumo" min="0.01" step="0.01" inputmode="decimal" value="<?= e(isset($opcion_editar['cantidad_insumo']) ? cantidad_campo($opcion_editar['cantidad_insumo']) : '') ?>">
         </div>
       </div>
       <?php if ($opcion_editar): ?>
         <label class="casilla"><input type="checkbox" name="activo" value="1" <?= $opcion_editar['activo'] ? 'checked' : '' ?>> <?= e(t('productos.activo_campo')) ?></label>
       <?php endif; ?>
       <div class="acciones-formulario">
-        <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
+        <button type="submit" class="boton boton-principal"><?= e(t('opciones.guardar_opcion')) ?></button>
         <?php if ($opcion_editar): ?><a class="boton boton-texto" href="<?= e(url('vistas/productos/opciones.php')) ?>"><?= e(t('comun.cancelar')) ?></a><?php endif; ?>
       </div>
     </form>
@@ -184,14 +172,24 @@ require __DIR__ . '/../php/header.php';
         <p><?= e(t('opciones.seleccion_' . $g['seleccion'])) ?><?= $g['obligatorio'] ? ' · ' . e(t('opciones.obligatorio')) : '' ?> · <?= e(t('opciones.usado_en', ['n' => $g['productos']])) ?></p>
       </div>
       <div class="celda-acciones">
-        <a class="boton boton-chico" href="<?= e(url('vistas/productos/opciones.php?grupo=' . $g['id_grupo'] . '#form-grupo')) ?>"><?= e(t('comun.editar')) ?></a>
+        <?php // Agregar opción es lo más usado y queda a la vista; lo demás va en el menú ⋮ ?>
         <a class="boton boton-chico" href="<?= e(url('vistas/productos/opciones.php?nueva_opcion=' . $g['id_grupo'] . '#form-opcion')) ?>">+ <?= e(t('opciones.opcion')) ?></a>
-        <form method="post" onsubmit="return confirm(<?= e(json_encode(t('opciones.confirmar_eliminar_grupo', ['grupo' => $g['nombre']]))) ?>)">
-          <?= csrf_campo() ?>
-          <input type="hidden" name="accion" value="grupo_eliminar">
-          <input type="hidden" name="id_grupo" value="<?= e($g['id_grupo']) ?>">
-          <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.eliminar')) ?></button>
-        </form>
+        <?= menu_acciones_inicio($g['nombre']) ?>
+          <a href="<?= e(url('vistas/productos/opciones.php?grupo=' . $g['id_grupo'] . '#form-grupo')) ?>">
+            <?= icono_accion('editar') ?>
+            <?= e(t('comun.editar')) ?>
+          </a>
+          <?= menu_acciones_separador() ?>
+          <form method="post"<?= confirmacion(t('opciones.confirmar_eliminar_grupo', ['grupo' => $g['nombre']]), t('confirmar.si_eliminar_grupo'), t('confirmar.no_eliminar')) ?>>
+            <?= csrf_campo() ?>
+            <input type="hidden" name="accion" value="grupo_eliminar">
+            <input type="hidden" name="id_grupo" value="<?= e($g['id_grupo']) ?>">
+            <button type="submit" class="peligro">
+              <?= icono_accion('eliminar') ?>
+              <?= e(t('comun.eliminar')) ?>
+            </button>
+          </form>
+        <?= menu_acciones_fin() ?>
       </div>
     </div>
     <div class="tabla-envoltura">
@@ -199,11 +197,11 @@ require __DIR__ . '/../php/header.php';
         <thead>
           <tr>
             <th><?= e(t('opciones.opcion')) ?></th>
-            <th class="numero"><?= e(t('opciones.precio_extra')) ?></th>
+            <th class="numero" style="width:8.5rem"><?= e(t('opciones.precio_extra')) ?></th>
             <th><?= e(t('opciones.consume')) ?></th>
-            <th><?= e(t('opciones.en_canje')) ?></th>
-            <th><?= e(t('usuarios.estado')) ?></th>
-            <th><?= e(t('comun.acciones')) ?></th>
+            <th style="width:8.5rem"><?= e(t('opciones.en_canje')) ?></th>
+            <th style="width:5rem"><?= e(t('usuarios.estado')) ?></th>
+            <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -214,22 +212,32 @@ require __DIR__ . '/../php/header.php';
               <td data-label="<?= e(t('opciones.consume')) ?>"><?= $o['insumo'] ? e(cantidad($o['cantidad_insumo']) . ' ' . unidad($o['unidad']) . ' · ' . $o['insumo']) : '—' ?></td>
               <td data-label="<?= e(t('opciones.en_canje')) ?>"><?= e(t($o['incluida_en_canje'] ? 'comun.si' : 'comun.no')) ?></td>
               <td data-label="<?= e(t('usuarios.estado')) ?>"><span class="etiqueta <?= $o['activo'] ? 'etiqueta-matcha' : 'etiqueta-gris' ?>"><?= e(t($o['activo'] ? 'comun.activo' : 'comun.inactivo')) ?></span></td>
-              <td data-label="<?= e(t('comun.acciones')) ?>">
-                <div class="celda-acciones">
-                  <a class="boton boton-chico" href="<?= e(url('vistas/productos/opciones.php?opcion=' . $o['id_opcion'] . '#form-opcion')) ?>"><?= e(t('comun.editar')) ?></a>
+              <td data-label="<?= e(t('comun.acciones')) ?>" class="celda-menu">
+                <?= menu_acciones_inicio($o['nombre']) ?>
+                  <a href="<?= e(url('vistas/productos/opciones.php?opcion=' . $o['id_opcion'] . '#form-opcion')) ?>">
+                    <?= icono_accion('editar') ?>
+                    <?= e(t('comun.editar')) ?>
+                  </a>
                   <form method="post">
                     <?= csrf_campo() ?>
                     <input type="hidden" name="accion" value="opcion_activo">
                     <input type="hidden" name="id_opcion" value="<?= e($o['id_opcion']) ?>">
-                    <button type="submit" class="boton boton-chico"><?= e(t($o['activo'] ? 'usuarios.desactivar' : 'usuarios.activar')) ?></button>
+                    <button type="submit">
+                      <?= icono_accion($o['activo'] ? 'desactivar' : 'activar') ?>
+                      <?= e(t($o['activo'] ? 'usuarios.desactivar' : 'usuarios.activar')) ?>
+                    </button>
                   </form>
-                  <form method="post" onsubmit="return confirm(<?= e(json_encode(t('opciones.confirmar_eliminar_opcion', ['opcion' => $o['nombre']]))) ?>)">
+                  <?= menu_acciones_separador() ?>
+                  <form method="post"<?= confirmacion(t('opciones.confirmar_eliminar_opcion', ['opcion' => $o['nombre']]), t('confirmar.si_eliminar_opcion'), t('confirmar.no_eliminar')) ?>>
                     <?= csrf_campo() ?>
                     <input type="hidden" name="accion" value="opcion_eliminar">
                     <input type="hidden" name="id_opcion" value="<?= e($o['id_opcion']) ?>">
-                    <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.eliminar')) ?></button>
+                    <button type="submit" class="peligro">
+                      <?= icono_accion('eliminar') ?>
+                      <?= e(t('comun.eliminar')) ?>
+                    </button>
                   </form>
-                </div>
+                <?= menu_acciones_fin() ?>
               </td>
             </tr>
           <?php endforeach; ?>

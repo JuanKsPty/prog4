@@ -45,7 +45,8 @@ require __DIR__ . '/../php/header.php';
 
   <?php if ($activo): ?>
     <a class="aviso aviso-info enlace-aviso" href="<?= e(url('vistas/cliente/seguir.php?id=' . $activo['id_pedido'])) ?>">
-      <?= e(t('cliente.pedido_activo', ['numero' => $activo['id_pedido']])) ?> <?= etiqueta_estado($activo['estado']) ?> →
+      <span><?= e(t('cliente.pedido_activo', ['numero' => $activo['id_pedido']])) ?> <?= etiqueta_estado($activo['estado']) ?></span>
+      <span class="enlace-aviso-accion"><?= e(t('cliente.ver_estado')) ?> →</span>
     </a>
   <?php endif; ?>
 
@@ -77,10 +78,12 @@ require __DIR__ . '/../php/header.php';
             <strong class="precio"><?= e(dinero($p['precio'])) ?></strong>
             <button type="button" class="boton boton-principal" data-abrir="<?= e($p['id_producto']) ?>"><?= e(t('venta.agregar')) ?></button>
           </div>
-          <?php if ($p['canjeable']): ?>
-            <button type="button" class="boton boton-secundario boton-ancho boton-canje" data-abrir="<?= e($p['id_producto']) ?>" data-canje="1"
-                    <?= $puede_canjear ? '' : 'disabled' ?>>
-              <?= e(t('cliente.canjear', ['puntos' => PUNTOS_CANJE])) ?>
+          <?php // Una sola acción principal por tarjeta: el canje es secundario y solo aparece si se puede usar ?>
+          <?php if ($p['canjeable'] && $puede_canjear): ?>
+            <button type="button" class="boton boton-canje boton-ancho" data-abrir="<?= e($p['id_producto']) ?>" data-canje="1"
+                    title="<?= e(t('cliente.canjear', ['puntos' => PUNTOS_CANJE])) ?>">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8L12 4Z"/></svg>
+              <?= e(t('cliente.canjear_corto')) ?>
             </button>
           <?php endif; ?>
         </div>

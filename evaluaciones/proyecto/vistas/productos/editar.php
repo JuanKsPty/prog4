@@ -91,12 +91,12 @@ $titulo = $producto ? t('productos.editar', ['producto' => $producto['nombre']])
 $seccion = 'productos';
 require __DIR__ . '/../php/header.php';
 ?>
+<?= migas([[t('productos.titulo'), 'vistas/productos/index.php'], [$producto ? $producto['nombre'] : t('productos.nuevo'), null]]) ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e($titulo) ?></h1>
     <p><?= e(t('productos.editar_ayuda')) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/productos/index.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
 </div>
 
 <form method="post" class="rejilla producto-formulario" novalidate>
@@ -140,7 +140,7 @@ require __DIR__ . '/../php/header.php';
   </section>
 
   <div class="acciones-formulario">
-    <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
+    <button type="submit" class="boton boton-principal"><?= e(t('productos.guardar')) ?></button>
     <a class="boton boton-texto" href="<?= e(url('vistas/productos/index.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
     <?php if ($producto): ?>
       <a class="boton boton-texto" href="<?= e(url('vistas/productos/receta.php?id=' . $id)) ?>"><?= e(t('receta.ir')) ?> →</a>

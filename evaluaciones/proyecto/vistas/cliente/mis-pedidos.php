@@ -61,12 +61,12 @@ require __DIR__ . '/../php/header.php';
       <table class="tabla tabla-apilada">
         <thead>
           <tr>
-            <th><?= e(t('pedidos.numero')) ?></th>
-            <th><?= e(t('comun.fecha')) ?></th>
+            <th style="width:5.5rem"><?= e(t('pedidos.numero')) ?></th>
+            <th style="width:9.5rem"><?= e(t('comun.fecha')) ?></th>
             <th><?= e(t('mis_pedidos.productos')) ?></th>
-            <th><?= e(t('pedidos.estado')) ?></th>
-            <th class="numero"><?= e(t('comun.total')) ?></th>
-            <th></th>
+            <th style="width:9rem"><?= e(t('pedidos.estado')) ?></th>
+            <th class="numero" style="width:6.5rem"><?= e(t('comun.total')) ?></th>
+            <th style="width:6rem"></th>
           </tr>
         </thead>
         <tbody>

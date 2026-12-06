@@ -13,8 +13,10 @@ $secciones_menu = [
     'inventario' => ['vistas/inventario/index.php', [ROL_BARISTA, ROL_ENCARGADO, ROL_DUENO], '<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'],
     'recompensas' => ['vistas/recompensas/index.php', [ROL_DUENO], '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/>'],
     'usuarios' => ['vistas/usuarios/index.php', [ROL_DUENO], '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'],
-    'perfil' => ['vistas/perfil/index.php', [ROL_CLIENTE, ROL_CAJERO, ROL_BARISTA, ROL_ENCARGADO, ROL_DUENO], '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],
 ];
+// Mi perfil no va en la lista: se abre con el engranaje del usuario, al pie del menú
+$en_perfil = ($seccion ?? '') === 'perfil';
+$iniciales = mb_strtoupper(mb_substr($USUARIO['nombre'], 0, 1) . mb_substr($USUARIO['apellido'], 0, 1));
 ?>
 <nav class="menu" id="menu" aria-label="<?= e(t('menu.titulo')) ?>">
   <ul>
@@ -29,4 +31,15 @@ $secciones_menu = [
       </li>
     <?php endforeach; ?>
   </ul>
+  <div class="menu-usuario<?= $en_perfil ? ' activo' : '' ?>">
+    <span class="menu-usuario-avatar" aria-hidden="true"><?= e($iniciales) ?></span>
+    <div class="menu-usuario-datos">
+      <span class="menu-usuario-nombre"><?= e($USUARIO['nombre'] . ' ' . $USUARIO['apellido']) ?></span>
+      <span class="menu-usuario-rol"><?= e(nombre_rol($USUARIO['rol'])) ?></span>
+    </div>
+    <a href="<?= e(url('vistas/perfil/index.php')) ?>" class="menu-usuario-ajustes<?= $en_perfil ? ' activo' : '' ?>"
+       title="<?= e(t('menu.perfil')) ?>" aria-label="<?= e(t('menu.perfil')) ?>" <?= $en_perfil ? 'aria-current="page"' : '' ?>>
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+    </a>
+  </div>
 </nav>

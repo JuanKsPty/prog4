@@ -80,6 +80,12 @@ function e(mixed $texto): string
     return htmlspecialchars((string) $texto, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+// "1 punto" / "3 puntos": evita el "1 puntos"
+function n_puntos(int $n): string
+{
+    return $n === 1 ? t('puntos.uno') : t('puntos.varios', ['n' => $n]);
+}
+
 function dinero(mixed $monto): string
 {
     return 'B/. ' . number_format((float) $monto, 2, '.', ',');
@@ -94,6 +100,14 @@ function numero(mixed $valor, int $decimales = 0): string
 function cantidad(mixed $valor): string
 {
     $texto = number_format((float) $valor, 2, '.', ',');
+    return rtrim(rtrim($texto, '0'), '.');
+}
+
+// La misma cantidad para el value de un <input type="number">: sin separador
+// de miles, porque el campo no acepta "1,000" y se mostraría vacío
+function cantidad_campo(mixed $valor): string
+{
+    $texto = number_format((float) $valor, 2, '.', '');
     return rtrim(rtrim($texto, '0'), '.');
 }
 
@@ -395,6 +409,36 @@ function campo_texto(string $nombre, string $etiqueta, string $valor, array $err
         . '</div>';
 }
 
+// Migas de pan: dónde estoy y cómo subir un nivel. $pasos: [texto, ruta] y el último sin ruta
+function migas(array $pasos): string
+{
+    $html = '<nav class="migas" aria-label="' . e(t('migas.aria')) . '"><ol>';
+    foreach ($pasos as [$texto, $ruta]) {
+        $html .= $ruta !== null
+            ? '<li><a href="' . e(url($ruta)) . '">' . e($texto) . '</a></li>'
+            : '<li aria-current="page">' . e($texto) . '</li>';
+    }
+    return $html . '</ol></nav>';
+}
+
+// Grupo de botones para elegir entre pocas opciones (2 a 5): todas a la vista, un toque
+// $opciones: valor => texto
+function selector_toque(string $nombre, string $etiqueta, array $opciones, string $actual, ?string $error = null): string
+{
+    $html = '<fieldset class="campo sin-borde' . ($error ? ' campo-invalido' : '') . '">'
+        . '<legend class="etiqueta-campo">' . e($etiqueta) . '</legend>'
+        . '<div class="opciones-toque">';
+    foreach ($opciones as $valor => $texto) {
+        $html .= '<label class="opcion-toque"><input type="radio" name="' . e($nombre) . '" value="' . e($valor) . '"'
+            . ((string) $valor === $actual ? ' checked' : '') . '><span>' . e($texto) . '</span></label>';
+    }
+    $html .= '</div>';
+    if ($error) {
+        $html .= '<span class="error-campo">' . e($error) . '</span>';
+    }
+    return $html . '</fieldset>';
+}
+
 // Unidad de un insumo para mostrar: g, ml o unidades
 function unidad(string $unidad): string
 {
@@ -411,13 +455,25 @@ function pestanas(array $items, string $activa): string
     return $html . '</nav>';
 }
 
-function pestanas_productos(string $activa): string
+// $accion: HTML opcional (un botón) que va a la derecha de las pestañas
+function pestanas_productos(string $activa, string $accion = ''): string
 {
-    return pestanas([
+    $html = pestanas([
         'vistas/productos/index.php' => t('productos.titulo'),
         'vistas/productos/categorias.php' => t('categorias.titulo'),
         'vistas/productos/opciones.php' => t('opciones.titulo'),
     ], $activa);
+    return $accion === '' ? $html : '<div class="pestanas-barra">' . $html . $accion . '</div>';
+}
+
+// Atributos para pedir confirmación antes de enviar un formulario peligroso.
+// assets/js/confirmar.js abre una ventana con el mensaje y dos botones que dicen
+// exactamente qué pasa ("Sí, eliminar el producto" / "No, conservarlo"), en lugar
+// del Aceptar/Cancelar genérico de confirm(). Se imprime dentro de la etiqueta <form>.
+function confirmacion(string $mensaje, string $si, string $no, bool $irreversible = true): string
+{
+    return ' data-confirmar="' . e($mensaje) . '" data-confirmar-si="' . e($si) . '" data-confirmar-no="' . e($no) . '"'
+        . ($irreversible ? ' data-confirmar-irreversible' : '');
 }
 
 // Casilla de verificación marcada en el POST
@@ -438,6 +494,46 @@ function logo_simbolo(string $tema = 'claro', int $tam = 32): string
         . '<path d="M32 4C32 4 12 27 12 40a20 20 0 0 0 40 0C52 27 32 4 32 4Z" fill="' . $gota . '"/>'
         . '<path d="M35 19c-7 8-1 15-3 22-1 5-3 8-5 10" fill="none" stroke="' . $grieta . '" stroke-width="4" stroke-linecap="round"/>'
         . $trazos . '</svg>';
+}
+
+// Menú de acciones de tres puntos (⋮) para las filas de las tablas. Se abre con
+// menu_acciones_inicio(), se llenan enlaces y formularios, y se cierra con
+// menu_acciones_fin(). assets/js/menu-acciones.js lo coloca y lo cierra.
+function menu_acciones_inicio(string $nombre): string
+{
+    $etiqueta = e(t('comun.mas_acciones', ['nombre' => $nombre]));
+    return '<details class="menu-acciones"><summary title="' . $etiqueta . '" aria-label="' . $etiqueta . '">'
+        . '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>'
+        . '</summary><div class="menu-acciones-lista">';
+}
+
+function menu_acciones_fin(): string
+{
+    return '</div></details>';
+}
+
+function menu_acciones_separador(): string
+{
+    return '<div class="menu-acciones-separador" role="separator"></div>';
+}
+
+// Íconos de las opciones del menú de acciones
+function icono_accion(string $nombre): string
+{
+    $trazos = match ($nombre) {
+        'editar' => '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+        'confirmar' => '<path d="m5 12.5 4.5 4.5L19 7"/>',
+        'receta' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+        'desactivar' => '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+        'activar' => '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5v-7Z"/>',
+        'agregar' => '<path d="M12 5v14M5 12h14"/>',
+        'ver' => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+        'cancelar' => '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+        'eliminar' => '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+        'movimiento' => '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
+        default => '',
+    };
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' . $trazos . '</svg>';
 }
 
 // Ilustración de estado vacío: taza vacía con la misma luz que las fotos del menú

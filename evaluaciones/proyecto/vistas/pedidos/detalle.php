@@ -41,12 +41,12 @@ $titulo = t('pedidos.detalle', ['numero' => $id]);
 $seccion = 'pedidos';
 require __DIR__ . '/../php/header.php';
 ?>
+<?= migas([[t('menu.pedidos'), 'vistas/pedidos/index.php'], [t('pedidos.detalle', ['numero' => $id]), null]]) ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('pedidos.detalle', ['numero' => $id])) ?> <?= etiqueta_estado($pedido['estado']) ?></h1>
     <p><?= e(fecha($pedido['creado_en'])) ?> · <?= e(t('origen.' . $pedido['origen'])) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/pedidos/index.php')) ?>">← <?= e(t('menu.pedidos')) ?></a>
 </div>
 
 <div class="rejilla rejilla-2">
@@ -77,7 +77,7 @@ require __DIR__ . '/../php/header.php';
         <?php endif; ?>
         <?php if ($puede_cancelar): ?>
           <form method="post" action="<?= e(url('vistas/pedidos/cancelar_post.php')) ?>"
-                onsubmit="return confirm(<?= e(json_encode(t('pedidos.confirmar_cancelar', ['numero' => $id]))) ?>)">
+                <?= confirmacion(t('pedidos.confirmar_cancelar', ['numero' => $id]), t('confirmar.si_cancelar_pedido'), t('confirmar.no_cancelar_pedido')) ?>>
             <?= csrf_campo() ?>
             <input type="hidden" name="id_pedido" value="<?= e($id) ?>">
             <input type="hidden" name="volver" value="vistas/pedidos/detalle.php?id=<?= e($id) ?>">
@@ -90,9 +90,9 @@ require __DIR__ . '/../php/header.php';
 
   <section class="tarjeta">
     <h2><?= e(t('pedidos.historial_estados')) ?></h2>
-    <ol class="lista-simple">
+    <ol class="lista-simple historial-estados">
       <?php foreach ($historial as $h): ?>
-        <li><?= etiqueta_estado($h['estado']) ?> <?= e(fecha($h['fecha'])) ?> · <span class="suave"><?= e($h['usuario'] ?? t('usuarios.usuario_eliminado')) ?></span></li>
+        <li><?= etiqueta_estado($h['estado']) ?> <span><?= e(fecha($h['fecha'])) ?> · <span class="suave"><?= e($h['usuario'] ?? t('usuarios.usuario_eliminado')) ?></span></span></li>
       <?php endforeach; ?>
     </ol>
   </section>
@@ -101,13 +101,14 @@ require __DIR__ . '/../php/header.php';
 <section class="tarjeta mt-1">
   <h2><?= e(t('pedidos.productos')) ?></h2>
   <div class="tabla-envoltura">
-    <table class="tabla tabla-apilada">
+    <table class="tabla tabla-apilada tabla-detalle">
       <thead>
         <tr>
           <th><?= e(t('pedidos.producto')) ?></th>
-          <th class="numero"><?= e(t('comun.cantidad')) ?></th>
-          <th class="numero"><?= e(t('pedidos.precio_unitario')) ?></th>
-          <th class="numero"><?= e(t('pedidos.subtotal')) ?></th>
+          <th class="col-opciones"><span class="solo-lector"><?= e(t('productos.opciones')) ?></span></th>
+          <th class="numero" style="width:7rem"><?= e(t('comun.cantidad')) ?></th>
+          <th class="numero" style="width:9rem"><?= e(t('pedidos.precio_unitario')) ?></th>
+          <th class="numero" style="width:9rem"><?= e(t('pedidos.subtotal')) ?></th>
         </tr>
       </thead>
       <tbody>
@@ -116,11 +117,10 @@ require __DIR__ . '/../php/header.php';
             <td data-label="<?= e(t('pedidos.producto')) ?>">
               <strong><?= e($l['nombre']) ?></strong>
               <?php if ($l['es_canje']): ?><span class="etiqueta"><?= e(t('cola.canje')) ?></span><?php endif; ?>
-              <?php foreach ($l['opciones'] as $o): ?>
-                <br><small><?= e($o['nombre']) ?><?= (float) $o['precio_extra'] > 0 ? ' +' . e(dinero($o['precio_extra'])) : '' ?></small>
-              <?php endforeach; ?>
               <?php if ($l['nota']): ?><br><small class="linea-nota">“<?= e($l['nota']) ?>”</small><?php endif; ?>
             </td>
+            <?php /* Opciones en su propia columna, sin encabezado visible: misma anchura en todas las filas */ ?>
+            <td data-label="" class="col-opciones<?= $l['opciones'] ? '' : ' sin-opciones' ?>"><?php foreach ($l['opciones'] as $o): ?><span class="opcion-linea"><?= e($o['nombre']) ?><?= (float) $o['precio_extra'] > 0 ? ' +' . e(dinero($o['precio_extra'])) : '' ?></span><?php endforeach; ?></td>
             <td data-label="<?= e(t('comun.cantidad')) ?>" class="numero"><?= e($l['cantidad']) ?></td>
             <td data-label="<?= e(t('pedidos.precio_unitario')) ?>" class="numero"><?= e(dinero($l['precio_unitario'])) ?></td>
             <td data-label="<?= e(t('pedidos.subtotal')) ?>" class="numero"><?= e(dinero($l['subtotal'])) ?></td>
@@ -129,12 +129,12 @@ require __DIR__ . '/../php/header.php';
       </tbody>
       <tfoot>
         <tr>
-          <th colspan="3" class="numero"><?= e(t('comun.total')) ?></th>
+          <th colspan="4" class="numero"><?= e(t('comun.total')) ?></th>
           <th class="numero"><?= e(dinero($pedido['total'])) ?></th>
         </tr>
         <?php if ($es_dueno): ?>
           <tr>
-            <td colspan="3" class="numero suave"><?= e(t('panel.costo')) ?> / <?= e(t('panel.ganancia')) ?></td>
+            <td colspan="4" class="numero suave"><?= e(t('panel.costo')) ?> / <?= e(t('panel.ganancia')) ?></td>
             <td class="numero suave"><?= e(dinero($pedido['costo'])) ?> / <?= e(dinero($pedido['total'] - $pedido['costo'])) ?></td>
           </tr>
         <?php endif; ?>

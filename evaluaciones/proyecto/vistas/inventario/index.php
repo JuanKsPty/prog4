@@ -97,14 +97,14 @@ require __DIR__ . '/../php/header.php';
     <?php if ($es_dueno): ?><span class="suave"><?= e(t('inventario.valor_total', ['valor' => dinero($valor_total)])) ?></span><?php endif; ?>
   </div>
   <div class="tabla-envoltura">
-    <table class="tabla tabla-apilada">
+    <table class="tabla tabla-apilada tabla-ancha tabla-inventario">
       <thead>
         <tr>
           <th><?= e(t('inventario.insumo')) ?></th>
-          <th class="numero"><?= e(t('inventario.stock_actual')) ?></th>
-          <th><?= e(t('inventario.minimo')) ?></th>
-          <?php if ($es_dueno): ?><th><?= e(t('inventario.costo_unitario')) ?></th><?php endif; ?>
-          <?php if ($puede_editar): ?><th><?= e(t('comun.acciones')) ?></th><?php endif; ?>
+          <th class="numero" style="width:8rem"><?= e(t('inventario.stock_actual')) ?></th>
+          <th style="width:10rem"><?= e(t('inventario.minimo')) ?></th>
+          <?php if ($es_dueno): ?><th style="width:15.5rem"><?= e(t('inventario.costo_unitario')) ?></th><?php endif; ?>
+          <?php if ($puede_editar): ?><th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th><?php endif; ?>
         </tr>
       </thead>
       <tbody>
@@ -118,13 +118,27 @@ require __DIR__ . '/../php/header.php';
             <td data-label="<?= e(t('inventario.stock_actual')) ?>" class="numero"><strong><?= e(cantidad($i['stock_actual'])) ?></strong> <?= e(unidad($i['unidad'])) ?></td>
             <td data-label="<?= e(t('inventario.minimo')) ?>">
               <?php if ($puede_editar): ?>
-                <form method="post" class="celda-acciones">
+                <form method="post" class="editar-en-linea">
                   <?= csrf_campo() ?>
                   <input type="hidden" name="accion" value="minimo">
                   <input type="hidden" name="id_insumo" value="<?= e($i['id_insumo']) ?>">
+<<<<<<< HEAD
+                  <span class="editar-texto"><?= e(cantidad($i['stock_minimo']) . ' ' . unidad($i['unidad'])) ?></span>
+                  <span class="editar-campo">
+                    <label class="solo-lector" for="min-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.minimo')) ?></label>
+                    <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad_campo($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:4.5rem">
+                  </span>
+                  <button type="submit" class="boton-icono editar-boton"
+                          aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('inventario.minimo')), 'nombre' => $i['nombre']])) ?>"
+                          data-etiqueta-guardar="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('inventario.minimo')), 'nombre' => $i['nombre']])) ?>">
+                    <span class="icono-lapiz"><?= icono_accion('editar') ?></span>
+                    <span class="icono-gancho"><?= icono_accion('confirmar') ?></span>
+                  </button>
+=======
                   <label class="solo-lector" for="min-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.minimo')) ?></label>
-                  <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:6.5rem">
+                  <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad_campo($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:6.5rem">
                   <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
+>>>>>>> fix/minimo-inventario
                 </form>
               <?php else: ?>
                 <?= e(cantidad($i['stock_minimo']) . ' ' . unidad($i['unidad'])) ?>
@@ -132,21 +146,35 @@ require __DIR__ . '/../php/header.php';
             </td>
             <?php if ($es_dueno): ?>
               <td data-label="<?= e(t('inventario.costo_unitario')) ?>">
-                <form method="post" class="celda-acciones">
+                <?php $costo = rtrim(rtrim($i['costo_unitario'], '0'), '.'); ?>
+                <form method="post" class="editar-en-linea">
                   <?= csrf_campo() ?>
                   <input type="hidden" name="accion" value="costo">
                   <input type="hidden" name="id_insumo" value="<?= e($i['id_insumo']) ?>">
-                  <label class="solo-lector" for="costo-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.costo_unitario')) ?></label>
-                  <span class="suave">B/.</span>
-                  <input type="number" id="costo-<?= e($i['id_insumo']) ?>" name="costo_unitario" value="<?= e(rtrim(rtrim($i['costo_unitario'], '0'), '.')) ?>" min="0" step="0.0001" style="width:7rem">
-                  <span class="suave">/ <?= e(unidad($i['unidad'])) ?></span>
-                  <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
+                  <span class="editar-texto">B/. <?= e($costo === '' ? '0' : $costo) ?> <span class="suave">/ <?= e(unidad($i['unidad'])) ?></span></span>
+                  <span class="editar-campo">
+                    <label class="solo-lector" for="costo-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.costo_unitario')) ?></label>
+                    <span class="suave">B/.</span>
+                    <input type="number" id="costo-<?= e($i['id_insumo']) ?>" name="costo_unitario" value="<?= e($costo) ?>" min="0" step="0.0001" style="width:4.5rem">
+                    <span class="suave unidad-campo">/ <?= e(unidad($i['unidad'])) ?></span>
+                  </span>
+                  <button type="submit" class="boton-icono editar-boton"
+                          aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('inventario.costo_unitario')), 'nombre' => $i['nombre']])) ?>"
+                          data-etiqueta-guardar="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('inventario.costo_unitario')), 'nombre' => $i['nombre']])) ?>">
+                    <span class="icono-lapiz"><?= icono_accion('editar') ?></span>
+                    <span class="icono-gancho"><?= icono_accion('confirmar') ?></span>
+                  </button>
                 </form>
               </td>
             <?php endif; ?>
             <?php if ($puede_editar): ?>
-              <td data-label="<?= e(t('comun.acciones')) ?>">
-                <a class="boton boton-chico" href="<?= e(url('vistas/inventario/movimiento.php?id=' . $i['id_insumo'])) ?>"><?= e(t('inventario.movimiento')) ?></a>
+              <td data-label="<?= e(t('comun.acciones')) ?>" class="celda-menu">
+                <?= menu_acciones_inicio($i['nombre']) ?>
+                  <a href="<?= e(url('vistas/inventario/movimiento.php?id=' . $i['id_insumo'])) ?>">
+                    <?= icono_accion('movimiento') ?>
+                    <?= e(t('inventario.movimiento')) ?>
+                  </a>
+                <?= menu_acciones_fin() ?>
               </td>
             <?php endif; ?>
           </tr>
@@ -187,14 +215,7 @@ require __DIR__ . '/../php/header.php';
           <input type="text" id="nuevo-nombre" name="nombre" maxlength="60" required>
         </div>
         <div class="formulario-fila">
-          <div class="campo">
-            <label for="nuevo-unidad"><?= e(t('inventario.unidad')) ?></label>
-            <select id="nuevo-unidad" name="unidad">
-              <?php foreach (['g', 'ml', 'unidad'] as $u): ?>
-                <option value="<?= e($u) ?>"><?= e(unidad($u)) ?></option>
-              <?php endforeach; ?>
-            </select>
-          </div>
+          <?= selector_toque('unidad', t('inventario.unidad'), ['g' => unidad('g'), 'ml' => unidad('ml'), 'unidad' => unidad('unidad')], 'g') ?>
           <div class="campo">
             <label for="nuevo-minimo"><?= e(t('inventario.minimo')) ?></label>
             <input type="number" id="nuevo-minimo" name="stock_minimo" min="0" step="0.01" value="0" required>
@@ -214,4 +235,5 @@ require __DIR__ . '/../php/header.php';
     </section>
   <?php endif; ?>
 </div>
+<?php $scripts = ['assets/js/editar-en-linea.js']; ?>
 <?php require __DIR__ . '/../php/footer.php'; ?>

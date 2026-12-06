@@ -65,12 +65,12 @@ $titulo = t('inventario.registrar');
 $seccion = 'inventario';
 require __DIR__ . '/../php/header.php';
 ?>
+<?= migas([[t('menu.inventario'), 'vistas/inventario/index.php'], [t('inventario.registrar'), null]]) ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('inventario.registrar')) ?></h1>
     <p><?= e(t('inventario.registrar_ayuda')) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/inventario/index.php')) ?>">← <?= e(t('menu.inventario')) ?></a>
 </div>
 
 <section class="tarjeta" style="max-width:640px">
@@ -108,7 +108,7 @@ require __DIR__ . '/../php/header.php';
       <input type="text" id="nota" name="nota" maxlength="120" value="<?= e($datos['nota']) ?>" placeholder="<?= e(t('inventario.nota_ayuda')) ?>">
     </div>
     <div class="acciones-formulario">
-      <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
+      <button type="submit" class="boton boton-principal"><?= e(t('inventario.registrar')) ?></button>
       <a class="boton boton-texto" href="<?= e(url('vistas/inventario/index.php')) ?>"><?= e(t('comun.cancelar')) ?></a>
     </div>
   </form>

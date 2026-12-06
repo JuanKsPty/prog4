@@ -38,9 +38,6 @@
 }
 .idiomas button.activo { background: var(--crema); color: var(--espresso); }
 
-.barra-usuario { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; min-width: 0; }
-.barra-nombre { font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 18ch; }
-.barra-rol { font-size: .78rem; color: #F0C9A8; font-weight: 600; }
 
 /* ---------- Contenedor y menú lateral ---------- */
 
@@ -52,8 +49,27 @@
   position: sticky; top: var(--barra-alto); align-self: start;
   height: calc(100vh - var(--barra-alto)); overflow-y: auto;
   background: var(--espresso); padding: .75rem .6rem;
+  display: flex; flex-direction: column; gap: .75rem;
 }
 .menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+
+/* Usuario al pie del menú, con el engranaje que abre Mi perfil */
+.menu-usuario {
+  margin-top: auto; display: flex; align-items: center; gap: .6rem;
+  padding: .75rem .5rem .25rem; border-top: 1px solid rgba(255, 255, 255, .14); color: #fff;
+}
+.menu-usuario-avatar {
+  flex-shrink: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--caramelo); color: #fff; font-weight: 700; font-size: .9rem; letter-spacing: .02em;
+}
+.menu-usuario-datos { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.menu-usuario-nombre { font-weight: 700; font-size: .95rem; overflow-wrap: anywhere; }
+.menu-usuario-rol { font-size: .78rem; color: #F0C9A8; font-weight: 600; }
+.menu .menu-usuario-ajustes {
+  margin-left: auto; flex-shrink: 0; display: grid; place-items: center;
+  width: var(--toque); min-height: var(--toque); padding: 0; border-radius: var(--radio);
+}
+
 .menu a {
   display: flex; align-items: center; gap: .75rem;
   min-height: var(--toque); padding: .5rem .75rem; border-radius: var(--radio);
@@ -129,14 +145,21 @@
   .tarjeta-acceso { max-width: 560px; margin: 0 auto; box-shadow: var(--sombra); }
 }
 
-/* ---------- Tablet: menú de solo íconos ---------- */
+/* ---------- Tablet: menú angosto, con el texto debajo de cada ícono ----------
+   Un ícono solo se presta a confusión (y en pantalla táctil no hay title al pasar
+   el mouse), así que cada uno conserva su etiqueta en letra chica */
 
 @media (max-width: 1099px) {
-  .contenedor { grid-template-columns: 76px minmax(0, 1fr); }
-  .menu { padding: .75rem .5rem; }
-  .menu a { justify-content: center; padding: .5rem; }
-  .menu a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .contenedor { grid-template-columns: 104px minmax(0, 1fr); }
+  .menu { padding: .6rem .35rem; }
+  .menu a { flex-direction: column; justify-content: center; gap: .2rem; padding: .5rem .25rem; text-align: center; }
+  .menu a span { font-size: .7rem; line-height: 1.15; font-weight: 700; }
   .barra-seccion { display: none; }
+  .menu-usuario { flex-direction: column; gap: .3rem; padding: .7rem 0 .1rem; text-align: center; }
+  .menu-usuario-datos { align-items: center; max-width: 100%; }
+  .menu-usuario-nombre { font-size: .75rem; max-width: 100%; }
+  .menu-usuario-rol { font-size: .68rem; }
+  .menu .menu-usuario-ajustes { margin-left: 0; }
 }
 
 /* ---------- Celular y pantallas de tablet: menú desplegable ---------- */
@@ -148,8 +171,6 @@
   .marca { font-size: 1.15rem; }
   .texto-salir { display: none; }
   .barra-derecha { gap: .35rem; }
-  .barra-nombre { max-width: 10ch; font-size: .85rem; }
-  .barra-rol { font-size: .72rem; }
   .idiomas button { min-width: 34px; padding: 0 .35rem; }
   .contenido { padding: 1.1rem .9rem 1.5rem; }
   h1 { font-size: 1.35rem; }
@@ -159,42 +180,42 @@
 @media (max-width: 640px) {
   .menu {
     position: fixed; top: var(--barra-alto); left: 0; bottom: 0; z-index: 35;
-    width: min(280px, 82vw); height: auto;
+    width: min(280px, 82vw); height: auto; align-self: stretch; /* sin esto el cajón se encoge a su contenido */
     transform: translateX(-100%); transition: transform .2s ease;
   }
-  .menu a { justify-content: flex-start; padding: .5rem .75rem; }
+  .menu a { flex-direction: row; justify-content: flex-start; gap: .75rem; padding: .5rem .75rem; text-align: left; }
+  .menu a span { font-size: 1rem; font-weight: 600; }
   .menu a span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .menu-usuario { flex-direction: row; gap: .6rem; padding: .75rem .5rem .25rem; text-align: left; }
+  .menu-usuario-datos { align-items: flex-start; }
+  .menu-usuario-nombre { font-size: .95rem; }
+  .menu-usuario-rol { font-size: .78rem; }
+  .menu .menu-usuario-ajustes { margin-left: auto; }
   .menu-abierto:checked ~ .contenedor .menu { transform: none; }
   .menu-abierto:checked ~ .contenedor .menu-fondo {
     display: block; position: fixed; inset: var(--barra-alto) 0 0 0; z-index: 30; background: rgba(42, 33, 28, .45);
   }
 }
 
-.modo-tablet .contenedor { grid-template-columns: minmax(0, 1fr); }
-.modo-tablet .boton-menu { display: inline-flex; }
-.modo-tablet .menu {
-  position: fixed; top: var(--barra-alto); left: 0; bottom: 0; z-index: 35;
-  width: min(280px, 82vw); height: auto;
-  transform: translateX(-100%); transition: transform .2s ease;
-}
-.modo-tablet .menu a { justify-content: flex-start; padding: .5rem .75rem; }
-.modo-tablet .menu a span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-.modo-tablet .menu-abierto:checked ~ .contenedor .menu { transform: none; }
-.modo-tablet .menu-abierto:checked ~ .contenedor .menu-fondo {
-  display: block; position: fixed; inset: var(--barra-alto) 0 0 0; z-index: 30; background: rgba(42, 33, 28, .45);
-}
-.modo-tablet .barra-seccion { display: block; }
-@media (max-width: 640px) { .modo-tablet .barra-seccion { display: none; } }
+/* Nueva venta y Cola (.modo-tablet) usan el mismo menú lateral que el resto de las
+   páginas; en móvil sigue el ☰ general */
 
 @media (max-width: 400px) {
   /* Con sesión, en celulares chicos la marca queda solo con el símbolo */
   .con-sesion .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-@media (max-width: 380px) {
-  .barra-usuario { max-width: 76px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .menu { transition: none; }
+}
+
+/* Acciones a la derecha de las pestañas (filtro + "Nuevo producto"): juntas a la
+   derecha; si bajan de línea ocupan todo el ancho, sin dejar hueco */
+.pestanas-barra-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-left: auto; }
+.pestanas-barra-acciones select { width: auto; }
+@media (max-width: 640px) {
+  .pestanas-barra-acciones { flex: 1 1 100%; }
+  .pestanas-barra-acciones > * { flex: 1 1 100%; }
+  .pestanas-barra-acciones select { width: 100%; }
+  .pestanas-barra-acciones .boton { justify-content: center; }
 }

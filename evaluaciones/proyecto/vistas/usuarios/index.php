@@ -33,11 +33,9 @@ if (es_post()) {
 
 $tipo = in_array($_GET['tipo'] ?? '', ['personal', 'clientes'], true) ? $_GET['tipo'] : 'todos';
 $buscar = trim((string) ($_GET['q'] ?? ''));
-$sql = 'SELECT u.id_usuario, u.username, u.nombre, u.apellido, u.email, u.estado, u.creado_en, r.nombre AS rol,
-               COALESCE(s.saldo, 0) AS puntos
+$sql = 'SELECT u.id_usuario, u.username, u.nombre, u.apellido, u.email, u.estado, u.creado_en, r.nombre AS rol
         FROM usuario u
         LEFT JOIN rol r ON r.id_rol = u.id_rol
-        LEFT JOIN v_saldo_puntos s ON s.id_cliente = u.id_usuario
         WHERE 1 = 1';
 $params = [];
 if ($tipo === 'personal') {
@@ -64,7 +62,6 @@ require __DIR__ . '/../php/header.php';
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('menu.usuarios')) ?></h1>
-    <p><?= e(t('usuarios.descripcion')) ?></p>
   </div>
   <a class="boton boton-principal" href="<?= e(url('vistas/usuarios/crear.php')) ?>">+ <?= e(t('usuarios.nuevo')) ?></a>
 </div>
@@ -83,7 +80,7 @@ require __DIR__ . '/../php/header.php';
 </form>
 
 <div class="tabla-envoltura">
-  <table class="tabla tabla-apilada">
+  <table class="tabla tabla-apilada tabla-ancha tabla-usuarios">
     <thead>
       <tr>
         <th><?= e(t('usuario.username')) ?></th>
@@ -100,54 +97,66 @@ require __DIR__ . '/../php/header.php';
         <tr>
           <td data-label="<?= e(t('usuario.username')) ?>"><strong><?= e($u['username']) ?></strong></td>
           <td data-label="<?= e(t('comun.nombre')) ?>">
-            <?= e($u['nombre'] . ' ' . $u['apellido']) ?><br><small><?= e($u['email']) ?></small>
+            <?= e($u['nombre'] . ' ' . $u['apellido']) ?><br><small><?= str_replace('@', '@<wbr>', e($u['email'])) ?></small>
           </td>
           <td data-label="<?= e(t('usuarios.rol')) ?>">
             <?php if ($protegido): ?>
               <?= e(nombre_rol($u['rol'])) ?>
             <?php else: ?>
-              <form method="post" class="celda-acciones">
+              <form method="post" class="editar-en-linea">
                 <?= csrf_campo() ?>
                 <input type="hidden" name="accion" value="rol">
                 <input type="hidden" name="id_usuario" value="<?= e($u['id_usuario']) ?>">
                 <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                <label class="solo-lector" for="rol-<?= e($u['id_usuario']) ?>"><?= e(t('usuarios.rol')) ?></label>
-                <select id="rol-<?= e($u['id_usuario']) ?>" name="rol" style="width:auto">
-                  <?php foreach (ROLES_ASIGNABLES as $rol): ?>
-                    <option value="<?= e($rol) ?>" <?= $u['rol'] === $rol ? 'selected' : '' ?>><?= e(nombre_rol($rol)) ?></option>
-                  <?php endforeach; ?>
-                </select>
-                <button type="submit" class="boton boton-chico"><?= e(t('usuarios.cambiar')) ?></button>
+                <span class="editar-texto"><?= e(nombre_rol($u['rol'])) ?></span>
+                <span class="editar-campo">
+                  <label class="solo-lector" for="rol-<?= e($u['id_usuario']) ?>"><?= e(t('usuarios.rol')) ?></label>
+                  <select id="rol-<?= e($u['id_usuario']) ?>" name="rol">
+                    <?php foreach (ROLES_ASIGNABLES as $rol): ?>
+                      <option value="<?= e($rol) ?>" <?= $u['rol'] === $rol ? 'selected' : '' ?>><?= e(nombre_rol($rol)) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </span>
+                <button type="submit" class="boton-icono editar-boton"
+                        aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('usuarios.rol')), 'nombre' => $u['username']])) ?>"
+                        data-etiqueta-guardar="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('usuarios.rol')), 'nombre' => $u['username']])) ?>">
+                  <span class="icono-lapiz"><?= icono_accion('editar') ?></span>
+                  <span class="icono-gancho"><?= icono_accion('confirmar') ?></span>
+                </button>
               </form>
-            <?php endif; ?>
-            <?php if ($u['rol'] === ROL_CLIENTE): ?>
-              <br><small><?= e(t('usuarios.puntos', ['puntos' => (int) $u['puntos']])) ?></small>
             <?php endif; ?>
           </td>
           <td data-label="<?= e(t('usuarios.estado')) ?>">
             <span class="etiqueta <?= $u['estado'] === 'activo' ? 'etiqueta-matcha' : 'etiqueta-gris' ?>"><?= e(t('comun.' . $u['estado'])) ?></span>
           </td>
           <td data-label="<?= e(t('usuarios.registro')) ?>"><?= e(fecha($u['creado_en'], false)) ?></td>
-          <td data-label="<?= e(t('comun.acciones')) ?>">
+          <td data-label="<?= e(t('comun.acciones')) ?>" class="celda-menu">
             <?php if ($protegido): ?>
               <small><?= e($u['username'] === 'admin' ? t('usuarios.cuenta_principal') : t('usuarios.tu_cuenta')) ?></small>
             <?php else: ?>
-              <div class="celda-acciones">
+              <?= menu_acciones_inicio($u['username']) ?>
                 <form method="post">
                   <?= csrf_campo() ?>
                   <input type="hidden" name="accion" value="estado">
                   <input type="hidden" name="id_usuario" value="<?= e($u['id_usuario']) ?>">
                   <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                  <button type="submit" class="boton boton-chico"><?= e(t($u['estado'] === 'activo' ? 'usuarios.desactivar' : 'usuarios.activar')) ?></button>
+                  <button type="submit">
+                    <?= icono_accion($u['estado'] === 'activo' ? 'desactivar' : 'activar') ?>
+                    <?= e(t($u['estado'] === 'activo' ? 'usuarios.desactivar' : 'usuarios.activar')) ?>
+                  </button>
                 </form>
+                <?= menu_acciones_separador() ?>
                 <form method="post" action="<?= e(url('vistas/usuarios/eliminar_post.php')) ?>"
-                      onsubmit="return confirm(<?= e(json_encode(t('usuarios.confirmar_eliminar', ['usuario' => $u['username']]))) ?>)">
+                      <?= confirmacion(t('usuarios.confirmar_eliminar', ['usuario' => $u['username']]), t('confirmar.si_eliminar_usuario'), t('confirmar.no_eliminar')) ?>>
                   <?= csrf_campo() ?>
                   <input type="hidden" name="id_usuario" value="<?= e($u['id_usuario']) ?>">
                   <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                  <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.eliminar')) ?></button>
+                  <button type="submit" class="peligro">
+                    <?= icono_accion('eliminar') ?>
+                    <?= e(t('comun.eliminar')) ?>
+                  </button>
                 </form>
-              </div>
+              <?= menu_acciones_fin() ?>
             <?php endif; ?>
           </td>
         </tr>
@@ -158,4 +167,5 @@ require __DIR__ . '/../php/header.php';
     </tbody>
   </table>
 </div>
+<?php $scripts = ['assets/js/editar-en-linea.js']; ?>
 <?php require __DIR__ . '/../php/footer.php'; ?>
