@@ -238,6 +238,11 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
 .celda-categoria { display: inline-flex; align-items: center; gap: .25rem; }
 .celda-categoria > form { display: inline-flex; }
 
+/* Detalle del pedido: las opciones de cada producto en una columna propia, sin
+   encabezado, del mismo ancho en todas las filas */
+.tabla-detalle .col-opciones { width: 15rem; color: var(--texto-suave); font-size: .95rem; }
+.tabla-detalle .opcion-linea { display: block; line-height: 1.6; }
+
 @media (max-width: 640px) {
   .tabla-apilada thead { display: none; }
   .tabla-apilada, .tabla-apilada tbody, .tabla-apilada tr, .tabla-apilada td { display: block; width: 100%; }
@@ -251,6 +256,8 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
   .tabla-apilada td::before { content: attr(data-label); float: left; margin-right: 1rem; font-weight: 700; color: var(--texto-suave); text-align: left; }
   .tabla-apilada td > form, .tabla-apilada td > .celda-acciones { display: inline-flex; }
   .tabla-apilada td[data-label=""]::before { content: none; }
+  .tabla-detalle td.sin-opciones { display: none; }
+  .tabla-detalle td.col-opciones { text-align: left; padding-top: 0; }
   .tabla-apilada .celda-acciones { justify-content: flex-end; }
 }
 

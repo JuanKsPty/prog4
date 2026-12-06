@@ -101,10 +101,11 @@ require __DIR__ . '/../php/header.php';
 <section class="tarjeta mt-1">
   <h2><?= e(t('pedidos.productos')) ?></h2>
   <div class="tabla-envoltura">
-    <table class="tabla tabla-apilada">
+    <table class="tabla tabla-apilada tabla-detalle">
       <thead>
         <tr>
           <th><?= e(t('pedidos.producto')) ?></th>
+          <th class="col-opciones"><span class="solo-lector"><?= e(t('productos.opciones')) ?></span></th>
           <th class="numero" style="width:7rem"><?= e(t('comun.cantidad')) ?></th>
           <th class="numero" style="width:9rem"><?= e(t('pedidos.precio_unitario')) ?></th>
           <th class="numero" style="width:9rem"><?= e(t('pedidos.subtotal')) ?></th>
@@ -116,11 +117,10 @@ require __DIR__ . '/../php/header.php';
             <td data-label="<?= e(t('pedidos.producto')) ?>">
               <strong><?= e($l['nombre']) ?></strong>
               <?php if ($l['es_canje']): ?><span class="etiqueta"><?= e(t('cola.canje')) ?></span><?php endif; ?>
-              <?php foreach ($l['opciones'] as $o): ?>
-                <br><small><?= e($o['nombre']) ?><?= (float) $o['precio_extra'] > 0 ? ' +' . e(dinero($o['precio_extra'])) : '' ?></small>
-              <?php endforeach; ?>
               <?php if ($l['nota']): ?><br><small class="linea-nota">“<?= e($l['nota']) ?>”</small><?php endif; ?>
             </td>
+            <?php /* Opciones en su propia columna, sin encabezado visible: misma anchura en todas las filas */ ?>
+            <td data-label="" class="col-opciones<?= $l['opciones'] ? '' : ' sin-opciones' ?>"><?php foreach ($l['opciones'] as $o): ?><span class="opcion-linea"><?= e($o['nombre']) ?><?= (float) $o['precio_extra'] > 0 ? ' +' . e(dinero($o['precio_extra'])) : '' ?></span><?php endforeach; ?></td>
             <td data-label="<?= e(t('comun.cantidad')) ?>" class="numero"><?= e($l['cantidad']) ?></td>
             <td data-label="<?= e(t('pedidos.precio_unitario')) ?>" class="numero"><?= e(dinero($l['precio_unitario'])) ?></td>
             <td data-label="<?= e(t('pedidos.subtotal')) ?>" class="numero"><?= e(dinero($l['subtotal'])) ?></td>
@@ -129,12 +129,12 @@ require __DIR__ . '/../php/header.php';
       </tbody>
       <tfoot>
         <tr>
-          <th colspan="3" class="numero"><?= e(t('comun.total')) ?></th>
+          <th colspan="4" class="numero"><?= e(t('comun.total')) ?></th>
           <th class="numero"><?= e(dinero($pedido['total'])) ?></th>
         </tr>
         <?php if ($es_dueno): ?>
           <tr>
-            <td colspan="3" class="numero suave"><?= e(t('panel.costo')) ?> / <?= e(t('panel.ganancia')) ?></td>
+            <td colspan="4" class="numero suave"><?= e(t('panel.costo')) ?> / <?= e(t('panel.ganancia')) ?></td>
             <td class="numero suave"><?= e(dinero($pedido['costo'])) ?> / <?= e(dinero($pedido['total'] - $pedido['costo'])) ?></td>
           </tr>
         <?php endif; ?>
