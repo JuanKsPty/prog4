@@ -189,23 +189,44 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .tabla .fila-alerta td { background: #FDF3F2; }
 .tabla td form { display: inline; }
 .celda-acciones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
-/* Rol + "Cambiar rol" en una sola línea: si el botón baja, la fila crece al doble */
-/* Lo mismo para campo + "Guardar" (mínimo de inventario) */
+/* Campo + botón en una sola línea: si el botón baja, la fila crece al doble */
 .tabla td .celda-acciones:has(select), .tabla td .celda-en-linea { display: inline-flex; flex-wrap: nowrap; }
 .celda-acciones:has(select) select { width: auto; }
 .celda-acciones:has(select) .boton, .celda-en-linea .boton { white-space: nowrap; }
 /* Usuarios: el espacio que sobra se reparte entre las columnas en lugar de
-   caer todo en Nombre, la de texto más largo. Se reconoce por el selector de
-   rol para no tocar el marcado de la tabla */
+   caer todo en Nombre, la de texto más largo. Rol deja lugar para la lista
+   abierta con el gancho */
 @media (min-width: 641px) {
-  .tabla:has(select[name="rol"]) th:nth-child(1) { width: 14%; }
-  .tabla:has(select[name="rol"]) th:nth-child(2) { width: 24%; }
-  .tabla:has(select[name="rol"]) th:nth-child(3) { width: 26%; }
-  .tabla:has(select[name="rol"]) th:nth-child(n+4) { width: 12%; }
+  .tabla-usuarios th:nth-child(1) { width: 14%; }
+  .tabla-usuarios th:nth-child(2) { width: 28%; }
+  .tabla-usuarios th:nth-child(3) { width: 22%; }
+  .tabla-usuarios th:nth-child(n+4) { width: 12%; }
 }
-/* Un botón chico al lado de un campo (Cambiar rol, Guardar el mínimo) toma la
+/* Un botón chico al lado de un campo toma la
    altura del campo para que la fila quede pareja */
 .tabla form:has(:is(input:not([type=hidden]), select)) .boton-chico { min-height: var(--toque); }
+
+/* Edición en línea (rol en Usuarios, mínimo y costo en Inventario): el valor
+   como texto con un lápiz; el lápiz abre el campo y pasa a ser un gancho que
+   guarda. Sin JavaScript el campo queda siempre a la vista con el gancho */
+.tabla td form.editar-en-linea { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: nowrap; }
+.editar-campo { display: inline-flex; align-items: center; gap: .4rem; }
+.editar-campo select { width: auto; }
+.editar-campo :is(input, select) { min-height: 40px; padding-top: .3rem; padding-bottom: .3rem; }
+.editar-texto, .js .editar-en-linea.editando .editar-texto { display: none; }
+.js .editar-en-linea:not(.editando) .editar-texto { display: inline; white-space: nowrap; }
+.js .editar-en-linea:not(.editando) .editar-campo { display: none; }
+.editar-en-linea .icono-lapiz, .js .editar-en-linea:not(.editando) .icono-gancho { display: none; }
+.editar-en-linea .icono-gancho, .js .editar-en-linea:not(.editando) .icono-lapiz { display: contents; }
+.boton-icono {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; padding: 0;
+  border: 1px solid transparent; border-radius: var(--radio); background: none;
+  color: var(--texto-suave); cursor: pointer;
+}
+.boton-icono svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.boton-icono:hover, .boton-icono:focus-visible { background: var(--caramelo-suave); color: var(--caramelo-oscuro); }
+html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-icono { background: var(--caramelo); color: #fff; }
+.editar-en-linea.editando .boton-icono:hover { background: var(--caramelo-oscuro); }
 
 @media (max-width: 640px) {
   .tabla-apilada thead { display: none; }

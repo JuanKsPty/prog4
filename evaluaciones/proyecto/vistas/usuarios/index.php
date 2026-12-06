@@ -33,11 +33,9 @@ if (es_post()) {
 
 $tipo = in_array($_GET['tipo'] ?? '', ['personal', 'clientes'], true) ? $_GET['tipo'] : 'todos';
 $buscar = trim((string) ($_GET['q'] ?? ''));
-$sql = 'SELECT u.id_usuario, u.username, u.nombre, u.apellido, u.email, u.estado, u.creado_en, r.nombre AS rol,
-               COALESCE(s.saldo, 0) AS puntos
+$sql = 'SELECT u.id_usuario, u.username, u.nombre, u.apellido, u.email, u.estado, u.creado_en, r.nombre AS rol
         FROM usuario u
         LEFT JOIN rol r ON r.id_rol = u.id_rol
-        LEFT JOIN v_saldo_puntos s ON s.id_cliente = u.id_usuario
         WHERE 1 = 1';
 $params = [];
 if ($tipo === 'personal') {
@@ -83,15 +81,15 @@ require __DIR__ . '/../php/header.php';
 </form>
 
 <div class="tabla-envoltura">
-  <table class="tabla tabla-apilada tabla-ancha">
+  <table class="tabla tabla-apilada tabla-ancha tabla-usuarios">
     <thead>
       <tr>
-        <th style="width:8rem"><?= e(t('usuario.username')) ?></th>
+        <th><?= e(t('usuario.username')) ?></th>
         <th><?= e(t('comun.nombre')) ?></th>
-        <th style="width:16rem"><?= e(t('usuarios.rol')) ?></th>
-        <th style="width:6.5rem"><?= e(t('usuarios.estado')) ?></th>
-        <th style="width:7rem"><?= e(t('usuarios.registro')) ?></th>
-        <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
+        <th><?= e(t('usuarios.rol')) ?></th>
+        <th><?= e(t('usuarios.estado')) ?></th>
+        <th><?= e(t('usuarios.registro')) ?></th>
+        <th><?= e(t('comun.acciones')) ?></th>
       </tr>
     </thead>
     <tbody>
@@ -106,22 +104,27 @@ require __DIR__ . '/../php/header.php';
             <?php if ($protegido): ?>
               <?= e(nombre_rol($u['rol'])) ?>
             <?php else: ?>
-              <form method="post" class="celda-acciones">
+              <form method="post" class="editar-en-linea">
                 <?= csrf_campo() ?>
                 <input type="hidden" name="accion" value="rol">
                 <input type="hidden" name="id_usuario" value="<?= e($u['id_usuario']) ?>">
                 <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                <label class="solo-lector" for="rol-<?= e($u['id_usuario']) ?>"><?= e(t('usuarios.rol')) ?></label>
-                <select id="rol-<?= e($u['id_usuario']) ?>" name="rol" style="width:auto">
-                  <?php foreach (ROLES_ASIGNABLES as $rol): ?>
-                    <option value="<?= e($rol) ?>" <?= $u['rol'] === $rol ? 'selected' : '' ?>><?= e(nombre_rol($rol)) ?></option>
-                  <?php endforeach; ?>
-                </select>
-                <button type="submit" class="boton boton-chico"><?= e(t('usuarios.cambiar')) ?></button>
+                <span class="editar-texto"><?= e(nombre_rol($u['rol'])) ?></span>
+                <span class="editar-campo">
+                  <label class="solo-lector" for="rol-<?= e($u['id_usuario']) ?>"><?= e(t('usuarios.rol')) ?></label>
+                  <select id="rol-<?= e($u['id_usuario']) ?>" name="rol">
+                    <?php foreach (ROLES_ASIGNABLES as $rol): ?>
+                      <option value="<?= e($rol) ?>" <?= $u['rol'] === $rol ? 'selected' : '' ?>><?= e(nombre_rol($rol)) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </span>
+                <button type="submit" class="boton-icono editar-boton"
+                        aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('usuarios.rol')), 'nombre' => $u['username']])) ?>"
+                        data-etiqueta-guardar="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('usuarios.rol')), 'nombre' => $u['username']])) ?>">
+                  <span class="icono-lapiz"><?= icono_accion('editar') ?></span>
+                  <span class="icono-gancho"><?= icono_accion('confirmar') ?></span>
+                </button>
               </form>
-            <?php endif; ?>
-            <?php if ($u['rol'] === ROL_CLIENTE): ?>
-              <br><small><?= e(t('usuarios.puntos', ['puntos' => (int) $u['puntos']])) ?></small>
             <?php endif; ?>
           </td>
           <td data-label="<?= e(t('usuarios.estado')) ?>">
@@ -165,4 +168,5 @@ require __DIR__ . '/../php/header.php';
     </tbody>
   </table>
 </div>
+<?php $scripts = ['assets/js/editar-en-linea.js']; ?>
 <?php require __DIR__ . '/../php/footer.php'; ?>

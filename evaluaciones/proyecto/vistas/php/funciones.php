@@ -520,6 +520,7 @@ function icono_accion(string $nombre): string
 {
     $trazos = match ($nombre) {
         'editar' => '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+        'confirmar' => '<path d="m5 12.5 4.5 4.5L19 7"/>',
         'receta' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
         'desactivar' => '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
         'activar' => '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5v-7Z"/>',
