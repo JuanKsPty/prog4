@@ -462,16 +462,22 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
   .pedido-listo-fila .carro { grid-area: carro; align-self: end; }
   /* Producto, opciones y comentario en una misma línea,
      si la columna tiene espacio */
-  .pedido-listo-fila .tarjeta-pedido-lineas { container-type: inline-size; overflow-x: hidden; }
+  /* Las 3 columnas (producto | opciones | comentario) son comunes a todos los
+     productos del pedido (subgrid), así quedan alineadas de una línea a otra */
+  .pedido-listo-fila .tarjeta-pedido-lineas {
+    container-type: inline-size; overflow-x: hidden;
+    grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 1rem;
+  }
+  .pedido-listo-fila .tarjeta-pedido-lineas li { grid-column: 1 / -1; }
   @container (min-width: 220px) {
     .pedido-listo-fila .tarjeta-pedido-lineas li {
-      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 1rem; align-items: center;
+      display: grid; grid-template-columns: subgrid; align-items: center;
     }
     .pedido-listo-fila .tarjeta-pedido-lineas li > * { grid-row: 1; }
     .pedido-listo-fila .tarjeta-pedido-lineas li > strong { grid-column: 1; white-space: nowrap; }
     .pedido-listo-fila .tarjeta-pedido-lineas li > .etiqueta { grid-column: 1; grid-row: 2; justify-self: start; }
     .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-opciones {
-      grid-column: 2; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      grid-column: 2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-nota { grid-column: 3; text-align: right; white-space: nowrap; }
   }
