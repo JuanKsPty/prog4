@@ -153,15 +153,7 @@ require __DIR__ . '/../php/header.php';
             <?php endforeach; ?>
           </select>
         </div>
-        <div class="campo">
-          <label for="origen"><?= e(t('pedidos.origen')) ?></label>
-          <select id="origen" name="origen">
-            <option value=""><?= e(t('comun.todos')) ?></option>
-            <?php foreach (['caja', 'app'] as $origen): ?>
-              <option value="<?= e($origen) ?>" <?= $filtros['origen'] === $origen ? 'selected' : '' ?>><?= e(t('origen.' . $origen)) ?></option>
-            <?php endforeach; ?>
-          </select>
-        </div>
+        <?= selector_toque('origen', t('pedidos.origen'), ['' => t('comun.todos'), 'caja' => t('origen.caja'), 'app' => t('origen.app')], (string) $filtros['origen']) ?>
         <?php if ($es_dueno): ?>
           <div class="campo">
             <label for="cajero"><?= e(t('pedidos.cajero')) ?></label>
@@ -183,17 +175,17 @@ require __DIR__ . '/../php/header.php';
     </form>
 
     <div class="tabla-envoltura mt-1">
-      <table class="tabla tabla-apilada">
+      <table class="tabla tabla-apilada tabla-ancha">
         <thead>
           <tr>
-            <th>#</th>
-            <th><?= e(t('comun.fecha')) ?></th>
+            <th style="width:4.5rem">#</th>
+            <th style="width:9.5rem"><?= e(t('comun.fecha')) ?></th>
             <th><?= e(t('pedidos.cliente')) ?></th>
-            <th><?= e(t('pedidos.origen')) ?></th>
-            <?php if ($es_dueno): ?><th><?= e(t('pedidos.cajero')) ?></th><?php endif; ?>
-            <th><?= e(t('pedidos.estado')) ?></th>
-            <th class="numero"><?= e(t('comun.total')) ?></th>
-            <th><?= e(t('comun.acciones')) ?></th>
+            <th style="width:7.5rem"><?= e(t('pedidos.origen')) ?></th>
+            <?php if ($es_dueno): ?><th style="width:9.5rem"><?= e(t('pedidos.cajero')) ?></th><?php endif; ?>
+            <th style="width:9rem"><?= e(t('pedidos.estado')) ?></th>
+            <th class="numero" style="width:6.5rem"><?= e(t('comun.total')) ?></th>
+            <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -212,19 +204,26 @@ require __DIR__ . '/../php/header.php';
               <?php endif; ?>
               <td data-label="<?= e(t('pedidos.estado')) ?>"><?= etiqueta_estado($h['estado']) ?></td>
               <td data-label="<?= e(t('comun.total')) ?>" class="numero"><?= e(dinero($h['total'])) ?></td>
-              <td data-label="<?= e(t('comun.acciones')) ?>">
-                <div class="celda-acciones">
-                  <a class="boton boton-chico" href="<?= e(url('vistas/pedidos/detalle.php?id=' . $h['id_pedido'])) ?>"><?= e(t('comun.ver')) ?></a>
+              <td data-label="<?= e(t('comun.acciones')) ?>" class="celda-menu">
+                <?= menu_acciones_inicio('#' . $h['id_pedido']) ?>
+                  <a href="<?= e(url('vistas/pedidos/detalle.php?id=' . $h['id_pedido'])) ?>">
+                    <?= icono_accion('ver') ?>
+                    <?= e(t('comun.ver')) ?>
+                  </a>
                   <?php if ($puede_cancelar && $h['estado'] === 'recibido'): ?>
+                    <?= menu_acciones_separador() ?>
                     <form method="post" action="<?= e(url('vistas/pedidos/cancelar_post.php')) ?>"
-                          onsubmit="return confirm(<?= e(json_encode(t('pedidos.confirmar_cancelar', ['numero' => $h['id_pedido']]))) ?>)">
+                          <?= confirmacion(t('pedidos.confirmar_cancelar', ['numero' => $h['id_pedido']]), t('confirmar.si_cancelar_pedido'), t('confirmar.no_cancelar_pedido')) ?>>
                       <?= csrf_campo() ?>
                       <input type="hidden" name="id_pedido" value="<?= e($h['id_pedido']) ?>">
                       <input type="hidden" name="volver" value="<?= e('vistas/pedidos/index.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '')) ?>">
-                      <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.cancelar')) ?></button>
+                      <button type="submit" class="peligro">
+                        <?= icono_accion('cancelar') ?>
+                        <?= e(t('comun.cancelar')) ?>
+                      </button>
                     </form>
                   <?php endif; ?>
-                </div>
+                <?= menu_acciones_fin() ?>
               </td>
             </tr>
           <?php endforeach; ?>

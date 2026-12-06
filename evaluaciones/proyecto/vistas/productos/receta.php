@@ -53,6 +53,7 @@ $titulo = t('receta.titulo', ['producto' => $producto['nombre']]);
 $seccion = 'productos';
 require __DIR__ . '/../php/header.php';
 ?>
+<?= migas([[t('productos.titulo'), 'vistas/productos/index.php'], [$producto['nombre'], 'vistas/productos/editar.php?id=' . $id], [t('receta.titulo_corto'), null]]) ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e($titulo) ?></h1>
@@ -60,7 +61,6 @@ require __DIR__ . '/../php/header.php';
   </div>
   <div class="acciones-formulario">
     <a class="boton boton-texto" href="<?= e(url('vistas/productos/editar.php?id=' . $id)) ?>"><?= e(t('comun.editar')) ?></a>
-    <a class="boton boton-texto" href="<?= e(url('vistas/productos/index.php')) ?>">← <?= e(t('productos.titulo')) ?></a>
   </div>
 </div>
 
@@ -73,9 +73,9 @@ require __DIR__ . '/../php/header.php';
         <thead>
           <tr>
             <th><?= e(t('inventario.insumo')) ?></th>
-            <th><?= e(t('comun.cantidad')) ?></th>
-            <?php if ($es_dueno): ?><th class="numero"><?= e(t('panel.costo')) ?></th><?php endif; ?>
-            <th><?= e(t('comun.acciones')) ?></th>
+            <th style="width:11rem"><?= e(t('comun.cantidad')) ?></th>
+            <?php if ($es_dueno): ?><th class="numero" style="width:5.5rem"><?= e(t('panel.costo')) ?></th><?php endif; ?>
+            <th style="width:6rem"><?= e(t('comun.acciones')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -89,7 +89,7 @@ require __DIR__ . '/../php/header.php';
                   <label class="solo-lector" for="cant-<?= e($r['id_insumo']) ?>"><?= e(t('comun.cantidad')) ?></label>
                   <input type="number" id="cant-<?= e($r['id_insumo']) ?>" name="cantidad" value="<?= e(cantidad_campo($r['cantidad'])) ?>" min="0.01" step="0.01" style="width:7rem">
                   <span class="suave"><?= e(unidad($r['unidad'])) ?></span>
-                  <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
+                  <button type="submit" class="boton boton-chico" aria-label="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('comun.cantidad')), 'nombre' => $r['nombre']])) ?>"><?= e(t('comun.guardar')) ?></button>
                 </form>
               </td>
               <?php if ($es_dueno): ?><td data-label="<?= e(t('panel.costo')) ?>" class="numero"><?= e(dinero($r['costo'])) ?></td><?php endif; ?>

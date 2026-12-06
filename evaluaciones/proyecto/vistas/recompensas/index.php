@@ -102,7 +102,7 @@ require __DIR__ . '/../php/header.php';
     </section>
   </div>
   <div class="acciones-formulario mt-1">
-    <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
+    <button type="submit" class="boton boton-principal"><?= e(t('recompensas.guardar')) ?></button>
   </div>
 </form>
 <?php require __DIR__ . '/../php/footer.php'; ?>

@@ -55,8 +55,8 @@ require __DIR__ . '/../php/header.php';
         <thead>
           <tr>
             <th><?= e(t('comun.nombre')) ?> · <?= e(t('categorias.orden')) ?></th>
-            <th class="numero"><?= e(t('productos.titulo')) ?></th>
-            <th><?= e(t('comun.acciones')) ?></th>
+            <th class="numero" style="width:7rem"><?= e(t('productos.titulo')) ?></th>
+            <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -71,18 +71,23 @@ require __DIR__ . '/../php/header.php';
                   <input type="text" id="nombre-<?= e($c['id_categoria']) ?>" name="nombre" value="<?= e($c['nombre']) ?>" maxlength="40" required style="max-width:200px">
                   <label class="solo-lector" for="orden-<?= e($c['id_categoria']) ?>"><?= e(t('categorias.orden')) ?></label>
                   <input type="number" id="orden-<?= e($c['id_categoria']) ?>" name="orden" value="<?= e($c['orden']) ?>" min="0" max="255" style="width:5rem">
-                  <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
+                  <button type="submit" class="boton boton-chico" aria-label="<?= e(t('comun.guardar_de', ['que' => mb_strtolower(t('comun.nombre')), 'nombre' => $c['nombre']])) ?>"><?= e(t('comun.guardar')) ?></button>
                 </form>
               </td>
               <td data-label="<?= e(t('productos.titulo')) ?>" class="numero"><?= e($c['productos']) ?></td>
-              <td data-label="<?= e(t('comun.acciones')) ?>">
+              <td data-label="<?= e(t('comun.acciones')) ?>" class="celda-menu">
                 <?php if (!$c['productos']): ?>
-                  <form method="post" onsubmit="return confirm(<?= e(json_encode(t('categorias.confirmar_eliminar', ['categoria' => $c['nombre']]))) ?>)">
-                    <?= csrf_campo() ?>
-                    <input type="hidden" name="accion" value="eliminar">
-                    <input type="hidden" name="id_categoria" value="<?= e($c['id_categoria']) ?>">
-                    <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.eliminar')) ?></button>
-                  </form>
+                  <?= menu_acciones_inicio($c['nombre']) ?>
+                    <form method="post"<?= confirmacion(t('categorias.confirmar_eliminar', ['categoria' => $c['nombre']]), t('confirmar.si_eliminar_categoria'), t('confirmar.no_eliminar')) ?>>
+                      <?= csrf_campo() ?>
+                      <input type="hidden" name="accion" value="eliminar">
+                      <input type="hidden" name="id_categoria" value="<?= e($c['id_categoria']) ?>">
+                      <button type="submit" class="peligro">
+                        <?= icono_accion('eliminar') ?>
+                        <?= e(t('comun.eliminar')) ?>
+                      </button>
+                    </form>
+                  <?= menu_acciones_fin() ?>
                 <?php else: ?>
                   <small class="suave"><?= e(t('categorias.con_productos')) ?></small>
                 <?php endif; ?>

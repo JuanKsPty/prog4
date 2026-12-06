@@ -83,15 +83,15 @@ require __DIR__ . '/../php/header.php';
 </form>
 
 <div class="tabla-envoltura">
-  <table class="tabla tabla-apilada">
+  <table class="tabla tabla-apilada tabla-ancha">
     <thead>
       <tr>
-        <th><?= e(t('usuario.username')) ?></th>
+        <th style="width:8rem"><?= e(t('usuario.username')) ?></th>
         <th><?= e(t('comun.nombre')) ?></th>
-        <th><?= e(t('usuarios.rol')) ?></th>
-        <th><?= e(t('usuarios.estado')) ?></th>
-        <th><?= e(t('usuarios.registro')) ?></th>
-        <th><?= e(t('comun.acciones')) ?></th>
+        <th style="width:16rem"><?= e(t('usuarios.rol')) ?></th>
+        <th style="width:6.5rem"><?= e(t('usuarios.estado')) ?></th>
+        <th style="width:7rem"><?= e(t('usuarios.registro')) ?></th>
+        <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
       </tr>
     </thead>
     <tbody>
@@ -100,7 +100,7 @@ require __DIR__ . '/../php/header.php';
         <tr>
           <td data-label="<?= e(t('usuario.username')) ?>"><strong><?= e($u['username']) ?></strong></td>
           <td data-label="<?= e(t('comun.nombre')) ?>">
-            <?= e($u['nombre'] . ' ' . $u['apellido']) ?><br><small><?= e($u['email']) ?></small>
+            <?= e($u['nombre'] . ' ' . $u['apellido']) ?><br><small><?= str_replace('@', '@<wbr>', e($u['email'])) ?></small>
           </td>
           <td data-label="<?= e(t('usuarios.rol')) ?>">
             <?php if ($protegido): ?>
@@ -128,26 +128,33 @@ require __DIR__ . '/../php/header.php';
             <span class="etiqueta <?= $u['estado'] === 'activo' ? 'etiqueta-matcha' : 'etiqueta-gris' ?>"><?= e(t('comun.' . $u['estado'])) ?></span>
           </td>
           <td data-label="<?= e(t('usuarios.registro')) ?>"><?= e(fecha($u['creado_en'], false)) ?></td>
-          <td data-label="<?= e(t('comun.acciones')) ?>">
+          <td data-label="<?= e(t('comun.acciones')) ?>" class="celda-menu">
             <?php if ($protegido): ?>
               <small><?= e($u['username'] === 'admin' ? t('usuarios.cuenta_principal') : t('usuarios.tu_cuenta')) ?></small>
             <?php else: ?>
-              <div class="celda-acciones">
+              <?= menu_acciones_inicio($u['username']) ?>
                 <form method="post">
                   <?= csrf_campo() ?>
                   <input type="hidden" name="accion" value="estado">
                   <input type="hidden" name="id_usuario" value="<?= e($u['id_usuario']) ?>">
                   <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                  <button type="submit" class="boton boton-chico"><?= e(t($u['estado'] === 'activo' ? 'usuarios.desactivar' : 'usuarios.activar')) ?></button>
+                  <button type="submit">
+                    <?= icono_accion($u['estado'] === 'activo' ? 'desactivar' : 'activar') ?>
+                    <?= e(t($u['estado'] === 'activo' ? 'usuarios.desactivar' : 'usuarios.activar')) ?>
+                  </button>
                 </form>
+                <?= menu_acciones_separador() ?>
                 <form method="post" action="<?= e(url('vistas/usuarios/eliminar_post.php')) ?>"
-                      onsubmit="return confirm(<?= e(json_encode(t('usuarios.confirmar_eliminar', ['usuario' => $u['username']]))) ?>)">
+                      <?= confirmacion(t('usuarios.confirmar_eliminar', ['usuario' => $u['username']]), t('confirmar.si_eliminar_usuario'), t('confirmar.no_eliminar')) ?>>
                   <?= csrf_campo() ?>
                   <input type="hidden" name="id_usuario" value="<?= e($u['id_usuario']) ?>">
                   <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                  <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.eliminar')) ?></button>
+                  <button type="submit" class="peligro">
+                    <?= icono_accion('eliminar') ?>
+                    <?= e(t('comun.eliminar')) ?>
+                  </button>
                 </form>
-              </div>
+              <?= menu_acciones_fin() ?>
             <?php endif; ?>
           </td>
         </tr>

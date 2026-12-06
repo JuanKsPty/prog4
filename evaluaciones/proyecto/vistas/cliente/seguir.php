@@ -59,7 +59,7 @@ require __DIR__ . '/../php/header.php';
     <p class="suave sin-margen"><small><?= e(t('seguir.actualizado')) ?> <span data-campo="hora"><?= e($estado['hora']) ?></span></small></p>
 
     <form method="post" action="<?= e(url('vistas/pedidos/cancelar_post.php')) ?>" class="mt-1" data-si-estado="recibido" <?= $estado['estado'] === 'recibido' ? '' : 'hidden' ?>
-          onsubmit="return confirm(<?= e(json_encode(t('seguir.confirmar_cancelar'), JSON_UNESCAPED_UNICODE)) ?>)">
+          <?= confirmacion(t('seguir.confirmar_cancelar', ['numero' => $id]), t('confirmar.si_cancelar_pedido'), t('confirmar.no_cancelar_pedido')) ?>>
       <?= csrf_campo() ?>
       <input type="hidden" name="id_pedido" value="<?= e($id) ?>">
       <input type="hidden" name="volver" value="vistas/cliente/seguir.php?id=<?= e($id) ?>">
@@ -88,7 +88,13 @@ require __DIR__ . '/../php/header.php';
       <strong><?= e($estado['total']) ?></strong>
     </div>
     <?php if ($ganara): ?>
-      <p class="suave sin-margen"><small><?= e(t('seguir.puntos', ['n' => $ganara])) ?></small></p>
+      <?php // Los puntos solo se prometen mientras el pedido sigue en curso; al entregarse ya se ganaron y al cancelarse no hay ?>
+      <p class="suave sin-margen" data-si-estado="recibido en_preparacion listo" <?= in_array($estado['estado'], ['recibido', 'en_preparacion', 'listo'], true) ? '' : 'hidden' ?>>
+        <small><?= e(t('seguir.puntos', ['cuantos' => n_puntos($ganara)])) ?></small>
+      </p>
+      <p class="texto-exito sin-margen" data-si-estado="entregado" <?= $estado['estado'] === 'entregado' ? '' : 'hidden' ?>>
+        <small><strong><?= e(t('seguir.puntos_ganados', ['cuantos' => n_puntos($ganara)])) ?></strong></small>
+      </p>
     <?php endif; ?>
   </section>
 </div>

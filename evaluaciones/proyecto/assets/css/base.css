@@ -30,7 +30,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* scrollbar-gutter: el espacio de la barra de desplazamiento queda reservado, así la
+   página no se corre de lado cuando un filtro deja pocos resultados */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 
 body {
   margin: 0;
@@ -76,6 +78,11 @@ img, svg { max-width: 100%; }
 .boton-secundario:hover { background: var(--matcha-oscuro); border-color: var(--matcha-oscuro); color: #fff; }
 .boton-peligro { background: var(--superficie); border-color: var(--cancelado); color: var(--cancelado); }
 .boton-peligro:hover { background: var(--cancelado); color: #fff; border-color: var(--cancelado); }
+/* Peligro con menos peso (tablas: Eliminar al lado de Editar) y con todo el peso (botón "Sí" de la confirmación) */
+.boton-texto-peligro { background: none; border-color: transparent; color: var(--cancelado); padding-inline: .5em; }
+.boton-texto-peligro:hover { background: #FBEAE8; border-color: transparent; color: #8C1D17; }
+.boton-peligro-lleno { background: var(--cancelado); border-color: var(--cancelado); color: #fff; }
+.boton-peligro-lleno:hover { background: #8C1D17; border-color: #8C1D17; color: #fff; }
 .boton-texto { background: none; border-color: transparent; color: var(--caramelo); padding-inline: .5em; }
 .boton-texto:hover { background: var(--caramelo-suave); border-color: transparent; color: var(--caramelo-oscuro); }
 .boton-chico { min-height: 36px; padding: .35em .8em; font-size: .9rem; }
@@ -84,7 +91,18 @@ img, svg { max-width: 100%; }
 /* ---------- Formularios ---------- */
 
 .formulario { display: grid; gap: 1rem; }
-.formulario-fila { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.formulario-fila { display: flex; flex-wrap: wrap; gap: 1rem; }
+/* Cada campo crece: un campo que pasa solo a la siguiente línea ocupa todo el
+   ancho, así la fila nunca deja un hueco a la derecha */
+.formulario-fila > * { flex: 1 1 200px; min-width: 0; }
+/* Filtros: campos alineados por abajo */
+.filtros .formulario-fila { align-items: flex-end; }
+.filtros .formulario-fila > * { flex-basis: 180px; }
+/* Un grupo de botones en los filtros no se parte en dos líneas y mide lo mismo que un input */
+.filtros .formulario-fila > fieldset { flex: 0 0 auto; }
+.filtros .opciones-toque { flex-wrap: nowrap; gap: .35rem; }
+.filtros .opcion-toque span { min-height: var(--toque); padding: .4rem .85rem; border-width: 1px; }
+.filtros .opcion-toque input:checked + span { box-shadow: inset 0 0 0 1px var(--caramelo); }
 .campo { display: grid; gap: .3rem; }
 .campo > label, .campo > .etiqueta { font-weight: 600; font-size: .95rem; }
 .campo .ayuda { font-size: .85rem; color: var(--texto-suave); }
@@ -152,13 +170,42 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 
 .tabla-envoltura { overflow-x: auto; }
 .tabla { width: 100%; border-collapse: collapse; background: var(--superficie); }
+/* Columnas de ancho fijo: los anchos salen del encabezado (style="width" en cada th),
+   así la tabla no salta al filtrar. Las columnas sin ancho se reparten el resto. */
+.tabla { table-layout: fixed; }
+.tabla th, .tabla td { overflow-wrap: break-word; }
+/* Tablas con muchas columnas: en pantallas medianas se desplazan en vez de aplastarse */
+@media (min-width: 641px) {
+  /* 52rem = 832px: cabe en los 844px útiles de una pantalla de 1024 con el menú lateral */
+  .tabla-ancha { min-width: 52rem; }
+}
 .tabla th, .tabla td { padding: .7rem .75rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: middle; }
 .tabla th { font-size: .85rem; color: var(--texto-suave); font-weight: 700; background: #FCFAF7; }
 .tabla tr:last-child td { border-bottom: 0; }
 .tabla .numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Con columnas fijas, un encabezado largo baja de línea en vez de encimarse con el vecino */
+.tabla th.numero { white-space: normal; }
+.tabla thead th { vertical-align: bottom; }
 .tabla .fila-alerta td { background: #FDF3F2; }
 .tabla td form { display: inline; }
 .celda-acciones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+/* Rol + "Cambiar rol" en una sola línea: si el botón baja, la fila crece al doble */
+/* Lo mismo para campo + "Guardar" (mínimo de inventario) */
+.tabla td .celda-acciones:has(select), .tabla td .celda-en-linea { display: inline-flex; flex-wrap: nowrap; }
+.celda-acciones:has(select) select { width: auto; }
+.celda-acciones:has(select) .boton, .celda-en-linea .boton { white-space: nowrap; }
+/* Usuarios: el espacio que sobra se reparte entre las columnas en lugar de
+   caer todo en Nombre, la de texto más largo. Se reconoce por el selector de
+   rol para no tocar el marcado de la tabla */
+@media (min-width: 641px) {
+  .tabla:has(select[name="rol"]) th:nth-child(1) { width: 14%; }
+  .tabla:has(select[name="rol"]) th:nth-child(2) { width: 24%; }
+  .tabla:has(select[name="rol"]) th:nth-child(3) { width: 26%; }
+  .tabla:has(select[name="rol"]) th:nth-child(n+4) { width: 12%; }
+}
+/* Un botón chico al lado de un campo (Cambiar rol, Guardar el mínimo) toma la
+   altura del campo para que la fila quede pareja */
+.tabla form:has(:is(input:not([type=hidden]), select)) .boton-chico { min-height: var(--toque); }
 
 @media (max-width: 640px) {
   .tabla-apilada thead { display: none; }
@@ -176,6 +223,37 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
   .tabla-apilada .celda-acciones { justify-content: flex-end; }
 }
 
+/* ---------- Menú de acciones de tres puntos (⋮) en las tablas ---------- */
+
+.menu-acciones { position: relative; display: inline-block; }
+.menu-acciones > summary {
+  list-style: none; display: inline-grid; place-items: center;
+  width: 40px; height: 40px; border-radius: var(--radio);
+  border: 1px solid transparent; color: var(--texto-suave); cursor: pointer;
+}
+.menu-acciones > summary::-webkit-details-marker { display: none; }
+.menu-acciones > summary svg { width: 22px; height: 22px; fill: currentColor; }
+.menu-acciones > summary:hover, .menu-acciones[open] > summary { background: var(--caramelo-suave); color: var(--caramelo-oscuro); }
+.menu-acciones-lista {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 50;
+  min-width: 190px; padding: .35rem; display: grid; gap: .1rem;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+  box-shadow: 0 8px 24px rgba(42, 33, 28, .16); text-align: left;
+}
+.menu-acciones-lista form { display: block; margin: 0; }
+.menu-acciones-lista a, .menu-acciones-lista button {
+  display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 40px; padding: .45rem .7rem;
+  border: 0; border-radius: 8px; background: none; color: var(--texto);
+  font: inherit; font-weight: 600; font-size: .95rem; text-align: left; text-decoration: none; cursor: pointer;
+}
+.menu-acciones-lista a:hover, .menu-acciones-lista button:hover,
+.menu-acciones-lista a:focus-visible, .menu-acciones-lista button:focus-visible { background: var(--crema); color: var(--espresso); outline-offset: -2px; }
+.menu-acciones-lista svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--texto-suave); }
+.menu-acciones-lista .peligro { color: var(--cancelado); }
+.menu-acciones-lista .peligro svg { color: var(--cancelado); }
+.menu-acciones-lista .peligro:hover { background: #FBEAE8; color: #8C1D17; }
+.menu-acciones-separador { height: 1px; background: var(--borde); margin: .25rem .35rem; }
+
 /* ---------- Pestañas, chips y utilidades ---------- */
 
 .pestanas { display: flex; gap: .25rem; flex-wrap: wrap; border-bottom: 2px solid var(--borde); margin-bottom: 1.25rem; }
@@ -190,11 +268,26 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 
 .encabezado-pagina { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-bottom: 1.25rem; }
 .encabezado-pagina h1 { margin: 0; }
-.encabezado-pagina p { margin: .25rem 0 0; color: var(--texto-suave); }
+.encabezado-pagina p { margin: .25rem 0 0; color: var(--texto-suave); max-width: 60ch; }
+
+/* Migas de pan: reemplazan el "← Volver" y dicen dónde estás */
+.migas { margin-bottom: .5rem; font-size: .9rem; }
+.migas ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.migas li { display: inline-flex; align-items: center; gap: .25rem; color: var(--texto-suave); }
+.migas li + li::before { content: "›"; color: var(--texto-suave); padding-inline: .15rem; }
+.migas a { color: var(--caramelo-oscuro); font-weight: 600; text-decoration: none; padding: .35rem 0; }
+.migas a:hover { text-decoration: underline; }
+.migas [aria-current] { color: var(--texto); font-weight: 600; }
 
 .rejilla { display: grid; gap: 1.25rem; }
-.rejilla-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.rejilla-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+/* Columnas que se reparten la fila: si la última queda sola, crece hasta el
+   borde en lugar de dejar un hueco a la derecha */
+.rejilla-2, .rejilla-3 { display: flex; flex-wrap: wrap; }
+.rejilla-2 > * { flex: 1 1 340px; min-width: 0; }
+.rejilla-3 > * { flex: 1 1 240px; min-width: 0; }
+/* Dentro de una rejilla el espacio lo pone gap: el margen de .tarjeta + .tarjeta
+   bajaba la segunda tarjeta y la dejaba desalineada */
+.rejilla > .tarjeta { margin-top: 0; }
 
 .vacio { text-align: center; color: var(--texto-suave); padding: 2rem 1rem; }
 .ilustracion-vacia { display: block; width: 140px; height: 140px; margin: 0 auto .75rem; border-radius: 50%; object-fit: cover; }
@@ -203,6 +296,11 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .lista-simple { list-style: none; margin: 0; padding: 0; }
 .lista-simple li { padding: .5rem 0; border-bottom: 1px solid var(--borde); }
 .lista-simple li:last-child { border-bottom: 0; }
+/* Historial de estados: las etiquetas forman una columna del ancho de la más
+   larga, así las fechas quedan alineadas aunque cada estado mida distinto */
+.historial-estados { display: grid; grid-template-columns: max-content 1fr; column-gap: .6rem; }
+.historial-estados li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.historial-estados li > .estado { justify-self: start; }
 
 .foto { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radio); background: #F3EDE4; }
 
@@ -212,7 +310,15 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 
 /* ---------- Opciones táctiles y panel de opciones (Nueva venta y Menú del cliente) ---------- */
 
-.pestanas-grandes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+/* Pestañas que se deslizan: sin barra de scroll a la vista; el borde derecho se
+   desvanece para avisar que hay más categorías */
+.pestanas-grandes {
+  flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  padding-right: 2rem;
+}
+.pestanas-grandes::-webkit-scrollbar { display: none; }
 .pestanas-grandes button { min-height: 52px; padding: .5rem 1.2rem; font-size: 1.02rem; white-space: nowrap; }
 
 .etiqueta-campo { font-weight: 700; font-size: .95rem; padding: 0; margin-bottom: .4rem; }
@@ -252,6 +358,15 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 
 @media (max-width: 480px) {
   .modal-pie { grid-template-columns: 1fr; }
+}
+
+/* Confirmación de acciones peligrosas: la opción segura a la izquierda y con el foco */
+.modal-confirmar { width: min(460px, calc(100vw - 1.5rem)); }
+.modal-confirmar h2 { margin: 0; }
+.modal-confirmar-botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; margin-top: .25rem; }
+@media (max-width: 480px) {
+  .modal-confirmar-botones { flex-direction: column; }
+  .modal-confirmar-botones .boton { width: 100%; }
 }
 
 /* ---------- Tarjetas de pedido (Cola, Pedidos listos y Seguir pedido) ---------- */
@@ -305,7 +420,8 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 
 /* ---------- Indicadores (Panel, Recompensas, Mis puntos) ---------- */
 
-.indicadores { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin-bottom: 1.25rem; }
+.indicadores { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
+.indicadores > * { flex: 1 1 170px; min-width: 0; }
 .indicador {
   background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-grande);
   padding: 1rem 1.1rem; box-shadow: var(--sombra); display: grid; gap: .2rem;
@@ -346,7 +462,10 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .tarjeta-enlace { display: grid; gap: .5rem; color: inherit; text-decoration: none; transition: border-color .15s; }
 .tarjeta-enlace:hover { border-color: var(--caramelo); color: inherit; }
 .tarjeta-enlace .enlace { color: var(--caramelo); font-weight: 700; }
-.enlace-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; text-decoration: none; font-weight: 600; }
+.enlace-aviso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; text-decoration: none; font-weight: 600; }
+.enlace-aviso > span:first-child { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.enlace-aviso-accion { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.enlace-aviso:hover { border-color: #9DBBD6; }
 
 .boton-carrito { gap: .5rem; }
 .contador {
@@ -392,7 +511,10 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
 .producto-cliente p { margin: 0; font-size: .92rem; }
 .producto-cliente-pie { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: auto; }
 .producto-cliente-pie .precio { font-size: 1.15rem; }
-.boton-canje:disabled { opacity: .45; cursor: not-allowed; }
+/* Canje: acción secundaria (borde matcha), para que "Agregar" siga siendo la principal */
+.boton-canje { background: var(--superficie); border-color: var(--matcha); color: var(--matcha-oscuro); min-height: 40px; font-size: .95rem; }
+.boton-canje:hover { background: var(--matcha-suave); border-color: var(--matcha-oscuro); color: var(--matcha-oscuro); }
+.boton-canje svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
 
 /* Carrito y seguimiento */
 .carrito-cliente { display: grid; gap: 1rem; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
@@ -429,6 +551,8 @@ form[hidden] { display: none; }
   .producto-cliente p { display: none; }
   .producto-cliente-pie { flex-direction: column; align-items: stretch; }
   .producto-cliente h2 { font-size: 1rem; }
+  .boton-canje { font-size: .85rem; padding-inline: .4em; gap: .3em; white-space: nowrap; }
+  .boton-canje svg { width: 15px; height: 15px; }
   .pasos li { font-size: .75rem; }
 }
 
@@ -445,11 +569,13 @@ form[hidden] { display: none; }
 details summary { cursor: pointer; color: var(--caramelo); font-weight: 700; min-height: var(--toque); display: flex; align-items: center; }
 .tabla-reparto td:first-child { min-width: 8rem; }
 .tabla-reparto td:first-child > span:first-child { display: block; margin-bottom: .3rem; }
-.indicadores-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.indicadores-panel > * { flex-basis: 150px; }
 .indicadores-panel .indicador strong { font-size: clamp(1.15rem, 1.5vw, 1.55rem); white-space: nowrap; }
 @media (max-width: 640px) {
-  .indicadores-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-  .indicadores-panel .indicador-destacado { grid-column: 1 / -1; }
+  .indicadores-panel { gap: .65rem; }
+  /* Dos por fila; el destacado y el último si queda solo ocupan toda la fila */
+  .indicadores-panel > * { flex-basis: calc(50% - .65rem); }
+  .indicadores-panel .indicador-destacado { flex-basis: 100%; }
   .indicadores-panel .indicador strong { font-size: 1.25rem; }
 }
 .barra-reparto { display: block; height: 6px; background: var(--caramelo-suave); border-radius: 3px; overflow: hidden; }

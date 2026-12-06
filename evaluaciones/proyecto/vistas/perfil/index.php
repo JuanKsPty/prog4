@@ -76,17 +76,10 @@ require __DIR__ . '/../php/header.php';
       <?= campo_texto('email', t('usuario.email'), $datos['email'], $errores, 'email', ['required' => true, 'maxlength' => 100]) ?>
       <div class="formulario-fila">
         <?= campo_texto('telefono', t('usuario.telefono'), (string) $datos['telefono'], $errores, 'tel', ['maxlength' => 15]) ?>
-        <div class="campo">
-          <label for="idioma"><?= e(t('perfil.idioma')) ?></label>
-          <select id="idioma" name="idioma">
-            <?php foreach (IDIOMAS as $idioma): ?>
-              <option value="<?= e($idioma) ?>" <?= $datos['idioma'] === $idioma ? 'selected' : '' ?>><?= e(t('idioma.' . $idioma)) ?></option>
-            <?php endforeach; ?>
-          </select>
-        </div>
+        <?= selector_toque('idioma', t('perfil.idioma'), array_combine(IDIOMAS, array_map(fn ($i) => t('idioma.' . $i), IDIOMAS)), (string) $datos['idioma']) ?>
       </div>
       <div class="acciones-formulario">
-        <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar')) ?></button>
+        <button type="submit" class="boton boton-principal"><?= e(t('comun.guardar_cambios')) ?></button>
       </div>
     </form>
   </section>

@@ -34,12 +34,12 @@ $titulo = t('usuarios.nuevo');
 $seccion = 'usuarios';
 require __DIR__ . '/../php/header.php';
 ?>
+<?= migas([[t('menu.usuarios'), 'vistas/usuarios/index.php'], [t('usuarios.nuevo'), null]]) ?>
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('usuarios.nuevo')) ?></h1>
     <p><?= e(t('usuarios.nuevo_ayuda')) ?></p>
   </div>
-  <a class="boton boton-texto" href="<?= e(url('vistas/usuarios/index.php')) ?>">← <?= e(t('comun.volver')) ?></a>
 </div>
 
 <section class="tarjeta" style="max-width:720px">
@@ -55,15 +55,7 @@ require __DIR__ . '/../php/header.php';
     </div>
     <div class="formulario-fila">
       <?= campo_texto('telefono', t('usuario.telefono') . ' (' . t('comun.opcional') . ')', $datos['telefono'], $errores, 'tel', ['maxlength' => 15]) ?>
-      <div class="campo<?= isset($errores['rol']) ? ' campo-invalido' : '' ?>">
-        <label for="rol"><?= e(t('usuarios.rol')) ?></label>
-        <select id="rol" name="rol">
-          <?php foreach (ROLES_PERSONAL as $rol): ?>
-            <option value="<?= e($rol) ?>" <?= $datos['rol'] === $rol ? 'selected' : '' ?>><?= e(nombre_rol($rol)) ?></option>
-          <?php endforeach; ?>
-        </select>
-        <?php if (isset($errores['rol'])): ?><span class="error-campo"><?= e($errores['rol']) ?></span><?php endif; ?>
-      </div>
+      <?= selector_toque('rol', t('usuarios.rol'), array_combine(ROLES_PERSONAL, array_map('nombre_rol', ROLES_PERSONAL)), (string) $datos['rol'], $errores['rol'] ?? null) ?>
     </div>
     <div class="formulario-fila">
       <?= campo_texto('clave', t('usuarios.clave_temporal'), '', $errores, 'password', ['required' => true, 'minlength' => 8, 'autocomplete' => 'new-password']) ?>

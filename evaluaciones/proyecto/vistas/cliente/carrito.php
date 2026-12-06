@@ -188,7 +188,7 @@ require __DIR__ . '/../php/header.php';
       <span><?= e(t('comun.total')) ?></span>
       <strong><?= e(dinero($total)) ?></strong>
     </div>
-    <p class="suave sin-margen"><small><?= e(t('cliente.puntos_ganar', ['n' => array_sum(array_map(fn ($l) => $l['requiere_preparacion'] && !$l['es_canje'] ? $l['cantidad'] : 0, $lineas))])) ?></small></p>
+    <p class="suave sin-margen"><small><?= e(t('cliente.puntos_ganar', ['cuantos' => n_puntos(array_sum(array_map(fn ($l) => $l['requiere_preparacion'] && !$l['es_canje'] ? $l['cantidad'] : 0, $lineas)))])) ?></small></p>
   </section>
 
   <section class="tarjeta">

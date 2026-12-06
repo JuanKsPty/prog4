@@ -70,17 +70,17 @@ require __DIR__ . '/../php/header.php';
 </form>
 
 <div class="tabla-envoltura">
-  <table class="tabla tabla-apilada">
+  <table class="tabla tabla-apilada tabla-ancha">
     <thead>
       <tr>
         <th><?= e(t('productos.producto')) ?></th>
-        <th><?= e(t('productos.categoria')) ?></th>
-        <th class="numero"><?= e(t('comun.precio')) ?></th>
-        <?php if ($es_dueno): ?><th class="numero"><?= e(t('productos.costo_base')) ?></th><?php endif; ?>
+        <th style="width:8rem"><?= e(t('productos.categoria')) ?></th>
+        <th class="numero" style="width:6rem"><?= e(t('comun.precio')) ?></th>
+        <?php if ($es_dueno): ?><th class="numero" style="width:6.5rem"><?= e(t('productos.costo_base')) ?></th><?php endif; ?>
         <th><?= e(t('productos.opciones')) ?></th>
-        <th class="numero"><?= e(t('productos.vendidas')) ?></th>
-        <th><?= e(t('usuarios.estado')) ?></th>
-        <th><?= e(t('comun.acciones')) ?></th>
+        <th class="numero" style="width:6.5rem"><?= e(t('productos.vendidas')) ?></th>
+        <th style="width:6.5rem"><?= e(t('usuarios.estado')) ?></th>
+        <th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th>
       </tr>
     </thead>
     <tbody>
@@ -105,27 +105,41 @@ require __DIR__ . '/../php/header.php';
           <td data-label="<?= e(t('usuarios.estado')) ?>">
             <span class="etiqueta <?= $p['activo'] ? 'etiqueta-matcha' : 'etiqueta-gris' ?>"><?= e(t($p['activo'] ? 'comun.activo' : 'comun.inactivo')) ?></span>
           </td>
-          <td data-label="<?= e(t('comun.acciones')) ?>">
-            <div class="celda-acciones">
-              <a class="boton boton-chico" href="<?= e(url('vistas/productos/editar.php?id=' . $p['id_producto'])) ?>"><?= e(t('comun.editar')) ?></a>
-              <a class="boton boton-chico" href="<?= e(url('vistas/productos/receta.php?id=' . $p['id_producto'])) ?>"><?= e(t('receta.titulo_corto')) ?></a>
-              <form method="post">
-                <?= csrf_campo() ?>
-                <input type="hidden" name="accion" value="activo">
-                <input type="hidden" name="id_producto" value="<?= e($p['id_producto']) ?>">
-                <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                <button type="submit" class="boton boton-chico"><?= e(t($p['activo'] ? 'usuarios.desactivar' : 'usuarios.activar')) ?></button>
-              </form>
-              <?php if (!$p['vendidas']): ?>
-                <form method="post" onsubmit="return confirm(<?= e(json_encode(t('productos.confirmar_eliminar', ['producto' => $p['nombre']]))) ?>)">
+          <td data-label="<?= e(t('comun.acciones')) ?>" class="celda-menu">
+            <?php // Las acciones van en un menú de tres puntos para no llenar cada fila de botones ?>
+            <?= menu_acciones_inicio($p['nombre']) ?>
+                <a href="<?= e(url('vistas/productos/editar.php?id=' . $p['id_producto'])) ?>">
+                  <?= icono_accion('editar') ?>
+                  <?= e(t('comun.editar')) ?>
+                </a>
+                <a href="<?= e(url('vistas/productos/receta.php?id=' . $p['id_producto'])) ?>">
+                  <?= icono_accion('receta') ?>
+                  <?= e(t('receta.titulo_corto')) ?>
+                </a>
+                <form method="post">
                   <?= csrf_campo() ?>
-                  <input type="hidden" name="accion" value="eliminar">
+                  <input type="hidden" name="accion" value="activo">
                   <input type="hidden" name="id_producto" value="<?= e($p['id_producto']) ?>">
                   <input type="hidden" name="volver" value="<?= e($volver) ?>">
-                  <button type="submit" class="boton boton-chico boton-peligro"><?= e(t('comun.eliminar')) ?></button>
+                  <button type="submit">
+                    <?= icono_accion($p['activo'] ? 'desactivar' : 'activar') ?>
+                    <?= e(t($p['activo'] ? 'usuarios.desactivar' : 'usuarios.activar')) ?>
+                  </button>
                 </form>
-              <?php endif; ?>
-            </div>
+                <?php if (!$p['vendidas']): ?>
+                  <?= menu_acciones_separador() ?>
+                  <form method="post"<?= confirmacion(t('productos.confirmar_eliminar', ['producto' => $p['nombre']]), t('confirmar.si_eliminar_producto'), t('confirmar.no_eliminar')) ?>>
+                    <?= csrf_campo() ?>
+                    <input type="hidden" name="accion" value="eliminar">
+                    <input type="hidden" name="id_producto" value="<?= e($p['id_producto']) ?>">
+                    <input type="hidden" name="volver" value="<?= e($volver) ?>">
+                    <button type="submit" class="peligro">
+                      <?= icono_accion('eliminar') ?>
+                      <?= e(t('comun.eliminar')) ?>
+                    </button>
+                  </form>
+                <?php endif; ?>
+            <?= menu_acciones_fin() ?>
           </td>
         </tr>
       <?php endforeach; ?>

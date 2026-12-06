@@ -113,8 +113,8 @@ function tabla_reparto(array $filas, string $titulo_clave, callable $nombre): st
         return '<p class="vacio">' . e(t('panel.sin_ventas')) . '</p>';
     }
     $total = array_sum(array_column($filas, 'ventas')) ?: 1;
-    $html = '<table class="tabla tabla-reparto"><thead><tr><th>' . e($titulo_clave) . '</th><th class="numero">'
-        . e(t('panel.pedidos')) . '</th><th class="numero">' . e(t('panel.ventas')) . '</th></tr></thead><tbody>';
+    $html = '<table class="tabla tabla-reparto"><thead><tr><th>' . e($titulo_clave) . '</th><th class="numero" style="width:6rem">'
+        . e(t('panel.pedidos')) . '</th><th class="numero" style="width:7.5rem">' . e(t('panel.ventas')) . '</th></tr></thead><tbody>';
     foreach ($filas as $f) {
         $parte = round((float) $f['ventas'] / $total * 100);
         $html .= '<tr><td><span>' . e($nombre($f['clave'])) . '</span>'
@@ -186,7 +186,7 @@ require __DIR__ . '/../php/header.php';
     <summary><?= e(t('panel.ver_tabla')) ?></summary>
     <div class="tabla-envoltura">
       <table class="tabla">
-        <thead><tr><th><?= e($un_dia ? t('panel.hora') : t('comun.fecha')) ?></th><th class="numero"><?= e(t('panel.pedidos')) ?></th><th class="numero"><?= e(t('panel.ventas')) ?></th></tr></thead>
+        <thead><tr><th><?= e($un_dia ? t('panel.hora') : t('comun.fecha')) ?></th><th class="numero" style="width:6rem"><?= e(t('panel.pedidos')) ?></th><th class="numero" style="width:7.5rem"><?= e(t('panel.ventas')) ?></th></tr></thead>
         <tbody>
           <?php foreach (array_values($serie) as $i => $s): ?>
             <tr><td><?= e($etiquetas[$i]) ?></td><td class="numero"><?= e(numero($s['pedidos'])) ?></td><td class="numero"><?= e(dinero($s['ventas'])) ?></td></tr>
@@ -205,7 +205,7 @@ require __DIR__ . '/../php/header.php';
     <?php else: ?>
       <?php $max = max(array_column($top, 'unidades')) ?: 1; ?>
       <table class="tabla tabla-reparto">
-        <thead><tr><th><?= e(t('productos.producto')) ?></th><th class="numero"><?= e(t('panel.unidades')) ?></th><th class="numero"><?= e(t('panel.ventas')) ?></th></tr></thead>
+        <thead><tr><th><?= e(t('productos.producto')) ?></th><th class="numero" style="width:6rem"><?= e(t('panel.unidades')) ?></th><th class="numero" style="width:7.5rem"><?= e(t('panel.ventas')) ?></th></tr></thead>
         <tbody>
           <?php foreach ($top as $i => $p): ?>
             <tr>
