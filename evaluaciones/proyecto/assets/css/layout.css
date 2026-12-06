@@ -173,22 +173,8 @@
   }
 }
 
-.modo-tablet .contenedor { grid-template-columns: minmax(0, 1fr); }
-.modo-tablet .boton-menu { display: inline-flex; }
-.modo-tablet .menu {
-  position: fixed; top: var(--barra-alto); left: 0; bottom: 0; z-index: 35;
-  width: min(280px, 82vw); height: auto;
-  transform: translateX(-100%); transition: transform .2s ease;
-}
-.modo-tablet .menu a { flex-direction: row; justify-content: flex-start; gap: .75rem; padding: .5rem .75rem; text-align: left; }
-.modo-tablet .menu a span { font-size: 1rem; font-weight: 600; }
-.modo-tablet .menu a span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-.modo-tablet .menu-abierto:checked ~ .contenedor .menu { transform: none; }
-.modo-tablet .menu-abierto:checked ~ .contenedor .menu-fondo {
-  display: block; position: fixed; inset: var(--barra-alto) 0 0 0; z-index: 30; background: rgba(42, 33, 28, .45);
-}
-.modo-tablet .barra-seccion { display: block; }
-@media (max-width: 640px) { .modo-tablet .barra-seccion { display: none; } }
+/* Nueva venta y Cola (.modo-tablet) usan el mismo menú lateral que el resto de las
+   páginas; en móvil sigue el ☰ general */
 
 @media (max-width: 400px) {
   /* Con sesión, en celulares chicos la marca queda solo con el símbolo */
