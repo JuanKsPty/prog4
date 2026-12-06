@@ -240,7 +240,13 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
 
 /* Detalle del pedido: las opciones de cada producto en una columna propia, sin
    encabezado, del mismo ancho en todas las filas */
-.tabla-detalle .col-opciones { width: 15rem; color: var(--texto-suave); font-size: .95rem; }
+/* Producto con ancho fijo para que las opciones queden pegadas al nombre;
+   todo alineado arriba, a la altura del nombre del producto */
+@media (min-width: 641px) {
+  .tabla-detalle thead th:first-child { width: 14rem; }
+  .tabla-detalle tbody td { vertical-align: top; }
+}
+.tabla-detalle .col-opciones { color: var(--texto-suave); font-size: .95rem; }
 .tabla-detalle .opcion-linea { display: block; line-height: 1.6; }
 
 @media (max-width: 640px) {
