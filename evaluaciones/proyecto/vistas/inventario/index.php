@@ -122,6 +122,7 @@ require __DIR__ . '/../php/header.php';
                   <?= csrf_campo() ?>
                   <input type="hidden" name="accion" value="minimo">
                   <input type="hidden" name="id_insumo" value="<?= e($i['id_insumo']) ?>">
+<<<<<<< HEAD
                   <span class="editar-texto"><?= e(cantidad($i['stock_minimo']) . ' ' . unidad($i['unidad'])) ?></span>
                   <span class="editar-campo">
                     <label class="solo-lector" for="min-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.minimo')) ?></label>
@@ -133,6 +134,11 @@ require __DIR__ . '/../php/header.php';
                     <span class="icono-lapiz"><?= icono_accion('editar') ?></span>
                     <span class="icono-gancho"><?= icono_accion('confirmar') ?></span>
                   </button>
+=======
+                  <label class="solo-lector" for="min-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.minimo')) ?></label>
+                  <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad_campo($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:6.5rem">
+                  <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
+>>>>>>> fix/minimo-inventario
                 </form>
               <?php else: ?>
                 <?= e(cantidad($i['stock_minimo']) . ' ' . unidad($i['unidad'])) ?>
