@@ -311,6 +311,7 @@ return [
     'categorias.nueva' => 'New category',
     'categorias.categoria' => 'Category',
     'categorias.eliminar_de' => 'Delete the {categoria} category',
+    'receta.quitar_de' => 'Remove {insumo} from the recipe',
     'categorias.confirmar_eliminar' => 'Delete the {categoria} category?',
     'categorias.creada' => 'The {categoria} category was created.',
     'categorias.guardada' => '{categoria} was saved.',
