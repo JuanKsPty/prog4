@@ -442,7 +442,10 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
     grid-template-areas: "cabeza lineas acciones" "carro lineas acciones";
     grid-template-rows: auto 1fr;
     border-top-width: 1px; border-left: 8px solid var(--listo);
+    min-height: 10rem;
   }
+  .pedido-listo-fila .tarjeta-pedido-cabeza { padding: 1.1rem 1.25rem .75rem; }
+  .pedido-listo-fila .carro { padding: .6rem 1.25rem; }
   /* Arriba: número a la izquierda; App y Listo a la derecha.
      Abajo: cliente a la izquierda; minutos a la derecha */
   .pedido-listo-fila .tarjeta-pedido-cabeza {
@@ -472,10 +475,10 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
   /* Lo pedido ocupa poco alto y se desplaza si son muchos productos */
   .pedido-listo-fila .tarjeta-pedido-lineas {
     grid-area: lineas; align-self: center; align-content: start;
-    max-height: 7.5rem; overflow-y: auto; scrollbar-width: thin; padding: .6rem 1rem;
+    max-height: 9.5rem; overflow-y: auto; scrollbar-width: thin; padding: 1rem 1.25rem;
     border-left: 1px dashed var(--borde); border-right: 1px dashed var(--borde);
   }
-  .pedido-listo-fila .tarjeta-pedido-acciones { grid-area: acciones; display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
+  .pedido-listo-fila .tarjeta-pedido-acciones { grid-area: acciones; display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: 1.1rem 1.25rem; }
   .pedido-listo-fila .tarjeta-pedido-acciones form { margin-top: 0; }
   .pedido-listo-fila .tarjeta-pedido-acciones .boton-grande { min-height: 44px; font-size: 1rem; padding: .5rem 1rem; white-space: nowrap; }
 }
