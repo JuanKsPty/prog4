@@ -102,7 +102,7 @@ require __DIR__ . '/../php/header.php';
         <tr>
           <th><?= e(t('inventario.insumo')) ?></th>
           <th class="numero" style="width:8rem"><?= e(t('inventario.stock_actual')) ?></th>
-          <th style="width:13.5rem"><?= e(t('inventario.minimo')) ?></th>
+          <th style="width:10rem"><?= e(t('inventario.minimo')) ?></th>
           <?php if ($es_dueno): ?><th style="width:15.5rem"><?= e(t('inventario.costo_unitario')) ?></th><?php endif; ?>
           <?php if ($puede_editar): ?><th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th><?php endif; ?>
         </tr>
@@ -126,7 +126,6 @@ require __DIR__ . '/../php/header.php';
                   <span class="editar-campo">
                     <label class="solo-lector" for="min-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.minimo')) ?></label>
                     <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad_campo($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:4.5rem">
-                    <span class="suave unidad-campo"><?= e(unidad($i['unidad'])) ?></span>
                   </span>
                   <button type="submit" class="boton-icono editar-boton"
                           aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('inventario.minimo')), 'nombre' => $i['nombre']])) ?>"
