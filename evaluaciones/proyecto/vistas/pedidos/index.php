@@ -86,9 +86,9 @@ require __DIR__ . '/../php/header.php';
   <?php if (!$listos): ?>
     <p class="tarjeta vacio"><?= e(t('pedidos.sin_listos')) ?></p>
   <?php else: ?>
-    <div class="cola">
+    <div class="cola cola-filas">
       <?php foreach ($listos as $p): ?>
-        <article class="tarjeta-pedido listo">
+        <article class="tarjeta-pedido listo pedido-listo-fila">
           <div class="tarjeta-pedido-cabeza">
             <div>
               <div class="tarjeta-pedido-numero">#<?= e($p['id_pedido']) ?></div>

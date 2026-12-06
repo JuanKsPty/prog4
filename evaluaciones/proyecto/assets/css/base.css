@@ -433,6 +433,36 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
 .cola-vacia { grid-column: 1 / -1; }
 .carro-mostrador { background: #F3EDE4; color: var(--texto-suave); }
 
+/* Pedidos listos para entregar: una fila horizontal por pedido (en celular, tarjeta) */
+@media (min-width: 721px) {
+  .cola-filas { grid-template-columns: minmax(0, 1fr); }
+  .pedido-listo-fila {
+    display: grid; align-items: stretch;
+    grid-template-columns: minmax(300px, 1.2fr) minmax(0, 2fr) minmax(200px, 1fr);
+    grid-template-areas: "cabeza lineas acciones" "carro lineas acciones";
+    grid-template-rows: auto 1fr;
+    border-top-width: 1px; border-left: 8px solid var(--listo);
+  }
+  /* Número con estado, App y minutos a su derecha; el cliente debajo */
+  .pedido-listo-fila .tarjeta-pedido-cabeza {
+    grid-area: cabeza; display: grid; grid-template-columns: auto 1fr;
+    grid-template-areas: "numero meta" "cliente cliente"; align-items: center; gap: .35rem .75rem;
+  }
+  .pedido-listo-fila .tarjeta-pedido-cabeza > div:first-child { display: contents; }
+  .pedido-listo-fila .tarjeta-pedido-numero { grid-area: numero; }
+  .pedido-listo-fila .tarjeta-pedido-cliente { grid-area: cliente; margin-top: 0; }
+  .pedido-listo-fila .tarjeta-pedido-meta { grid-area: meta; justify-content: flex-start; flex-wrap: nowrap; }
+  .pedido-listo-fila .carro { grid-area: carro; align-self: end; }
+  /* Lo pedido ocupa poco alto y se desplaza si son muchos productos */
+  .pedido-listo-fila .tarjeta-pedido-lineas {
+    grid-area: lineas; align-self: center; align-content: start;
+    max-height: 7.5rem; overflow-y: auto; scrollbar-width: thin; padding: .6rem 1rem;
+    border-left: 1px dashed var(--borde); border-right: 1px dashed var(--borde);
+  }
+  .pedido-listo-fila .tarjeta-pedido-acciones { grid-area: acciones; display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
+  .pedido-listo-fila .tarjeta-pedido-acciones form { margin-top: 0; }
+}
+
 /* ---------- Lista de datos (detalle de pedido) ---------- */
 
 .datos { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; margin: 0; }
