@@ -87,7 +87,7 @@ require __DIR__ . '/../php/header.php';
                   <?= csrf_campo() ?>
                   <input type="hidden" name="id_insumo" value="<?= e($r['id_insumo']) ?>">
                   <label class="solo-lector" for="cant-<?= e($r['id_insumo']) ?>"><?= e(t('comun.cantidad')) ?></label>
-                  <input type="number" id="cant-<?= e($r['id_insumo']) ?>" name="cantidad" value="<?= e(cantidad($r['cantidad'])) ?>" min="0.01" step="0.01" style="width:7rem">
+                  <input type="number" id="cant-<?= e($r['id_insumo']) ?>" name="cantidad" value="<?= e(cantidad_campo($r['cantidad'])) ?>" min="0.01" step="0.01" style="width:7rem">
                   <span class="suave"><?= e(unidad($r['unidad'])) ?></span>
                   <button type="submit" class="boton boton-chico"><?= e(t('comun.guardar')) ?></button>
                 </form>
