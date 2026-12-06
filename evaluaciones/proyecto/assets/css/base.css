@@ -213,6 +213,10 @@ input[readonly] { background: var(--crema); color: var(--texto-suave); }
    guarda. Sin JavaScript el campo queda siempre a la vista con el gancho */
 .tabla td form.editar-en-linea { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: nowrap; }
 .editar-campo { display: inline-flex; align-items: center; gap: .4rem; }
+/* La unidad no se parte ("/ g" en dos líneas) y el número sin flechas para que quepa en la celda */
+.editar-campo .unidad-campo { white-space: nowrap; }
+.editar-campo input[type="number"] { -moz-appearance: textfield; appearance: textfield; padding-inline: .5rem; }
+.editar-campo input[type="number"]::-webkit-inner-spin-button, .editar-campo input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .editar-campo select { width: auto; }
 .editar-campo :is(input, select) { min-height: 40px; padding-top: .3rem; padding-bottom: .3rem; }
 .editar-texto, .js .editar-en-linea.editando .editar-texto { display: none; }

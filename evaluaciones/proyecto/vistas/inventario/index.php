@@ -102,8 +102,8 @@ require __DIR__ . '/../php/header.php';
         <tr>
           <th><?= e(t('inventario.insumo')) ?></th>
           <th class="numero" style="width:8rem"><?= e(t('inventario.stock_actual')) ?></th>
-          <th style="width:10.5rem"><?= e(t('inventario.minimo')) ?></th>
-          <?php if ($es_dueno): ?><th style="width:13rem"><?= e(t('inventario.costo_unitario')) ?></th><?php endif; ?>
+          <th style="width:13.5rem"><?= e(t('inventario.minimo')) ?></th>
+          <?php if ($es_dueno): ?><th style="width:15.5rem"><?= e(t('inventario.costo_unitario')) ?></th><?php endif; ?>
           <?php if ($puede_editar): ?><th style="width:5.5rem"><?= e(t('comun.acciones')) ?></th><?php endif; ?>
         </tr>
       </thead>
@@ -125,7 +125,8 @@ require __DIR__ . '/../php/header.php';
                   <span class="editar-texto"><?= e(cantidad($i['stock_minimo']) . ' ' . unidad($i['unidad'])) ?></span>
                   <span class="editar-campo">
                     <label class="solo-lector" for="min-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.minimo')) ?></label>
-                    <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad_campo($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:6.5rem">
+                    <input type="number" id="min-<?= e($i['id_insumo']) ?>" name="stock_minimo" value="<?= e(cantidad_campo($i['stock_minimo'])) ?>" min="0" step="0.01" style="width:4.5rem">
+                    <span class="suave unidad-campo"><?= e(unidad($i['unidad'])) ?></span>
                   </span>
                   <button type="submit" class="boton-icono editar-boton"
                           aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('inventario.minimo')), 'nombre' => $i['nombre']])) ?>"
@@ -149,8 +150,8 @@ require __DIR__ . '/../php/header.php';
                   <span class="editar-campo">
                     <label class="solo-lector" for="costo-<?= e($i['id_insumo']) ?>"><?= e(t('inventario.costo_unitario')) ?></label>
                     <span class="suave">B/.</span>
-                    <input type="number" id="costo-<?= e($i['id_insumo']) ?>" name="costo_unitario" value="<?= e($costo) ?>" min="0" step="0.0001" style="width:7rem">
-                    <span class="suave">/ <?= e(unidad($i['unidad'])) ?></span>
+                    <input type="number" id="costo-<?= e($i['id_insumo']) ?>" name="costo_unitario" value="<?= e($costo) ?>" min="0" step="0.0001" style="width:4.5rem">
+                    <span class="suave unidad-campo">/ <?= e(unidad($i['unidad'])) ?></span>
                   </span>
                   <button type="submit" class="boton-icono editar-boton"
                           aria-label="<?= e(t('comun.editar_de', ['que' => mb_strtolower(t('inventario.costo_unitario')), 'nombre' => $i['nombre']])) ?>"
