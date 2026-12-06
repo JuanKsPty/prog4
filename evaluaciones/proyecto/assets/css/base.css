@@ -443,16 +443,31 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
     grid-template-rows: auto 1fr;
     border-top-width: 1px; border-left: 8px solid var(--listo);
   }
-  /* Número con estado, App y minutos a su derecha; el cliente debajo */
+  /* Arriba: número a la izquierda; App y Listo a la derecha.
+     Abajo: cliente a la izquierda; minutos a la derecha */
   .pedido-listo-fila .tarjeta-pedido-cabeza {
-    grid-area: cabeza; display: grid; grid-template-columns: auto 1fr;
-    grid-template-areas: "numero meta" "cliente cliente"; align-items: center; gap: .35rem .75rem;
+    grid-area: cabeza; display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "numero app estado" "cliente espera espera"; align-items: center; gap: .35rem .4rem;
   }
-  .pedido-listo-fila .tarjeta-pedido-cabeza > div:first-child { display: contents; }
+  .pedido-listo-fila .tarjeta-pedido-cabeza > div:first-child,
+  .pedido-listo-fila .tarjeta-pedido-meta { display: contents; }
   .pedido-listo-fila .tarjeta-pedido-numero { grid-area: numero; }
   .pedido-listo-fila .tarjeta-pedido-cliente { grid-area: cliente; margin-top: 0; }
-  .pedido-listo-fila .tarjeta-pedido-meta { grid-area: meta; justify-content: flex-start; flex-wrap: nowrap; }
+  .pedido-listo-fila .tarjeta-pedido-meta .estado { grid-area: estado; }
+  .pedido-listo-fila .tarjeta-pedido-meta .etiqueta-app { grid-area: app; }
+  .pedido-listo-fila .tarjeta-pedido-meta .espera { grid-area: espera; justify-self: end; }
   .pedido-listo-fila .carro { grid-area: carro; align-self: end; }
+  /* Cada producto con su comentario a la derecha, si la columna tiene espacio */
+  .pedido-listo-fila .tarjeta-pedido-lineas { container-type: inline-size; overflow-x: hidden; }
+  @container (min-width: 300px) {
+    .pedido-listo-fila .tarjeta-pedido-lineas li {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); column-gap: 1rem; align-items: center;
+    }
+    .pedido-listo-fila .tarjeta-pedido-lineas li > * { grid-column: 1; }
+    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-nota {
+      grid-column: 2; grid-row: 1 / span 3; max-width: 14rem; text-align: right;
+    }
+  }
   /* Lo pedido ocupa poco alto y se desplaza si son muchos productos */
   .pedido-listo-fila .tarjeta-pedido-lineas {
     grid-area: lineas; align-self: center; align-content: start;
@@ -461,6 +476,7 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
   }
   .pedido-listo-fila .tarjeta-pedido-acciones { grid-area: acciones; display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
   .pedido-listo-fila .tarjeta-pedido-acciones form { margin-top: 0; }
+  .pedido-listo-fila .tarjeta-pedido-acciones .boton-grande { min-height: 44px; font-size: 1rem; padding: .5rem 1rem; white-space: nowrap; }
 }
 
 /* ---------- Lista de datos (detalle de pedido) ---------- */
