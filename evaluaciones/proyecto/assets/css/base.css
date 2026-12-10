@@ -426,13 +426,31 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
   .modal-confirmar-botones .boton { width: 100%; }
 }
 
-/* ---------- Tarjetas de pedido (Cola, Pedidos listos y Seguir pedido) ---------- */
+/* ---------- Tablero de Pedidos: Recibido, En preparación y Listo ---------- */
 
-.cola {
-  display: grid; gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  align-items: start;
+.tablero {
+  display: grid; gap: 1rem; align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.tablero-columna { background: #F3EDE4; border-radius: var(--radio-grande); padding: .75rem; min-width: 0; }
+.tablero-titulo { display: flex; align-items: center; gap: .5rem; margin: 0 0 .75rem; font-size: 1.1rem; }
+.tablero-titulo::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--recibido); }
+.tablero-columna.en_preparacion .tablero-titulo::before { background: var(--en-preparacion); }
+.tablero-columna.listo .tablero-titulo::before { background: var(--listo); }
+.tablero-tarjetas {
+  display: grid; gap: .75rem; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.tablero-vacia { grid-column: 1 / -1; padding: 1.25rem .5rem; margin: 0; }
+.tablero-hora { font-size: .85rem; white-space: nowrap; }
+.historial { margin-top: 2rem; }
+
+@media (max-width: 900px) {
+  .tablero { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Tarjetas de pedido (tablero y Seguir pedido) ---------- */
+
 .tarjeta-pedido {
   background: var(--superficie); border-radius: var(--radio-grande); box-shadow: var(--sombra);
   border: 1px solid var(--borde); border-top: 8px solid var(--recibido); overflow: hidden;
@@ -456,69 +474,9 @@ html:not(.js) .editar-en-linea .boton-icono, .editar-en-linea.editando .boton-ic
 .reventa { font-size: .88rem; color: var(--texto-suave); padding: 0 1rem .5rem; }
 .tarjeta-pedido-acciones { padding: .75rem 1rem 1rem; }
 .tarjeta-pedido-acciones form { margin: 0; }
-.cola-vacia { grid-column: 1 / -1; }
+.tarjeta-pedido-total { margin: 0 0 .6rem; color: var(--texto-suave); }
+.boton-cancelar { width: 100%; margin-top: .4rem; color: var(--cancelado); }
 .carro-mostrador { background: #F3EDE4; color: var(--texto-suave); }
-
-/* Pedidos listos para entregar: una fila horizontal por pedido (en celular, tarjeta) */
-@media (min-width: 721px) {
-  .cola-filas { grid-template-columns: minmax(0, 1fr); }
-  .pedido-listo-fila {
-    display: grid; align-items: stretch;
-    grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr) minmax(180px, 1fr);
-    grid-template-areas: "cabeza lineas acciones" "carro lineas acciones";
-    grid-template-rows: 1fr auto;
-    border-top-width: 1px; border-left: 8px solid var(--listo);
-    min-height: 10rem;
-  }
-  .pedido-listo-fila .tarjeta-pedido-cabeza { padding: 1.1rem 1.25rem .35rem; } /* abajo = separación entre filas, así el cliente queda centrado */
-  .pedido-listo-fila .carro { padding: .6rem 1.25rem; }
-  /* Arriba: número a la izquierda; App y Listo a la derecha.
-     Debajo, centrados en el alto que queda hasta "Recoger en caja":
-     cliente a la izquierda; minutos a la derecha */
-  .pedido-listo-fila .tarjeta-pedido-cabeza {
-    grid-area: cabeza; display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-rows: auto 1fr;
-    grid-template-areas: "numero app estado" "cliente cliente espera"; align-items: center; gap: .35rem .4rem;
-  }
-  .pedido-listo-fila .tarjeta-pedido-cabeza > div:first-child,
-  .pedido-listo-fila .tarjeta-pedido-meta { display: contents; }
-  .pedido-listo-fila .tarjeta-pedido-numero { grid-area: numero; }
-  .pedido-listo-fila .tarjeta-pedido-cliente { grid-area: cliente; margin-top: 0; min-width: 0; font-size: 1.25rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pedido-listo-fila .tarjeta-pedido-meta .estado { grid-area: estado; }
-  .pedido-listo-fila .tarjeta-pedido-meta .etiqueta-app { grid-area: app; }
-  .pedido-listo-fila .tarjeta-pedido-meta .espera { grid-area: espera; justify-self: end; }
-  .pedido-listo-fila .carro { grid-area: carro; align-self: end; }
-  /* Producto, opciones y comentario en una misma línea,
-     si la columna tiene espacio */
-  .pedido-listo-fila .tarjeta-pedido-lineas { container-type: inline-size; overflow-x: hidden; }
-  @container (min-width: 220px) {
-    .pedido-listo-fila .tarjeta-pedido-lineas li {
-      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: .6rem; align-items: baseline;
-    }
-    /* Sin mucho ancho: las opciones van debajo del producto y el comentario a la derecha */
-    .pedido-listo-fila .tarjeta-pedido-lineas li > strong { grid-column: 1 / 3; grid-row: 1; white-space: nowrap; }
-    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-opciones {
-      grid-column: 1 / -1; grid-row: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .pedido-listo-fila .tarjeta-pedido-lineas li > .etiqueta { grid-column: 1 / 3; grid-row: 3; justify-self: start; }
-    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-nota { grid-column: 3; grid-row: 1; padding-left: .4rem; text-align: right; white-space: nowrap; }
-  }
-  /* Con ancho de sobra, en una línea: producto, sus opciones pegadas a la derecha y el comentario al final */
-  @container (min-width: 400px) {
-    .pedido-listo-fila .tarjeta-pedido-lineas li > strong { grid-column: 1; }
-    .pedido-listo-fila .tarjeta-pedido-lineas li > .linea-opciones { grid-column: 2; grid-row: 1; }
-    .pedido-listo-fila .tarjeta-pedido-lineas li > .etiqueta { grid-column: 1; grid-row: 2; }
-  }
-  /* Lo pedido ocupa poco alto y se desplaza si son muchos productos */
-  .pedido-listo-fila .tarjeta-pedido-lineas {
-    grid-area: lineas; align-self: stretch; align-content: safe center;
-    max-height: 13rem; overflow-y: auto; scrollbar-width: thin; padding: 1rem 1.25rem;
-    border-left: 1px dashed var(--borde); border-right: 1px dashed var(--borde);
-  }
-  .pedido-listo-fila .tarjeta-pedido-acciones { grid-area: acciones; display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: 1.1rem 1.25rem; }
-  .pedido-listo-fila .tarjeta-pedido-acciones form { margin-top: 0; }
-  .pedido-listo-fila .tarjeta-pedido-acciones .boton-grande { min-height: 44px; font-size: 1rem; padding: .5rem 1rem; white-space: nowrap; }
-}
 
 /* ---------- Lista de datos (detalle de pedido) ---------- */
 

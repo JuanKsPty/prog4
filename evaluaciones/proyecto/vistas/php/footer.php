@@ -19,6 +19,7 @@ $con_sesion = isset($USUARIO);
 </dialog>
 <script src="<?= e(url('assets/js/confirmar.js')) ?>"></script>
 <script src="<?= e(url('assets/js/menu-acciones.js')) ?>"></script>
+<script src="<?= e(url('assets/js/menu.js')) ?>"></script>
 <?php else: ?>
 </main>
 <?php endif; ?>

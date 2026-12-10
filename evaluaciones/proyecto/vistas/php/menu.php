@@ -7,7 +7,6 @@ $secciones_menu = [
     'mis_puntos' => ['vistas/cliente/mis-puntos.php', [ROL_CLIENTE], '<circle cx="12" cy="12" r="8"/><path d="m12 7.5 1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4L12 7.5Z"/>'],
     'panel' => ['vistas/panel/index.php', [ROL_DUENO], '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
     'nueva_venta' => ['vistas/caja/nueva-venta.php', [ROL_CAJERO, ROL_DUENO], '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>'],
-    'cola' => ['vistas/barra/cola.php', [ROL_CAJERO, ROL_BARISTA, ROL_DUENO], '<path d="M4 6h16M4 12h16M4 18h10"/>'],
     'pedidos' => ['vistas/pedidos/index.php', [ROL_CAJERO, ROL_BARISTA, ROL_DUENO], '<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
     'productos' => ['vistas/productos/index.php', [ROL_ENCARGADO, ROL_DUENO], '<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/>'],
     'inventario' => ['vistas/inventario/index.php', [ROL_BARISTA, ROL_ENCARGADO, ROL_DUENO], '<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'],

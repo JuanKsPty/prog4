@@ -39,13 +39,13 @@ return [
     // Menu and top bar
     'menu.titulo' => 'Main menu',
     'menu.abrir' => 'Open menu',
+    'menu.ocultar' => 'Show or hide the menu',
     'menu.salir' => 'Log out',
     'menu.menu' => 'Menu',
     'menu.mis_pedidos' => 'My orders',
     'menu.mis_puntos' => 'My points',
     'menu.panel' => 'Dashboard',
     'menu.nueva_venta' => 'New sale',
-    'menu.cola' => 'Prep queue',
     'menu.pedidos' => 'Orders',
     'menu.productos' => 'Products',
     'menu.inventario' => 'Inventory',
@@ -215,24 +215,21 @@ return [
     'filtro.desde' => 'From',
     'filtro.hasta' => 'To',
 
-    // Cola
+    // Orders board
     'cola.cargando' => 'Loading orders…',
     'cola.empezar' => 'Start',
     'cola.marcar_listo' => 'Ready',
     'cola.app' => 'App',
     'cola.carro' => 'Curbside: {carro}',
     'cola.minutos' => '{n} min',
-    'cola.vacia' => 'No orders in the queue.',
     'cola.reventa' => '+ {n} pastry item(s) (handed out at the counter)',
     'cola.canje' => 'Reward',
     'cola.error_red' => 'Offline; retrying in 10 s.',
-    'cola.listos' => 'Ready to hand out: {n}',
     'cola.actualizado' => 'Updated at {hora}',
+    'tablero.vacia' => 'No orders.',
 
     // Pedidos
-    'pedidos.descripcion' => 'Orders ready to hand out, and order history.',
-    'pedidos.listos' => 'Ready for pickup',
-    'pedidos.sin_listos' => 'No orders are ready right now.',
+    'pedidos.descripcion' => 'Prep queue, orders ready to hand out, and order history.',
     'pedidos.en_mostrador' => 'Pick up at the counter',
     'pedidos.entregar' => 'Mark delivered',
     'pedidos.historial' => 'Order history',

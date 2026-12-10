@@ -169,7 +169,7 @@ function inicio_por_rol(?string $rol): string
     return match ($rol) {
         ROL_CLIENTE => 'vistas/cliente/menu.php',
         ROL_CAJERO => 'vistas/caja/nueva-venta.php',
-        ROL_BARISTA => 'vistas/barra/cola.php',
+        ROL_BARISTA => 'vistas/pedidos/index.php',
         ROL_ENCARGADO => 'vistas/inventario/index.php',
         ROL_DUENO => 'vistas/panel/index.php',
         default => 'vistas/perfil/index.php',

@@ -1,4 +1,4 @@
-// Consulta api/ cada 10 s: la Cola de preparación (vistas/api/cola.php) y Seguir pedido
+// Consulta api/ cada 10 s: el tablero de Pedidos (vistas/api/tablero.php) y Seguir pedido
 // (vistas/api/estado-pedido.php). Todo el texto llega del servidor ya traducido.
 (function () {
   'use strict';
@@ -22,31 +22,39 @@
     return respuesta.json();
   }
 
-  // ---------------------------------------------------------- Cola de preparación
+  // ---------------------------------------------------------- Tablero de Pedidos
 
-  const cola = document.getElementById('cola');
-  if (cola) {
+  const tablero = document.getElementById('tablero');
+  if (tablero) {
     const textos = leerTextos();
-    const puedeCambiar = cola.dataset.puedeCambiar === '1';
-    const hora = document.getElementById('cola-hora');
-    const enlaceListos = document.getElementById('cola-listos');
+    const d = tablero.dataset;
+    const puedePreparar = d.puedePreparar === '1';
+    const puedeCancelar = d.puedeCancelar === '1';
+    const hora = document.getElementById('tablero-hora');
+    const columnas = {};
+    tablero.querySelectorAll('[data-columna]').forEach((col) => {
+      columnas[col.dataset.columna] = { tarjetas: col.querySelector('[data-tarjetas]'), cuenta: col.querySelector('[data-cuenta]') };
+    });
 
-    const formulario = (pedido, nuevo, texto, clase) => {
+    // Cada botón es un formulario POST, igual que sin JavaScript; el servidor valida el rol y la transición
+    const formulario = (accion, campos, texto, clase) => {
       const form = crear('form');
       form.method = 'post';
-      form.action = cola.dataset.accion;
-      for (const [nombre, valor] of [['csrf', cola.dataset.csrf], ['id_pedido', pedido.id], ['estado', nuevo], ['volver', 'vistas/barra/cola.php']]) {
+      form.action = accion;
+      for (const [nombre, valor] of [['csrf', d.csrf], ['volver', d.volver], ...campos]) {
         const input = document.createElement('input');
         input.type = 'hidden';
         input.name = nombre;
         input.value = valor;
         form.append(input);
       }
-      const boton = crear('button', 'boton boton-grande ' + clase, texto);
+      const boton = crear('button', 'boton ' + clase, texto);
       boton.type = 'submit';
       form.append(boton);
       return form;
     };
+    const cambiar = (p, nuevo, texto, clase) =>
+      formulario(d.cambiar, [['id_pedido', p.id], ['estado', nuevo]], texto, 'boton-grande ' + clase);
 
     const tarjeta = (p) => {
       const art = crear('article', 'tarjeta-pedido ' + p.estado);
@@ -55,12 +63,12 @@
       const izquierda = crear('div');
       izquierda.append(crear('div', 'tarjeta-pedido-numero', '#' + p.id), crear('div', 'tarjeta-pedido-cliente', p.cliente));
       const meta = crear('div', 'tarjeta-pedido-meta');
-      meta.append(crear('span', 'estado estado-' + p.estado, p.estado_texto));
       if (p.origen === 'app') meta.append(crear('span', 'etiqueta etiqueta-app', textos.app));
       meta.append(crear('span', 'espera' + (p.minutos >= 10 ? ' tarde' : ''), textos.minutos.replace('{n}', p.minutos)));
       cabeza.append(izquierda, meta);
       art.append(cabeza);
       if (p.carro) art.append(crear('div', 'carro', textos.carro.replace('{carro}', p.carro)));
+      else if (p.estado === 'listo') art.append(crear('div', 'carro carro-mostrador', textos.mostrador));
 
       const lista = crear('ul', 'tarjeta-pedido-lineas');
       for (const l of p.lineas) {
@@ -74,31 +82,47 @@
       art.append(lista);
       if (p.reventa > 0) art.append(crear('p', 'reventa', textos.reventa.replace('{n}', p.reventa)));
 
-      if (puedeCambiar) {
-        const acciones = crear('div', 'tarjeta-pedido-acciones');
-        if (p.estado === 'recibido') acciones.append(formulario(p, 'en_preparacion', textos.empezar, 'boton-principal'));
-        if (p.estado === 'en_preparacion') acciones.append(formulario(p, 'listo', textos.listo, 'boton-secundario'));
-        art.append(acciones);
+      const acciones = crear('div', 'tarjeta-pedido-acciones');
+      if (p.estado === 'recibido' && puedePreparar) acciones.append(cambiar(p, 'en_preparacion', textos.empezar, 'boton-principal'));
+      if (p.estado === 'en_preparacion' && puedePreparar) acciones.append(cambiar(p, 'listo', textos.listo, 'boton-secundario'));
+      if (p.estado === 'listo') {
+        acciones.append(crear('p', 'tarjeta-pedido-total', textos.total + ': ' + p.total + ' · ' + p.pago));
+        acciones.append(cambiar(p, 'entregado', textos.entregar, 'boton-secundario'));
       }
+      if (p.estado === 'recibido' && puedeCancelar) {
+        // Lo confirma la ventana de assets/js/confirmar.js, como en el historial
+        const cancelar = formulario(d.cancelar, [['id_pedido', p.id]], textos.cancelar, 'boton-chico boton-texto boton-cancelar');
+        cancelar.dataset.confirmar = textos.confirmar_cancelar.replace('{numero}', p.id);
+        cancelar.dataset.confirmarSi = textos.si_cancelar;
+        cancelar.dataset.confirmarNo = textos.no_cancelar;
+        cancelar.dataset.confirmarIrreversible = '';
+        acciones.append(cancelar);
+      }
+      if (acciones.childElementCount) art.append(acciones);
       return art;
     };
 
     const pintar = (datos) => {
-      cola.replaceChildren();
-      if (!datos.pedidos.length) cola.append(crear('p', 'vacio cola-vacia', textos.vacia));
-      datos.pedidos.forEach((p) => cola.append(tarjeta(p)));
-      if (enlaceListos) enlaceListos.textContent = textos.listos.replace('{n}', datos.listos);
+      for (const [estado, col] of Object.entries(columnas)) {
+        const pedidos = datos.pedidos.filter((p) => p.estado === estado);
+        col.tarjetas.replaceChildren(...pedidos.map(tarjeta));
+        if (!pedidos.length) col.tarjetas.append(crear('p', 'vacio tablero-vacia', textos.vacia));
+        col.cuenta.textContent = pedidos.length;
+      }
       if (hora) hora.textContent = textos.actualizado.replace('{hora}', datos.hora);
     };
 
     const actualizar = async () => {
       try {
-        pintar(await pedir(cola.dataset.api));
+        pintar(await pedir(d.api));
       } catch (e) {
         if (hora && e.message !== 'sesion') hora.textContent = textos.error;
       }
     };
-    actualizar();
+    // Primero los datos que trae la página (sin esperar al servidor) y luego cada 10 s
+    const iniciales = document.getElementById('tablero-datos');
+    if (iniciales) pintar(JSON.parse(iniciales.textContent));
+    else actualizar();
     setInterval(actualizar, INTERVALO);
   }
 
