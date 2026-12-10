@@ -29,7 +29,8 @@
 }
 .barra-boton:hover { background: rgba(255, 255, 255, .12); }
 .barra-boton svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.boton-menu { display: none; margin-left: -.4rem; }
+.boton-menu, .boton-ocultar { display: none; margin-left: -.4rem; }
+.con-sesion:not(.modo-tablet) .boton-ocultar { display: inline-flex; }
 
 .idiomas { display: flex; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; padding: 2px; }
 .idiomas button {
@@ -79,7 +80,7 @@
 .menu a.activo { background: var(--caramelo); color: #fff; }
 .menu .icono { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.menu-abierto { position: absolute; opacity: 0; pointer-events: none; }
+.menu-abierto, .menu-oculto { position: absolute; opacity: 0; pointer-events: none; }
 .menu-fondo { display: none; }
 
 .contenido { padding: 1.5rem clamp(1rem, 3vw, 2rem) 2rem; min-width: 0; }
@@ -162,11 +163,19 @@
   .menu .menu-usuario-ajustes { margin-left: 0; }
 }
 
+/* ---------- Menú lateral oculto (escritorio y tablet): el contenido usa todo el ancho ---------- */
+
+@media (min-width: 641px) {
+  body:not(.modo-tablet) .menu-oculto:checked ~ .contenedor { grid-template-columns: minmax(0, 1fr); }
+  body:not(.modo-tablet) .menu-oculto:checked ~ .contenedor .menu { display: none; }
+}
+
 /* ---------- Celular y pantallas de tablet: menú desplegable ---------- */
 
 @media (max-width: 640px) {
   .contenedor { grid-template-columns: minmax(0, 1fr); }
   .boton-menu { display: inline-flex; }
+  .con-sesion:not(.modo-tablet) .boton-ocultar { display: none; }
   .barra { gap: .4rem; padding: 0 .4rem 0 .75rem; }
   .marca { font-size: 1.15rem; }
   .texto-salir { display: none; }
@@ -176,7 +185,7 @@
   h1 { font-size: 1.35rem; }
 }
 
-/* El menú como cajón: en celular siempre; en Nueva venta y Cola en cualquier tamaño */
+/* El menú como cajón: en celular siempre; en Nueva venta en cualquier tamaño */
 @media (max-width: 640px) {
   .menu {
     position: fixed; top: var(--barra-alto); left: 0; bottom: 0; z-index: 35;

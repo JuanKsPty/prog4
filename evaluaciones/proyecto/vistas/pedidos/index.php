@@ -1,22 +1,28 @@
 <?php
-// CU-16 Pedidos listos para entregar (mostrador y carro) y CU-19 historial con filtros
+// Pedidos: tablero con la cola de preparación y los listos para entregar (CU-14, CU-15 y CU-16),
+// que se refresca solo cada 10 s, y el historial con filtros (CU-19)
 require __DIR__ . '/../php/auth.php';
 requiere_rol([ROL_CAJERO, ROL_BARISTA, ROL_DUENO]);
 require __DIR__ . '/../php/pedidos.php';
 
 $es_dueno = tiene_rol([ROL_DUENO]);
 $ve_historial = tiene_rol([ROL_CAJERO, ROL_DUENO]);
+// Barista y Dueño preparan; Cajero y Dueño cancelan (solo en Recibido); los tres entregan
+$puede_preparar = tiene_rol([ROL_BARISTA, ROL_DUENO]);
 $puede_cancelar = tiene_rol([ROL_CAJERO, ROL_DUENO]);
+// Tras cada cambio se vuelve aquí con los mismos filtros del historial
+$volver = 'vistas/pedidos/index.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '');
 
-// ---------- Listos para entregar
-$listos = consultar(
-    "SELECT p.id_pedido, p.origen, p.nombre_cliente, p.tipo_entrega, p.datos_carro, p.estado, p.metodo_pago,
-            TIMESTAMPDIFF(MINUTE, p.creado_en, NOW()) AS minutos, t.total
-     FROM pedido p JOIN v_pedido_total t ON t.id_pedido = p.id_pedido
-     WHERE p.estado = 'listo'
-     ORDER BY p.tipo_entrega = 'carro' DESC, p.creado_en"
-);
-$lineas_listos = lineas_de_pedidos(array_column($listos, 'id_pedido'));
+$textos_js = [
+    'empezar' => t('cola.empezar'), 'listo' => t('cola.marcar_listo'), 'entregar' => t('pedidos.entregar'),
+    'cancelar' => t('comun.cancelar'), 'confirmar_cancelar' => t('pedidos.confirmar_cancelar'),
+    'si_cancelar' => t('confirmar.si_cancelar_pedido'), 'no_cancelar' => t('confirmar.no_cancelar_pedido'),
+    'app' => t('cola.app'), 'carro' => t('cola.carro'), 'mostrador' => t('pedidos.en_mostrador'),
+    'minutos' => t('cola.minutos'), 'vacia' => t('tablero.vacia'), 'reventa' => t('cola.reventa'),
+    'canje' => t('cola.canje'), 'total' => t('comun.total'), 'error' => t('cola.error_red'),
+    'actualizado' => t('cola.actualizado'),
+];
+$columnas = ['recibido', 'en_preparacion', 'listo'];
 
 // ---------- Historial
 $hoy = date('Y-m-d');
@@ -69,70 +75,44 @@ if ($ve_historial) {
 
 $titulo = t('menu.pedidos');
 $seccion = 'pedidos';
+$scripts = ['assets/js/refresco.js'];
 require __DIR__ . '/../php/header.php';
 ?>
+<script type="application/json" id="textos"><?= json_encode($textos_js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/json" id="tablero-datos"><?= json_encode(datos_tablero(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+
 <div class="encabezado-pagina">
   <div>
     <h1><?= e(t('menu.pedidos')) ?></h1>
-    <p><?= e(t('pedidos.descripcion')) ?></p>
+    <p><?= e(t('pedidos.descripcion')) ?> <span class="tablero-hora" id="tablero-hora" aria-live="polite"></span></p>
   </div>
   <?php if (tiene_rol([ROL_CAJERO, ROL_DUENO])): ?>
     <a class="boton boton-principal" href="<?= e(url('vistas/caja/nueva-venta.php')) ?>">+ <?= e(t('menu.nueva_venta')) ?></a>
   <?php endif; ?>
 </div>
 
-<section aria-labelledby="titulo-listos">
-  <h2 id="titulo-listos"><?= e(t('pedidos.listos')) ?> <span class="etiqueta"><?= count($listos) ?></span></h2>
-  <?php if (!$listos): ?>
-    <p class="tarjeta vacio"><?= e(t('pedidos.sin_listos')) ?></p>
-  <?php else: ?>
-    <div class="cola cola-filas">
-      <?php foreach ($listos as $p): ?>
-        <article class="tarjeta-pedido listo pedido-listo-fila">
-          <div class="tarjeta-pedido-cabeza">
-            <div>
-              <div class="tarjeta-pedido-numero">#<?= e($p['id_pedido']) ?></div>
-              <div class="tarjeta-pedido-cliente"><?= e(nombre_visible_pedido($p)) ?></div>
-            </div>
-            <div class="tarjeta-pedido-meta">
-              <?= etiqueta_estado($p['estado']) ?>
-              <?php if ($p['origen'] === 'app'): ?><span class="etiqueta etiqueta-app"><?= e(t('cola.app')) ?></span><?php endif; ?>
-              <span class="espera"><?= e(t('cola.minutos', ['n' => max(0, (int) $p['minutos'])])) ?></span>
-            </div>
-          </div>
-          <?php if ($p['tipo_entrega'] === 'carro'): ?>
-            <div class="carro"><?= e(t('cola.carro', ['carro' => $p['datos_carro']])) ?></div>
-          <?php else: ?>
-            <div class="carro carro-mostrador"><?= e(t('pedidos.en_mostrador')) ?></div>
-          <?php endif; ?>
-          <ul class="tarjeta-pedido-lineas">
-            <?php foreach ($lineas_listos[(int) $p['id_pedido']] ?? [] as $l): ?>
-              <li>
-                <strong><?= e($l['cantidad'] . ' × ' . $l['nombre']) ?></strong>
-                <?php if ($l['es_canje']): ?><span class="etiqueta"><?= e(t('cola.canje')) ?></span><?php endif; ?>
-                <?php if ($l['opciones']): ?><span class="linea-opciones" title="<?= e(texto_opciones($l)) ?>"><?= e(texto_opciones($l)) ?></span><?php endif; ?>
-                <?php if ($l['nota']): ?><span class="linea-nota">“<?= e($l['nota']) ?>”</span><?php endif; ?>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-          <div class="tarjeta-pedido-acciones">
-            <p class="sin-margen suave"><?= e(t('comun.total')) ?>: <strong><?= e(dinero($p['total'])) ?></strong> · <?= e(t('pago.' . $p['metodo_pago'])) ?></p>
-            <form method="post" action="<?= e(url('vistas/pedidos/cambiar_estado_post.php')) ?>" class="mt-1">
-              <?= csrf_campo() ?>
-              <input type="hidden" name="id_pedido" value="<?= e($p['id_pedido']) ?>">
-              <input type="hidden" name="estado" value="entregado">
-              <input type="hidden" name="volver" value="vistas/pedidos/index.php">
-              <button type="submit" class="boton boton-secundario boton-grande"><?= e(t('pedidos.entregar')) ?></button>
-            </form>
-          </div>
-        </article>
-      <?php endforeach; ?>
-    </div>
-  <?php endif; ?>
-</section>
+<div class="tablero" id="tablero"
+     data-api="<?= e(url('vistas/api/tablero.php')) ?>"
+     data-cambiar="<?= e(url('vistas/pedidos/cambiar_estado_post.php')) ?>"
+     data-cancelar="<?= e(url('vistas/pedidos/cancelar_post.php')) ?>"
+     data-csrf="<?= e(csrf_token()) ?>"
+     data-volver="<?= e($volver) ?>"
+     data-puede-preparar="<?= $puede_preparar ? '1' : '0' ?>"
+     data-puede-cancelar="<?= $puede_cancelar ? '1' : '0' ?>">
+  <?php foreach ($columnas as $estado): ?>
+    <section class="tablero-columna <?= e($estado) ?>" data-columna="<?= e($estado) ?>" aria-labelledby="columna-<?= e($estado) ?>">
+      <h2 class="tablero-titulo" id="columna-<?= e($estado) ?>">
+        <?= e(t('estado.' . $estado)) ?> <span class="etiqueta" data-cuenta>…</span>
+      </h2>
+      <div class="tablero-tarjetas" data-tarjetas>
+        <p class="vacio tablero-vacia"><?= e(t('cola.cargando')) ?></p>
+      </div>
+    </section>
+  <?php endforeach; ?>
+</div>
 
 <?php if ($ve_historial): ?>
-  <section class="mt-1" aria-labelledby="titulo-historial" style="margin-top:2rem">
+  <section class="historial" id="historial" aria-labelledby="titulo-historial">
     <h2 id="titulo-historial"><?= e($es_dueno ? t('pedidos.historial') : t('pedidos.historial_propio')) ?></h2>
     <form method="get" class="tarjeta formulario filtros">
       <div class="formulario-fila">
@@ -216,7 +196,7 @@ require __DIR__ . '/../php/header.php';
                           <?= confirmacion(t('pedidos.confirmar_cancelar', ['numero' => $h['id_pedido']]), t('confirmar.si_cancelar_pedido'), t('confirmar.no_cancelar_pedido')) ?>>
                       <?= csrf_campo() ?>
                       <input type="hidden" name="id_pedido" value="<?= e($h['id_pedido']) ?>">
-                      <input type="hidden" name="volver" value="<?= e('vistas/pedidos/index.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '')) ?>">
+                      <input type="hidden" name="volver" value="<?= e($volver) ?>">
                       <button type="submit" class="peligro">
                         <?= icono_accion('cancelar') ?>
                         <?= e(t('comun.cancelar')) ?>

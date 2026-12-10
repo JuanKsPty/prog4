@@ -319,6 +319,57 @@ function lineas_de_pedidos(array $ids): array
     return $por_pedido;
 }
 
+/**
+ * RF-13 Tablero de Pedidos: Recibido, En preparación y Listo, del más antiguo al más nuevo
+ * (en Listo, los del carro primero). Lo pinta la página al cargar y vistas/api/tablero.php
+ * lo devuelve en JSON para el refresco cada 10 s.
+ */
+function datos_tablero(): array
+{
+    $pedidos = consultar(
+        "SELECT p.id_pedido, p.origen, p.nombre_cliente, p.tipo_entrega, p.datos_carro, p.estado, p.metodo_pago,
+                TIMESTAMPDIFF(MINUTE, p.creado_en, NOW()) AS minutos, t.total
+         FROM pedido p JOIN v_pedido_total t ON t.id_pedido = p.id_pedido
+         WHERE p.estado IN ('recibido', 'en_preparacion', 'listo')
+         ORDER BY p.estado = 'listo' AND p.tipo_entrega = 'carro' DESC, p.creado_en, p.id_pedido"
+    );
+    $lineas = lineas_de_pedidos(array_column($pedidos, 'id_pedido'));
+    $resultado = [];
+    foreach ($pedidos as $p) {
+        $listo = $p['estado'] === 'listo';
+        $mostrar = [];
+        $reventa = 0;
+        foreach ($lineas[(int) $p['id_pedido']] ?? [] as $l) {
+            // En la barra, la repostería no se prepara: se entrega en caja junto con el pedido listo
+            if (!$listo && !(int) $l['requiere_preparacion']) {
+                $reventa += (int) $l['cantidad'];
+                continue;
+            }
+            $mostrar[] = [
+                'cantidad' => (int) $l['cantidad'],
+                'producto' => $l['nombre'],
+                'opciones' => texto_opciones($l),
+                'nota' => (string) $l['nota'],
+                'canje' => (bool) $l['es_canje'],
+            ];
+        }
+        $resultado[] = [
+            'id' => (int) $p['id_pedido'],
+            'cliente' => nombre_visible_pedido($p),
+            'origen' => $p['origen'],
+            'carro' => $p['tipo_entrega'] === 'carro' ? (string) $p['datos_carro'] : '',
+            'estado' => $p['estado'],
+            'estado_texto' => t('estado.' . $p['estado']),
+            'minutos' => max(0, (int) $p['minutos']),
+            'lineas' => $mostrar,
+            'reventa' => $reventa,
+            'total' => dinero($p['total']),
+            'pago' => t('pago.' . $p['metodo_pago']),
+        ];
+    }
+    return ['hora' => date('H:i:s'), 'pedidos' => $resultado];
+}
+
 // Texto corto de las opciones de una línea: "Mediano 12 oz, Avena"
 function texto_opciones(array $linea): string
 {

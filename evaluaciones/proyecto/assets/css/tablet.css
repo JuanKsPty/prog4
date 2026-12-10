@@ -1,4 +1,4 @@
-/* Bajareque: Nueva venta y Cola de preparación (tablet-first, 768–1280 px, toques de 44 px o más) */
+/* Bajareque: Nueva venta (tablet-first, 768–1280 px, toques de 44 px o más) */
 
 .modo-tablet .contenido { padding: 1rem; }
 
@@ -51,13 +51,6 @@
 
 .numero-pedido { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: 1.05rem; }
 .numero-pedido strong { font-size: 2rem; line-height: 1; }
-
-/* ---------- Cola de preparación ---------- */
-
-.cola-encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
-.cola-encabezado h1 { margin: 0; }
-.cola-resumen { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--texto-suave); font-weight: 600; }
-.cola-actualizado { font-size: .85rem; }
 
 /* ---------- Pantallas angostas (celular): todo en una columna ---------- */
 

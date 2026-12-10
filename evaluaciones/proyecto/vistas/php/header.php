@@ -1,6 +1,6 @@
 <?php
 // Barra superior: logo, sección, selector ES/EN y Salir (el usuario va al pie del menú).
-// Variables que puede fijar la página: $titulo, $seccion, $tablet (Nueva venta y Cola), $extra_head
+// Variables que puede fijar la página: $titulo, $seccion, $tablet (Nueva venta), $extra_head
 $con_sesion = isset($USUARIO);
 $tablet = $tablet ?? false;
 $titulo = $titulo ?? '';
@@ -33,12 +33,19 @@ $consulta = $_SERVER['QUERY_STRING'] ?? '';
 <body class="<?= e(implode(' ', $clases_body)) ?>">
 <?php if ($con_sesion): ?>
   <input type="checkbox" id="menu-abierto" class="menu-abierto" aria-hidden="true" tabindex="-1">
+  <?php // En escritorio el menú lateral se puede ocultar; la cookie lo recuerda entre páginas (assets/js/menu.js) ?>
+  <input type="checkbox" id="menu-oculto" class="menu-oculto" aria-hidden="true" tabindex="-1"
+         data-ruta="<?= e(URL_BASE) ?>" <?= ($_COOKIE['menu_oculto'] ?? '') === '1' ? 'checked' : '' ?>>
 <?php endif; ?>
 <header class="barra">
   <?php if ($con_sesion): ?>
     <label for="menu-abierto" class="barra-boton boton-menu" title="<?= e(t('menu.abrir')) ?>">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span class="solo-lector"><?= e(t('menu.abrir')) ?></span>
+    </label>
+    <label for="menu-oculto" class="barra-boton boton-ocultar" title="<?= e(t('menu.ocultar')) ?>">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      <span class="solo-lector"><?= e(t('menu.ocultar')) ?></span>
     </label>
   <?php endif; ?>
   <a class="marca" href="<?= e(url()) ?>"><?= logo_simbolo('oscuro', 28) ?><span>bajareque</span></a>

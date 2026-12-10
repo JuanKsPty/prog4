@@ -39,13 +39,13 @@ return [
     // Menú y barra superior
     'menu.titulo' => 'Menú principal',
     'menu.abrir' => 'Abrir menú',
+    'menu.ocultar' => 'Mostrar u ocultar el menú',
     'menu.salir' => 'Salir',
     'menu.menu' => 'Menú',
     'menu.mis_pedidos' => 'Mis pedidos',
     'menu.mis_puntos' => 'Mis puntos',
     'menu.panel' => 'Panel',
     'menu.nueva_venta' => 'Nueva venta',
-    'menu.cola' => 'Cola de preparación',
     'menu.pedidos' => 'Pedidos',
     'menu.productos' => 'Productos',
     'menu.inventario' => 'Inventario',
@@ -215,24 +215,21 @@ return [
     'filtro.desde' => 'Desde',
     'filtro.hasta' => 'Hasta',
 
-    // Cola
+    // Tablero de Pedidos
     'cola.cargando' => 'Cargando pedidos…',
     'cola.empezar' => 'Empezar',
     'cola.marcar_listo' => 'Listo',
     'cola.app' => 'App',
     'cola.carro' => 'Al carro: {carro}',
     'cola.minutos' => '{n} min',
-    'cola.vacia' => 'No hay pedidos en cola.',
     'cola.reventa' => '+ {n} de repostería (se entrega en caja)',
     'cola.canje' => 'Canje',
     'cola.error_red' => 'Sin conexión; se reintenta en 10 s.',
-    'cola.listos' => 'Listos para entregar: {n}',
     'cola.actualizado' => 'Actualizado a las {hora}',
+    'tablero.vacia' => 'Sin pedidos.',
 
     // Pedidos
-    'pedidos.descripcion' => 'Pedidos listos para entregar e historial.',
-    'pedidos.listos' => 'Listos para entregar',
-    'pedidos.sin_listos' => 'No hay pedidos listos por ahora.',
+    'pedidos.descripcion' => 'Cola de preparación, listos para entregar e historial.',
     'pedidos.en_mostrador' => 'Recoger en caja',
     'pedidos.entregar' => 'Marcar entregado',
     'pedidos.historial' => 'Historial de pedidos',

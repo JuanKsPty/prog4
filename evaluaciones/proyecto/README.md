@@ -15,7 +15,7 @@ Es el proyecto semestral de Desarrollo Web. Está hecho en PHP 8 sin framework, 
 | `admin` | `adminX1473` | Dueño | Panel |
 | `encargado` | `encargadoX1473` | Encargado | Inventario |
 | `cajero` | `cajeroX1473` | Cajero | Nueva venta |
-| `barista` | `baristaX1473` | Barista | Cola de preparación |
+| `barista` | `baristaX1473` | Barista | Pedidos |
 | `cliente` | `clienteX1473` | Cliente | Menú (15 puntos) |
 | `maria` | `mariaX1473` | Cliente | Menú (102 puntos, con historial) |
 
@@ -51,12 +51,12 @@ Para empezar sin pedidos de ejemplo, en lugar del paso 3:
 | Rol | Secciones |
 | --- | --- |
 | Cliente | Menú con fotos y carrito, recoger en caja o al carro, pago simulado, canje de puntos, Seguir pedido (se actualiza cada 10 s), Mis pedidos, Mis puntos |
-| Cajero | Nueva venta (tablet), Cola de preparación (solo ver), Pedidos: entregar, cancelar y su historial |
-| Barista | Cola de preparación (tablet, se actualiza cada 10 s), Pedidos listos para entregar, Inventario (solo ver) |
+| Cajero | Nueva venta (tablet), Pedidos: tablero en vivo para entregar y cancelar, y su historial |
+| Barista | Pedidos: tablero en vivo (se actualiza cada 10 s) para empezar, marcar listo y entregar; Inventario (solo ver) |
 | Encargado | Inventario: stock, alertas, entradas, ajustes y merma; Productos, categorías, opciones y recetas |
 | Dueño | Todo lo anterior, más Panel de reportes, costos, Recompensas y Usuarios |
 
-Todos los roles tienen Mi perfil y pueden cambiar entre español e inglés.
+Todos los roles tienen Mi perfil y pueden cambiar entre español e inglés. En escritorio y tablet, el botón de la esquina superior izquierda oculta el menú lateral para dejarle todo el ancho al contenido; la app lo recuerda entre páginas.
 
 ## Estructura
 
@@ -69,15 +69,15 @@ idiomas/            textos en español e inglés
 vistas/
   cliente/          menú, carrito, seguir pedido, mis pedidos y mis puntos
   caja/             nueva venta (tablet)
-  barra/            cola de preparación (tablet)
-  pedidos/          listos para entregar, historial, detalle, cambiar estado y cancelar
+  pedidos/          tablero (Recibido, En preparación, Listo), historial, detalle,
+                    cambiar estado y cancelar
   productos/        productos, categorías, opciones y recetas
   inventario/       stock, alertas, entradas, ajustes y merma
   recompensas/      productos canjeables
   usuarios/         personal y clientes
   panel/            reportes del Dueño
   perfil/           datos, contraseña e idioma
-  api/              JSON para el refresco de la cola y del seguimiento
+  api/              JSON para el refresco del tablero y del seguimiento
   php/              lógica compartida: conexión, constantes, sesión y permisos,
                     encabezado, menú, funciones, lógica de pedidos, idioma y salir
 sql/                cafeteria.sql, catalogo.sql, seed.php y la exportación completa

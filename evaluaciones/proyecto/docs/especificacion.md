@@ -127,7 +127,7 @@ Cinco roles. Los del personal son acumulativos hacia arriba: el Dueño puede hac
 | RF-10 | Registrar pedido en caja: nombre del cliente, productos, cantidad, opciones y nota libre por línea; ver total en vivo; elegir método de pago (efectivo, tarjeta, Yappy). | Cajero | Alta |
 | RF-11 | Al confirmar cualquier pedido (caja o app), descontar inventario según receta y opciones, y registrar los movimientos. | Sistema | Alta |
 | RF-12 | Advertir al cajero si algún insumo no alcanza para el pedido (permite continuar). | Sistema | Media |
-| RF-13 | Cola del barista: pedidos Recibido y En preparación, del más antiguo al más nuevo, con cliente, productos, opciones, notas, minutos de espera, etiqueta App y datos del carro si aplica; se refresca sola cada 10 s. | Barista | Alta |
+| RF-13 | Cola del barista, en el tablero de Pedidos junto a la columna Listo: pedidos Recibido y En preparación, del más antiguo al más nuevo, con cliente, productos, opciones, notas, minutos de espera, etiqueta App y datos del carro si aplica; se refresca sola cada 10 s. | Barista | Alta |
 | RF-14 | Cambiar estado del pedido con un toque: Recibido → En preparación → Listo; registrar quién y cuándo. | Barista | Alta |
 | RF-15 | Marcar Entregado desde la vista de pedidos listos; los pedidos al carro muestran placa y color. | Cajero, Barista | Alta |
 | RF-16 | Cancelar un pedido solo si está en Recibido; se reponen inventario y puntos canjeados. | Cajero, Cliente (sus pedidos) | Media |
@@ -148,7 +148,7 @@ Cinco roles. Los del personal son acumulativos hacia arriba: el Dueño puede hac
 | ID | Tipo | Requerimiento |
 | --- | --- | --- |
 | RNF-01 | Tecnología | HTML5, CSS3, PHP 8 y MySQL/MariaDB sobre XAMPP; base exportada desde phpMyAdmin para la entrega. JavaScript para el refresco de la cola, el total en vivo y las gráficas del Panel (Chart.js desde CDN). |
-| RNF-02 | Usabilidad | Nueva venta y Cola de preparación (Cajero y Barista): tablet-first, optimizadas para 768–1280 px en horizontal, botones táctiles de al menos 44 × 44 px; registrar un pedido de 2 bebidas en menos de 30 s. Resto de secciones (vistas del Cliente, Panel, Pedidos, Productos, Recompensas, Inventario, Usuarios, Mi perfil, login y registro): totalmente responsive en escritorio, tablet y celular (desde 360 px). |
+| RNF-02 | Usabilidad | Nueva venta y el tablero de Pedidos (Cajero y Barista): tablet-first, optimizadas para 768–1280 px en horizontal, botones táctiles de al menos 44 × 44 px; registrar un pedido de 2 bebidas en menos de 30 s. Resto de secciones (vistas del Cliente, Panel, historial de Pedidos, Productos, Recompensas, Inventario, Usuarios, Mi perfil, login y registro): totalmente responsive en escritorio, tablet y celular (desde 360 px). |
 | RNF-03 | Usabilidad | Interfaz consistente: misma barra superior, mismo menú lateral y misma paleta en todas las secciones. |
 | RNF-04 | Seguridad | Contraseñas con `password_hash()` / `password_verify()`; nunca en texto plano. |
 | RNF-05 | Seguridad | Consultas con sentencias preparadas (`mysqli` prepared statements) para evitar inyección SQL; salida escapada con `htmlspecialchars()`. |
@@ -204,7 +204,7 @@ Se detallan los 9 casos que sostienen el flujo de venta y los requisitos de la g
 1. El visitante abre cualquier URL del sistema y es redirigido a `login.php`.
 2. Ingresa usuario y contraseña.
 3. El sistema verifica la contraseña con `password_verify()` y que el estado sea Activo.
-4. Crea la sesión, carga el idioma del usuario y lo lleva a su pantalla de inicio según rol: Cliente → Menú, Cajero → Nueva venta, Barista → Cola, Encargado → Inventario, Dueño → Panel.
+4. Crea la sesión, carga el idioma del usuario y lo lleva a su pantalla de inicio según rol: Cliente → Menú, Cajero → Nueva venta, Barista → Pedidos, Encargado → Inventario, Dueño → Panel.
 
 - **3a. Credenciales incorrectas:** mensaje genérico "Usuario o contraseña incorrectos".
 - **3b. Cuenta Inactiva:** mensaje "Cuenta desactivada".
@@ -251,9 +251,9 @@ Se detallan los 9 casos que sostienen el flujo de venta y los requisitos de la g
 
 **Actor:** Barista · **Precondición:** pedido en Recibido o En preparación.
 
-1. En la Cola, cada pedido es una tarjeta: número, cliente, minutos de espera y líneas con opciones y notas.
-2. Toca "Empezar": pasa a En preparación y la tarjeta cambia de color.
-3. Toca "Listo": pasa a Listo y sale de la cola hacia la lista de Listos para entregar.
+1. En el tablero de Pedidos, cada pedido es una tarjeta en la columna de su estado: número, cliente, minutos de espera y líneas con opciones y notas.
+2. Toca "Empezar": pasa a En preparación y la tarjeta se mueve a esa columna.
+3. Toca "Listo": pasa a Listo y se mueve a la columna Listo, donde se entrega desde la misma pantalla.
 4. El sistema guarda cada cambio en `historial_estado` con usuario y hora.
 
 - **2a. Otro barista ya lo tomó:** al refrescar se ve el nuevo estado; el servidor solo acepta transiciones válidas desde el estado actual.
@@ -680,7 +680,7 @@ DELIMITER ;
 
 1. Registrar pedido (caja o app): `begin_transaction()` → INSERT en `pedido`, `detalle_pedido` y `detalle_opcion` → si hay canje, `CALL sp_registrar_canje(id_pedido, id_cliente, PUNTOS_CANJE)` → `CALL sp_descontar_inventario(id_pedido, id_usuario)` → INSERT del estado inicial en `historial_estado` → `commit()`; ante cualquier error, `rollback()`.
 2. El `costo_unitario` de cada línea se calcula al vender: `SELECT SUM(r.cantidad * i.costo_unitario) FROM receta r JOIN insumo i USING (id_insumo) WHERE r.id_producto = ?`. Igual para `costo_extra` de cada opción (`cantidad_insumo × costo_unitario`).
-3. Cola del barista: `WHERE estado IN ('recibido','en_preparacion') ORDER BY creado_en` (usa el índice `idx_pedido_cola`).
+3. Tablero de Pedidos: `WHERE estado IN ('recibido','en_preparacion','listo') ORDER BY creado_en` (usa el índice `idx_pedido_cola`).
 4. Los puntos se acreditan solos dentro de `sp_cambiar_estado_pedido` al pasar a Entregado; el cliente no puede sumarse puntos desde PHP.
 5. El usuario `admin` se crea con un `seed.php` que hace `password_hash('adminX1473', PASSWORD_DEFAULT)` y lo inserta con rol Dueño.
 6. La leche no va en la receta base: la aporta la opción de Leche elegida (entera, avena, deslactosada), así se descuenta el insumo correcto.
@@ -835,15 +835,14 @@ Doce secciones de menú (más login y registro, que son públicas). Cada rol ve 
 | Mis puntos | Saldo, tarjeta de 8 sellos y movimientos | Sí | — | — | — | — |
 | Panel | Ventas, ganancia, ticket promedio, gráfica por día, top productos, caja vs app | — | — | — | — | Sí |
 | Nueva venta | Productos en botones grandes, carrito, opciones, cliente, pago | — | Sí | — | — | Sí |
-| Cola de preparación | Tarjetas de pedidos Recibido y En preparación, con etiqueta App | — | Solo ver | Sí | — | Sí |
-| Pedidos | Listos para entregar (mostrador y carro) e historial con filtros | — | Sí | Sí | — | Sí |
+| Pedidos | Tablero en vivo con columnas Recibido, En preparación y Listo (etiqueta App, carro), e historial con filtros | — | Entregar, cancelar e historial propio | Empezar, listo y entregar | — | Sí |
 | Productos | Productos, categorías, grupos de opciones y recetas | — | — | — | Sí | Sí |
 | Inventario | Stock, alertas, entradas, ajustes, merma; costos solo para el Dueño | — | — | Solo ver | Sí | Sí |
 | Recompensas | Productos canjeables y opciones incluidas en canje | — | — | — | — | Sí |
 | Usuarios | Personal y clientes: crear personal, cambiar rol, desactivar, eliminar | — | — | — | — | Sí |
 | Mi perfil | Datos personales, contraseña, idioma | Sí | Sí | Sí | Sí | Sí |
 
-Barra superior fija en todas las páginas: logo, nombre de la sección, selector ES/EN, nombre y rol del usuario, botón Salir. Nueva venta y Cola de preparación ocupan toda la pantalla en tablet, con el menú plegado en un botón. Las demás secciones usan menú lateral en escritorio, lateral de solo íconos en tablet y menú hamburguesa en celular; en celular las tablas se muestran como tarjetas apiladas.
+Barra superior fija en todas las páginas: logo, nombre de la sección, selector ES/EN, nombre y rol del usuario, botón Salir. Nueva venta ocupa toda la pantalla en tablet, con el menú plegado en un botón. Las demás secciones usan menú lateral en escritorio, lateral de solo íconos en tablet y menú hamburguesa en celular; en escritorio y tablet un botón de la barra oculta el menú lateral y la app lo recuerda. En celular las tablas se muestran como tarjetas apiladas.
 
 ## Estructura de carpetas
 
@@ -858,9 +857,10 @@ bajareque/
 │   ├── css/
 │   │   ├── base.css       variables de la paleta, tipografía, botones
 │   │   ├── layout.css     barra, menú, responsive
-│   │   └── tablet.css     solo Nueva venta y Cola
+│   │   └── tablet.css     solo Nueva venta
 │   ├── js/
 │   │   ├── carrito.js     total en vivo
+│   │   ├── menu.js        recuerda si el menú lateral está oculto
 │   │   ├── panel.js       gráfica del Panel (Chart.js)
 │   │   └── refresco.js    consulta vistas/api/ cada 10 s
 │   └── img/
@@ -879,10 +879,8 @@ bajareque/
 │   │   └── mis-puntos.php
 │   ├── caja/
 │   │   └── nueva-venta.php    Cajero (tablet)
-│   ├── barra/
-│   │   └── cola.php           Barista (tablet)
 │   ├── pedidos/
-│   │   ├── index.php          listos para entregar e historial
+│   │   ├── index.php          tablero (Recibido, En preparación, Listo) e historial
 │   │   ├── detalle.php
 │   │   ├── cambiar_estado_post.php  solo POST; llama a sp_cambiar_estado_pedido
 │   │   └── cancelar_post.php        solo POST
@@ -906,7 +904,7 @@ bajareque/
 │   ├── perfil/
 │   │   └── index.php
 │   ├── api/                   respuestas JSON para el refresco cada 10 s
-│   │   ├── cola.php
+│   │   ├── tablero.php
 │   │   └── estado-pedido.php
 │   └── php/                   lógica compartida por todas las pantallas
 │       ├── config.php         constantes: PUNTOS_CANJE = 8, idioma por defecto, zona horaria
